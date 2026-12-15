@@ -123,15 +123,15 @@ refreshing prices and fetching reseller lists. Every screen is Arabic and laid o
 > `assets/screenshots/`; the capture procedure is documented in [docs/03-screenshots.md](docs/03-screenshots.md).
 
 <p align="center">
-  <img src="assets/screenshots/01-welcome.png" width="24%" alt="Welcome screen">
-  <img src="assets/screenshots/02-mode-selection.png" width="24%" alt="Retail or single mode">
-  <img src="assets/screenshots/03-main-transfer.png" width="24%" alt="Main transfer screen">
-  <img src="assets/screenshots/04-side-menu.png" width="24%" alt="Side menu">
+  <a href="assets/screenshots/01-welcome.png"><img src="assets/screenshots/01-welcome.png" width="24%" alt="Welcome screen"></a>
+  <a href="assets/screenshots/02-mode-selection.png"><img src="assets/screenshots/02-mode-selection.png" width="24%" alt="Retail or single mode"></a>
+  <a href="assets/screenshots/03-main-transfer.png"><img src="assets/screenshots/03-main-transfer.png" width="24%" alt="Main transfer screen"></a>
+  <a href="assets/screenshots/04-side-menu.png"><img src="assets/screenshots/04-side-menu.png" width="24%" alt="Side menu"></a>
   <br>
-  <img src="assets/screenshots/05-quick-query.png" width="24%" alt="Quick query">
-  <img src="assets/screenshots/06-debts-accounting.png" width="24%" alt="Debts and accounting">
-  <img src="assets/screenshots/07-about-support.png" width="24%" alt="About and support">
-  <img src="assets/screenshots/08-input-validation.png" width="24%" alt="Input validation">
+  <a href="assets/screenshots/05-quick-query.png"><img src="assets/screenshots/05-quick-query.png" width="24%" alt="Quick query"></a>
+  <a href="assets/screenshots/06-debts-accounting.png"><img src="assets/screenshots/06-debts-accounting.png" width="24%" alt="Debts and accounting"></a>
+  <a href="assets/screenshots/07-about-support.png"><img src="assets/screenshots/07-about-support.png" width="24%" alt="About and support"></a>
+  <a href="assets/screenshots/08-input-validation.png"><img src="assets/screenshots/08-input-validation.png" width="24%" alt="Input validation"></a>
 </p>
 
 | # | Screen | What it shows |
