@@ -173,3 +173,23 @@ def test_accessibility_event_values_are_null_checked(root):
                     problems.append(f"{path.name}:{start + offset + 1}")
                     break
     assert not problems, f"accessibility values read without a null check at {problems}"
+
+
+BOUND_SERVICE_PERMISSIONS = {
+    "android.service.notification.NotificationListenerService": "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE",
+    "android.accessibilityservice.AccessibilityService": "android.permission.BIND_ACCESSIBILITY_SERVICE",
+}
+
+
+def test_bound_system_services_require_their_bind_permission(root):
+    """An exported listener without its BIND permission can be bound by any app."""
+    manifest = (root / "source" / "AndroidManifest.xml").read_text()
+    problems = []
+    for block in re.findall(r"<service\b.*?</service>", manifest, re.S):
+        for action, permission in BOUND_SERVICE_PERMISSIONS.items():
+            if action not in block:
+                continue
+            if f'android:permission="{permission}"' not in block:
+                name = re.search(r'android:name="([^"]+)"', block)
+                problems.append(f"{name.group(1) if name else '?'} ({action})")
+    assert not problems, f"exported services missing their bind permission: {problems}"
