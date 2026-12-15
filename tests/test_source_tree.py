@@ -3,7 +3,11 @@
 from __future__ import annotations
 
 import re
+import shutil
+import subprocess
+import sys
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 import apk_tools
 
@@ -204,3 +208,35 @@ def test_app_code_shares_files_through_the_file_provider(root):
             if "Landroid/net/Uri;->fromFile(Ljava/io/File;)Landroid/net/Uri;" in line:
                 offenders.append(f"{path.name}:{number}")
     assert not offenders, f"file:// URIs must not leave the app: {offenders}"
+
+
+def test_compare_release_tool_reports_only_changed_files(root, tmp_path):
+    """The release comparison must name every file that differs, and nothing else."""
+    package = Path("smali/com/easybusiness/fadi/tahweelpro")
+    release, built = tmp_path / "release", tmp_path / "built"
+    for tree in (release, built):
+        (tree / package).mkdir(parents=True)
+        (tree / package / "Same.smali").write_text(".method a()V\n    return-void\n.end method\n")
+        (tree / package / "Other.smali").write_text(".method b()V\n    return-void\n.end method\n")
+    (built / package / "Other.smali").write_text(
+        ".method b()V\n    if-eqz v0, :cond_0\n    return-void\n.end method\n"
+    )
+
+    command = [
+        sys.executable,
+        str(root / "tools" / "compare_release.py"),
+        "--decoded-a",
+        str(release),
+        "--decoded-b",
+        str(built),
+        "--fail-on-diff",
+    ]
+    result = subprocess.run(command, capture_output=True, text=True)
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert "Other.smali" in result.stdout
+    assert "Same.smali" not in result.stdout
+
+    shutil.copyfile(built / package / "Other.smali", release / package / "Other.smali")
+    result = subprocess.run(command, capture_output=True, text=True)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "identical" in result.stdout
