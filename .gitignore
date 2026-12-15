@@ -23,3 +23,6 @@ Thumbs.db
 
 # Local run logs
 nohup.out
+
+# agent session notes (kept local, never published)
+.openhands/
