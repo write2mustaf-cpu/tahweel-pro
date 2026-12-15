@@ -54,10 +54,10 @@ jobs:
         run: pip install -r requirements-dev.txt
 
       - name: Run every check
-        run: ./gradlew check --no-daemon --stacktrace
+        run: tools/gradle_retry.sh check --no-daemon --stacktrace
 
       - name: Build and verify from source
-        run: ./gradlew assembleRelease verifyRelease --no-daemon --stacktrace
+        run: tools/gradle_retry.sh assembleRelease verifyRelease --no-daemon --stacktrace
 
       - name: Collect assets
         id: assets
