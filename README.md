@@ -285,7 +285,8 @@ pip install -r requirements-dev.txt
 
 **التكامل المستمر:** كل دفعة إلى `main` تشغّل أربع عمليات مستقلة: البناء، الاختبارات، Lint، وجودة الشيفرة.
 وعند نشر وسم `v*` يشغّل `release.yml` كل الفحوص ثم يرفق **بناءً من المصدر** باسم
-`TahweelPro-<versionName>-from-source.apk` مع `SHA256SUMS.txt` و`BUILD-INFO.txt` — دون المساس
+`TahweelPro-<versionName>-from-source.apk` مع `SHA256SUMS.txt` و`BUILD-INFO.txt`، ويكتب ملاحظات الإصدار
+تلقائيًا (الحجم والبصمة والالتزام وطريقة التحقق) — دون المساس
 بملف APK الأصلي الموقّع من المطوّر.
 
 شرح كل خطوة ومتغيرات البيئة في [docs/08-build.md](docs/08-build.md).
