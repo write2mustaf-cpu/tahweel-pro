@@ -313,8 +313,9 @@ still leaves the app usable with manual entry.
 <details>
 <summary><b>Is my data uploaded anywhere?</b></summary>
 
-No. The database lives at `/sdcard/tahweelpro/tahweel.db` and backups stay on the device. The network is used
-only for price updates and reseller lists.
+No. The database lives in the app's private storage
+(`/data/data/com.easybusiness.fadi.tahweelpro/databases/tahweel.db`) and backups stay on the device in
+`/sdcard/tahweelpro_backup/`. The network is used only for price updates and reseller lists.
 </details>
 
 <details>

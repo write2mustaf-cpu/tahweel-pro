@@ -36,7 +36,7 @@
 | minSdkVersion | 21 (Android 5.0) |
 | targetSdkVersion | 29 (Android 10) |
 | الشيفرة | Java/Android، بلا مكتبات أصلية (`.so`) |
-| قاعدة البيانات | SQLite في `/sdcard/tahweelpro/tahweel.db` |
+| قاعدة البيانات | SQLite في تخزين التطبيق الخاص: `/data/data/com.easybusiness.fadi.tahweelpro/databases/tahweel.db` |
 | المطوّر | مصطفى أبو محمد |
 
 ## ما لا يفعله التطبيق
