@@ -101,7 +101,7 @@ ANDROID_HOME=/opt/android-sdk bash tools/android_lint.sh --update-baseline
 | `tests.yml` | push / PR | يشغّل `checkStructure` و`pytest` |
 | `android-lint.yml` | push / PR | يشغّل Lint ويحفظ التقارير |
 | `code-quality.yml` | push / PR | يتحقق من YAML وMarkdown والروابط والسكربتات |
-| `release.yml` | وسم `v*` | يشغّل كل الفحوص ثم يُرفق بناءً من المصدر مع `SHA256SUMS.txt` و`BUILD-INFO.txt` |
+| `release.yml` | وسم `v*` | يشغّل كل الفحوص ثم يُرفق بناءً من المصدر مع `SHA256SUMS.txt` و`BUILD-INFO.txt`، ويكتب نص الإصدار من `RELEASE-NOTES.md` المولّد |
 
 كل سير عمل يستخدم صلاحيات محدودة (`permissions:`) وإصدارات مثبّتة من الإجراءات.
 
