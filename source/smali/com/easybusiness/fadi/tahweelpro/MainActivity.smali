@@ -4716,6 +4716,8 @@
     const-string v0, ""
 
     :goto_0
+    if-eqz v0, :cond_2
+
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
