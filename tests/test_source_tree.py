@@ -105,3 +105,36 @@ def test_smali_has_no_absolute_paths(root):
         if pattern.search(text):
             offenders.append(path.name)
     assert not offenders, offenders[:5]
+
+
+NULLABLE_QUERY_METHODS = (
+    "c;->d1(Ljava/lang/String;)Ljava/lang/String;",
+    "c;->e1(Ljava/lang/String;)Ljava/lang/String;",
+)
+
+
+def test_nullable_query_results_are_checked_before_use(root):
+    """c.d1()/c.e1() return null when the database call throws; callers must check."""
+    package = root / "source" / "smali" / "com" / "easybusiness" / "fadi" / "tahweelpro"
+    problems = []
+    for path in package.rglob("*.smali"):
+        lines = path.read_text(errors="ignore").splitlines()
+        for index, line in enumerate(lines):
+            if "invoke-" not in line or not any(name in line for name in NULLABLE_QUERY_METHODS):
+                continue
+            register, start = None, None
+            for offset in range(1, 6):
+                match = re.match(r"\s+move-result-object\s+(\w+)", lines[index + offset])
+                if match:
+                    register, start = match.group(1), index + offset
+                    break
+            if register is None:
+                continue
+            for offset in range(1, 15):
+                current = lines[start + offset]
+                if f"if-eqz {register}" in current or f"if-nez {register}" in current:
+                    break
+                if f"{{{register}}}, Ljava/lang/String;->isEmpty()Z" in current:
+                    problems.append(f"{path.name}:{start + offset + 1}")
+                    break
+    assert not problems, f"unchecked null from a database query at {problems}"
