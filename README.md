@@ -317,8 +317,9 @@ pip install -r requirements-dev.txt
 <details>
 <summary><b>هل تُحفظ بياناتي على الإنترنت؟</b></summary>
 
-لا. قاعدة البيانات محلية في `/sdcard/tahweelpro/tahweel.db`، والنسخ الاحتياطي يُحفظ على الجهاز. الإنترنت
-يُستخدم فقط لتحديث الأسعار وقوائم الموزعين.
+لا. قاعدة البيانات محلية في تخزين التطبيق الخاص (`/data/data/com.easybusiness.fadi.tahweelpro/databases/tahweel.db`)،
+والنسخ الاحتياطية تُحفظ على الجهاز في `/sdcard/tahweelpro_backup/`. الإنترنت يُستخدم فقط لتحديث الأسعار
+وقوائم الموزعين.
 </details>
 
 <details>

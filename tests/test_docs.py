@@ -137,3 +137,26 @@ def test_feature_doc_only_names_classes_that_exist(root):
     smali |= {path.stem.split("$")[0] for path in (root / "source" / "smali").rglob("*.smali")}
     missing = sorted(name for name in names if name not in smali)
     assert not missing, f"docs/02-features.md names classes that do not exist: {missing}"
+
+
+def test_faq_storage_paths_match_the_code(root):
+    """The FAQ tells people where their data is; it must match what the app writes."""
+    smali = "\n".join(
+        path.read_text(encoding="utf-8", errors="ignore") for path in (root / "source" / "smali").rglob("*.smali")
+    )
+    faq = (root / "docs" / "09-faq.md").read_text(encoding="utf-8")
+    for constant in ("/tahweelpro_backup", "/tahweelpro/export/", "/sdcard/tahweel_crash.txt"):
+        assert constant in smali, f"{constant} is no longer in the source; update the FAQ"
+        assert constant in faq, f"docs/09-faq.md does not mention {constant}"
+    endpoint = "https://tahweelpro.net/api/tahweel/"
+    assert endpoint in smali and endpoint in faq
+    assert '"tahweel.db"' in smali, "the database name is no longer passed as a relative name"
+    assert "databases/tahweel.db" in faq, "docs/09-faq.md must say the database lives in app storage"
+
+
+def test_no_document_claims_the_database_is_on_the_sd_card(root):
+    """v80.20 moved the database into app storage; older docs said /sdcard."""
+    stale = "/sdcard/tahweelpro/tahweel.db"
+    documents = [root / "README.md", root / "README.en.md", *sorted((root / "docs").glob("*.md"))]
+    offenders = [path.name for path in documents if stale in path.read_text(encoding="utf-8")]
+    assert not offenders, f"these documents still point at {stale}: {offenders}"
