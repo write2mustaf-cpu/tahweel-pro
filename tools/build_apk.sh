@@ -15,10 +15,10 @@ if [[ -z "$ANDROID_HOME" || ! -d "$ANDROID_HOME/build-tools" ]]; then
   exit 1
 fi
 
-BUILD_TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)"
-ZIPALIGN="${BUILD_TOOLS}zipalign"
-APKSIGNER="${BUILD_TOOLS}apksigner"
-AAPT2="${BUILD_TOOLS}aapt2"
+BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+ZIPALIGN="${BUILD_TOOLS}/zipalign"
+APKSIGNER="${BUILD_TOOLS}/apksigner"
+AAPT2="${BUILD_TOOLS}/aapt2"
 for binary in "$ZIPALIGN" "$APKSIGNER" "$AAPT2"; do
   [[ -x "$binary" ]] || { echo "error: missing $binary" >&2; exit 1; }
 done

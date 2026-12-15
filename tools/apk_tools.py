@@ -108,7 +108,8 @@ def badging(apk: Path) -> Badging:
     header = grab(r"^package: name='([^']+)'")
     version_code = grab(r"versionCode='([^']*)'")
     version_name = grab(r"versionName='([^']*)'")
-    min_sdk = grab(r"^sdkVersion:'([^']*)'")
+    # build-tools >= 36 renamed sdkVersion to minSdkVersion.
+    min_sdk = grab(r"^(?:sdkVersion|minSdkVersion):'([^']*)'")
     target_sdk = grab(r"^targetSdkVersion:'([^']*)'")
     label = grab(r"^application-label:'([^']*)'")
     launchable = grab(r"^launchable-activity: name='([^']*)'")
@@ -129,16 +130,17 @@ def badging(apk: Path) -> Badging:
 def signature(apk: Path) -> tuple[bool, dict[str, str], str]:
     result = run([str(tool("apksigner")), "verify", "--print-certs", "-v", str(apk)])
     output = result.stdout + result.stderr
-    info: dict[str, str] = {}
-    for line in output.splitlines():
-        if line.startswith("Number of signers:"):
-            info["signers"] = line.split(":", 1)[1].strip()
-        elif "certificate DN:" in line:
-            info["dn"] = line.split(":", 1)[1].strip()
-        elif "certificate SHA-256 digest:" in line:
-            info["sha256"] = line.split(":", 1)[1].strip()
-        elif line.startswith("Verified using v2 scheme"):
-            info["v2"] = line.split(":", 1)[1].strip()
+
+    def grab(pattern: str) -> str:
+        match = re.search(pattern, output, re.MULTILINE)
+        return match.group(1).strip() if match else ""
+
+    info = {
+        "signers": grab(r"^Number of signers:\s*(\d+)"),
+        "dn": grab(r"certificate DN:\s*(CN=.*?)\s*$"),
+        "sha256": grab(r"certificate SHA-256 digest:\s*([0-9a-fA-F]{64})"),
+        "v2": grab(r"^Verified using v2 scheme[^:]*:\s*(\w+)"),
+    }
     return result.returncode == 0, info, output
 
 
