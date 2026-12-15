@@ -127,15 +127,15 @@
 > في `assets/screenshots/`، وطريقة التقاطها موثّقة في [docs/03-screenshots.md](docs/03-screenshots.md).
 
 <p align="center">
-  <img src="assets/screenshots/01-welcome.png" width="24%" alt="شاشة الترحيب">
-  <img src="assets/screenshots/02-mode-selection.png" width="24%" alt="اختيار الجملة أو المفرد">
-  <img src="assets/screenshots/03-main-transfer.png" width="24%" alt="شاشة التحويل الرئيسية">
-  <img src="assets/screenshots/04-side-menu.png" width="24%" alt="القائمة الجانبية">
+  <a href="assets/screenshots/01-welcome.png"><img src="assets/screenshots/01-welcome.png" width="24%" alt="شاشة الترحيب"></a>
+  <a href="assets/screenshots/02-mode-selection.png"><img src="assets/screenshots/02-mode-selection.png" width="24%" alt="اختيار الجملة أو المفرد"></a>
+  <a href="assets/screenshots/03-main-transfer.png"><img src="assets/screenshots/03-main-transfer.png" width="24%" alt="شاشة التحويل الرئيسية"></a>
+  <a href="assets/screenshots/04-side-menu.png"><img src="assets/screenshots/04-side-menu.png" width="24%" alt="القائمة الجانبية"></a>
   <br>
-  <img src="assets/screenshots/05-quick-query.png" width="24%" alt="الاستعلام السريع">
-  <img src="assets/screenshots/06-debts-accounting.png" width="24%" alt="الديون والمحاسبة">
-  <img src="assets/screenshots/07-about-support.png" width="24%" alt="حول التطبيق والدعم">
-  <img src="assets/screenshots/08-input-validation.png" width="24%" alt="تحقق الإدخال">
+  <a href="assets/screenshots/05-quick-query.png"><img src="assets/screenshots/05-quick-query.png" width="24%" alt="الاستعلام السريع"></a>
+  <a href="assets/screenshots/06-debts-accounting.png"><img src="assets/screenshots/06-debts-accounting.png" width="24%" alt="الديون والمحاسبة"></a>
+  <a href="assets/screenshots/07-about-support.png"><img src="assets/screenshots/07-about-support.png" width="24%" alt="حول التطبيق والدعم"></a>
+  <a href="assets/screenshots/08-input-validation.png"><img src="assets/screenshots/08-input-validation.png" width="24%" alt="تحقق الإدخال"></a>
 </p>
 
 | # | اللقطة | ما تعرضه |

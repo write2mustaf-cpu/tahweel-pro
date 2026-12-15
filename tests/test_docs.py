@@ -76,3 +76,22 @@ def test_docs_index_lists_all_sections(root):
     index = (root / "docs" / "README.md").read_text(encoding="utf-8")
     for filename in SECTIONS:
         assert filename in index, f"docs/README.md does not link {filename}"
+
+
+def test_readme_screenshots_open_at_full_size(root):
+    """On a phone a 24%-wide thumbnail is unreadable, so each one links to the PNG."""
+    for name in ("README.md", "README.en.md"):
+        text = (root / name).read_text(encoding="utf-8")
+        sources = re.findall(r'<img src="(assets/screenshots/[^"]+)"', text)
+        assert len(sources) == 8, f"{name} shows {len(sources)} screenshots"
+        for src in sources:
+            assert f'<a href="{src}"><img src="{src}"' in text, f"{name}: {src} is not linked to the full size"
+            assert re.search(rf'<img src="{re.escape(src)}"[^>]*alt="[^"]+"', text), f"{name}: {src} has no alt text"
+
+
+def test_every_screenshot_file_is_documented(root):
+    files = {path.name for path in (root / "assets" / "screenshots").glob("*.png")}
+    documented = (root / "docs" / "03-screenshots.md").read_text(encoding="utf-8")
+    assert files, "no screenshots found"
+    for name in sorted(files):
+        assert name in documented, f"docs/03-screenshots.md does not describe {name}"
