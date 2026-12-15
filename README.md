@@ -127,11 +127,15 @@
 > في `assets/screenshots/`، وطريقة التقاطها موثّقة في [docs/03-screenshots.md](docs/03-screenshots.md).
 
 <p align="center">
-  <img src="assets/screenshots/01-welcome.png" width="19%" alt="شاشة الترحيب">
-  <img src="assets/screenshots/02-mode-selection.png" width="19%" alt="اختيار الجملة أو المفرد">
-  <img src="assets/screenshots/03-main-transfer.png" width="19%" alt="شاشة التحويل الرئيسية">
-  <img src="assets/screenshots/04-side-menu.png" width="19%" alt="القائمة الجانبية">
-  <img src="assets/screenshots/06-debts-accounting.png" width="19%" alt="الديون والمحاسبة">
+  <img src="assets/screenshots/01-welcome.png" width="24%" alt="شاشة الترحيب">
+  <img src="assets/screenshots/02-mode-selection.png" width="24%" alt="اختيار الجملة أو المفرد">
+  <img src="assets/screenshots/03-main-transfer.png" width="24%" alt="شاشة التحويل الرئيسية">
+  <img src="assets/screenshots/04-side-menu.png" width="24%" alt="القائمة الجانبية">
+  <br>
+  <img src="assets/screenshots/05-quick-query.png" width="24%" alt="الاستعلام السريع">
+  <img src="assets/screenshots/06-debts-accounting.png" width="24%" alt="الديون والمحاسبة">
+  <img src="assets/screenshots/07-about-support.png" width="24%" alt="حول التطبيق والدعم">
+  <img src="assets/screenshots/08-input-validation.png" width="24%" alt="تحقق الإدخال">
 </p>
 
 | # | اللقطة | ما تعرضه |
