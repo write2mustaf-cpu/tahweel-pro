@@ -7,24 +7,26 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Existing tag to publish (for example v80.22)"
+        description: "Tag to build from (for example v80.22)"
         required: true
 
 permissions:
   contents: write
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-${{ inputs.tag || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
   publish:
-    name: Build, verify and publish
+    name: Rebuild from source, verify and attach
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref_name }}
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -51,28 +53,44 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r requirements-dev.txt
 
-      - name: Build and verify
+      - name: Run every check
+        run: ./gradlew check --no-daemon --stacktrace
+
+      - name: Build and verify from source
         run: ./gradlew assembleRelease verifyRelease --no-daemon --stacktrace
 
-      - name: Name artifact after the tag
-        id: artifact
+      - name: Collect assets
+        id: assets
         run: |
           set -euo pipefail
-          TAG="${{ github.ref_name }}"
+          TAG="${{ inputs.tag || github.ref_name }}"
+          VERSION="$(python3 -c "import sys; sys.path.insert(0, 'tools'); import apk_tools; print(apk_tools.apktool_config()['versionInfo']['versionName'])")"
+          COMMIT="$(git rev-parse --short HEAD)"
           APK="$(find build/apk -maxdepth 1 -name '*.apk' | head -1)"
-          NAME="TahweelPro-${TAG#v}.apk"
+          NAME="TahweelPro-${VERSION}-from-source.apk"
           cp "$APK" "build/apk/$NAME"
-          (cd build/apk && sha256sum "$NAME" > SHA256SUMS)
-          echo "path=build/apk/$NAME" >> "$GITHUB_OUTPUT"
-          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          cd build/apk
+          sha256sum "$NAME" > SHA256SUMS.txt
+          {
+            echo "tag: $TAG"
+            echo "apk: $NAME"
+            echo "versionName: $VERSION"
+            echo "commit: $COMMIT"
+            echo "source: source/ (decompiled project committed in this repository)"
+            echo "signed with: signing/tahweelpro-build.keystore (repository build key)"
+            echo "verified: ./gradlew check, assembleRelease and verifyRelease all passed"
+            echo ""
+            echo "This file is rebuilt from the source in this repository. It is not"
+            echo "the developer-signed release binary, and its versionName is the one"
+            echo "declared in source/apktool.yml, not the tag name."
+          } > BUILD-INFO.txt
 
-      - name: Publish release
+      - name: Attach assets to the release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_name }}
-          name: ${{ github.ref_name }}
-          generate_release_notes: true
+          tag_name: ${{ inputs.tag || github.ref_name }}
           files: |
-            ${{ steps.artifact.outputs.path }}
-            build/apk/SHA256SUMS
+            build/apk/*-from-source.apk
+            build/apk/SHA256SUMS.txt
+            build/apk/BUILD-INFO.txt
           fail_on_unmatched_files: true

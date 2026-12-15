@@ -280,7 +280,9 @@ pip install -r requirements-dev.txt
 الناتج: `build/apk/TahweelPro-78.6.apk` مع ملف `SHA256SUMS` بجانبه.
 
 **التكامل المستمر:** كل دفعة إلى `main` تشغّل أربع عمليات مستقلة: البناء، الاختبارات، Lint، وجودة الشيفرة.
-وعند نشر وسم `v*` يبني `release.yml` الملف ويعيد التحقق منه قبل إرفاقه بالإصدار.
+وعند نشر وسم `v*` يشغّل `release.yml` كل الفحوص ثم يرفق **بناءً من المصدر** باسم
+`TahweelPro-<versionName>-from-source.apk` مع `SHA256SUMS.txt` و`BUILD-INFO.txt` — دون المساس
+بملف APK الأصلي الموقّع من المطوّر.
 
 شرح كل خطوة ومتغيرات البيئة في [docs/08-build.md](docs/08-build.md).
 
