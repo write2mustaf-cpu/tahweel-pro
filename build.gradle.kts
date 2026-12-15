@@ -1,7 +1,7 @@
 import org.gradle.api.tasks.Exec
 
 /*
- * Tahweel Pro reproducible build.
+ * Tahweel Pro rebuild-from-source build.
  *
  * The application ships as a signed binary; `source/` holds the complete
  * decompiled project (smali + decoded resources + manifest) that this build

@@ -37,7 +37,7 @@ jobs:
           set -euo pipefail
           export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
-          SDKMANAGER="$(ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | tail -1)"
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -maxdepth 3 -type f -name sdkmanager | sort -V | tail -1)"
           yes | "$SDKMANAGER" --licenses > /dev/null || true
           "$SDKMANAGER" --install "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
@@ -59,7 +59,7 @@ jobs:
         run: |
           set -euo pipefail
           TAG="${{ github.ref_name }}"
-          APK="$(ls build/apk/*.apk | head -1)"
+          APK="$(find build/apk -maxdepth 1 -name '*.apk' | head -1)"
           NAME="TahweelPro-${TAG#v}.apk"
           cp "$APK" "build/apk/$NAME"
           (cd build/apk && sha256sum "$NAME" > SHA256SUMS)
