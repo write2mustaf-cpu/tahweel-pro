@@ -276,7 +276,9 @@ pip install -r requirements-dev.txt
 Output: `build/apk/TahweelPro-78.6.apk` next to its `SHA256SUMS`.
 
 **CI:** every push to `main` runs four independent workflows — build, tests, lint and code quality. Tagging
-`v*` makes `release.yml` rebuild, verify, and attach the APK to the release.
+`v*` makes `release.yml` run every check, then attach a **from-source** build named
+`TahweelPro-<versionName>-from-source.apk` with `SHA256SUMS.txt` and `BUILD-INFO.txt`. The
+developer-signed APK already on the release is never replaced.
 
 Every step and environment variable: [docs/08-build.md](docs/08-build.md).
 
