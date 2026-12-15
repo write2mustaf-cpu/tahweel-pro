@@ -41,17 +41,34 @@ def test_release_workflow_can_publish(root):
     assert any("tags" in str(trigger) for trigger in (data.get("on") or data.get(True) or {}).values())
 
 
+def runs_gradle(text: str, task: str) -> bool:
+    """Gradle is invoked through tools/gradle_retry.sh, which retries the wrapper download."""
+    return f"./gradlew {task}" in text or f"tools/gradle_retry.sh {task}" in text
+
+
 def test_build_workflow_uses_gradle_tasks(root):
     text = (root / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8")
-    assert "./gradlew assembleRelease" in text
-    assert "./gradlew verifyRelease" in text
+    assert runs_gradle(text, "assembleRelease")
+    assert runs_gradle(text, "verifyRelease")
     assert "upload-artifact" in text
 
 
 def test_lint_workflow_uses_committed_baseline(root):
     text = (root / ".github" / "workflows" / "android-lint.yml").read_text(encoding="utf-8")
-    assert "tools/android_lint.sh" in text or "gradlew lint" in text
+    assert "tools/android_lint.sh" in text or runs_gradle(text, "lint")
     assert "config/lint-baseline.xml" in text
+
+
+def test_gradle_calls_go_through_the_retry_wrapper(root):
+    wrapper = root / "tools" / "gradle_retry.sh"
+    assert wrapper.is_file()
+    assert wrapper.stat().st_mode & 0o111, "tools/gradle_retry.sh is not executable"
+    for name in WORKFLOWS:
+        text = (root / ".github" / "workflows" / name).read_text(encoding="utf-8")
+        for line in text.splitlines():
+            stripped = line.strip()
+            if stripped.startswith("run: ./gradlew"):
+                pytest.fail(f"{name}: calls gradle without the retry wrapper: {stripped}")
 
 
 def test_quality_workflow_checks_markdown_and_yaml(root):

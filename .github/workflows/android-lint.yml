@@ -44,7 +44,7 @@ jobs:
           python-version: "3.12"
 
       - name: Run Android Lint
-        run: ./gradlew lint --no-daemon
+        run: tools/gradle_retry.sh lint --no-daemon
 
       - name: Confirm baseline is committed
         run: test -f config/lint-baseline.xml

@@ -49,10 +49,10 @@ jobs:
         run: pip install -r requirements-dev.txt
 
       - name: Assemble release APK
-        run: ./gradlew assembleRelease --no-daemon --stacktrace
+        run: tools/gradle_retry.sh assembleRelease --no-daemon --stacktrace
 
       - name: Verify release APK
-        run: ./gradlew verifyRelease --no-daemon
+        run: tools/gradle_retry.sh verifyRelease --no-daemon
 
       - name: Report APK details
         run: python3 tools/apk_summary.py
