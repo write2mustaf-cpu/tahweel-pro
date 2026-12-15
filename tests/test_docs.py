@@ -126,3 +126,14 @@ def test_package_flags_are_documented(root):
         match = re.search(rf'android:{attribute}="(\w+)"', manifest)
         assert match, f"{attribute} missing from the manifest"
         assert f"`{attribute}` | `{match.group(1)}`" in docs, f"docs/05 does not record {attribute}={match.group(1)}"
+
+
+def test_feature_doc_only_names_classes_that_exist(root):
+    """docs/02 says it lists what is really in the code; keep that true."""
+    doc = (root / "docs" / "02-features.md").read_text(encoding="utf-8")
+    names = {token for token in re.findall(r"`([A-Za-z][A-Za-z0-9_]+)`", doc) if not token.startswith("tahweelpro")}
+    assert names, "no class references found in docs/02-features.md"
+    smali = {path.stem for path in (root / "source" / "smali").rglob("*.smali")}
+    smali |= {path.stem.split("$")[0] for path in (root / "source" / "smali").rglob("*.smali")}
+    missing = sorted(name for name in names if name not in smali)
+    assert not missing, f"docs/02-features.md names classes that do not exist: {missing}"
