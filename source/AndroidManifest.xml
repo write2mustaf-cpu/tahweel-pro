@@ -70,7 +70,7 @@
         <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:name="com.easybusiness.fadi.tahweelpro.CheckDataActivity"/>
         <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:name="com.easybusiness.fadi.tahweelpro.UpdateActivity"/>
         <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:name="com.easybusiness.fadi.tahweelpro.PurchaseActivity"/>
-        <service android:exported="true" android:label="@string/enable_orders" android:name="com.easybusiness.fadi.tahweelpro.orders.services.MyNotificationListenerService">
+        <service android:exported="true" android:label="@string/enable_orders" android:name="com.easybusiness.fadi.tahweelpro.orders.services.MyNotificationListenerService" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService"/>
             </intent-filter>
