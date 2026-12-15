@@ -2,12 +2,23 @@
 
 ## قنوات التواصل
 
+هذه هي القنوات نفسها المعروضة داخل التطبيق في «حول التطبيق والدعم»
+([اللقطة 07](03-screenshots.md))، مأخوذة من `source/smali/.../AboutDialog.smali`:
+
 | القناة | العنوان | الاستخدام |
 |---|---|---|
 | البريد الإلكتروني | mwings740@gmail.com | استفسارات الترخيص، مشاكل خاصة، تعاون |
-| قناة التحديثات | <https://t.me/SourceForging> | إشعارات الإصدارات الجديدة |
+| قناة التحديثات (Telegram) | <https://t.me/SourceForging> | إشعارات الإصدارات الجديدة |
+| القناة العامة (Telegram) | <https://t.me/+SiOMr4JAU8thZDFk> | منشورات المطوّر |
+| مجموعة الدعم والمجتمع (Telegram) | <https://t.me/+ZXt8aHvs5ok2ZjM0> | أسئلة المستخدمين وتبادل الخبرة |
+| صفحة Facebook | <https://www.facebook.com/share/1DuqpyXuTa/> | أخبار ومحتوى مرئي |
+| شروحات الفيديو (YouTube) | <https://www.youtube.com/playlist?list=PL0GQxdyW1YzaaBaEIpImvEx20gu9tsOsh> | شرح استخدام التطبيق |
 | بلاغات GitHub | [قوالب البلاغات](https://github.com/write2mustaf-cpu/tahweel-pro/issues/new/choose) | أخطاء، انهيارات، ميزات، تصميم، توافق |
-| الدعم المالي | شام كاش (من داخل التطبيق) | دعم استمرار التطوير |
+| الدعم المالي | شام كاش: `963793dbb5e910b81683981b2c8fd9f6` | دعم استمرار التطوير |
+
+زر «التحقق من التحديثات» داخل التطبيق يفتح صفحة إصدارات هذا المستودع
+(<https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest>)، فالإصدار المنشور هنا هو ما يصل
+للمستخدمين عبر التطبيق نفسه.
 
 ## كيف أبلّغ عن مشكلة بشكل صحيح؟
 

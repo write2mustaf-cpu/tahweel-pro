@@ -95,3 +95,15 @@ def test_every_screenshot_file_is_documented(root):
     assert files, "no screenshots found"
     for name in sorted(files):
         assert name in documented, f"docs/03-screenshots.md does not describe {name}"
+
+
+def test_support_page_lists_every_channel_from_the_about_dialog(root):
+    smali = (
+        root / "source" / "smali" / "com" / "easybusiness" / "fadi" / "tahweelpro" / "AboutDialog.smali"
+    ).read_text(encoding="utf-8", errors="ignore")
+    channels = set(re.findall(r"https?://[^\\\s\"']+", smali))
+    assert len(channels) >= 5, f"only found {channels}"
+    support = (root / "docs" / "10-support.md").read_text(encoding="utf-8")
+    missing = sorted(channel for channel in channels if channel not in support)
+    assert not missing, f"docs/10-support.md does not list: {missing}"
+    assert "mwings740@gmail.com" in support
