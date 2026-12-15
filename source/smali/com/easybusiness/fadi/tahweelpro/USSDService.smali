@@ -644,6 +644,11 @@
 
     move-result-object v0
 
+    if-nez v0, :cond_text_ok
+
+    return-void
+
+    :cond_text_ok
     invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
     move-result-object v0
@@ -652,6 +657,11 @@
 
     move-result-object p1
 
+    if-nez p1, :cond_class_ok
+
+    return-void
+
+    :cond_class_ok
     const-string v1, "android.app.AlertDialog"
 
     invoke-virtual {p1, v1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
