@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.v7.widget.CardView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="1.0dip" android:layoutDirection="rtl"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_weight="1.0" style="@style/EditTextsimple">
+        <RadioGroup android:orientation="horizontal" android:id="@id/btn_showmore1" android:background="#fff8f1fd" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <ImageView android:layout_gravity="center" android:id="@id/btn_showmore" android:layout_width="25.0dip" android:layout_height="25.0dip" android:scaleType="centerCrop" />
+            <TextView android:textSize="20.0dip" android:textColor="@color/Blue" android:id="@id/profileName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="4.0dip" android:text="MTN وحدات" android:layout_weight="1.0" android:textDirection="rtl" />
+            <RadioButton android:textSize="15.0dip" android:textStyle="bold" android:textColor="@color/Red" android:id="@id/trangroup" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="4.0dip" android:text="فئات" />
+            <RadioButton android:textSize="15.0dip" android:textStyle="bold" android:textColor="@color/main1" android:id="@id/transfree" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="4.0dip" android:text="حر" />
+        </RadioGroup>
+        <LinearLayout android:background="@color/Brown" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+        <LinearLayout android:orientation="vertical" android:id="@id/L_main" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="5.0dip">
+                <TextView android:textSize="15.0dip" android:textColor="@color/Black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="4.0dip" android:text="عدد الوحدات" />
+                <EditText android:textSize="15.0dip" android:textColor="@color/Blue" android:gravity="center" android:id="@id/buy_qty" android:layout_width="80.0dip" android:layout_height="wrap_content" android:layout_margin="4.0dip" android:text="5000" android:layout_weight="1.0" android:inputType="numberDecimal" android:textDirection="ltr" style="@style/EditTextsimple" />
+                <TextView android:textSize="15.0dip" android:textColor="@color/Black" android:id="@id/code" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="4.0dip" android:text="سعر شراءها" />
+                <EditText android:textSize="15.0dip" android:textColor="@color/Blue" android:gravity="center" android:id="@id/buy_price" android:layout_width="80.0dip" android:layout_height="wrap_content" android:layout_margin="4.0dip" android:text="5300" android:layout_weight="1.0" android:inputType="numberDecimal" android:textDirection="ltr" style="@style/EditTextsimple" />
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:id="@id/linearfree" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="5.0dip">
+                <TextView android:textSize="15.0dip" android:textColor="@color/Red" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="4.0dip" android:text="عدد الوحدات" />
+                <EditText android:textSize="15.0dip" android:textColor="@color/Blue" android:gravity="center" android:id="@id/sale_qty" android:layout_width="80.0dip" android:layout_height="wrap_content" android:layout_margin="4.0dip" android:text="5000" android:layout_weight="1.0" android:inputType="numberDecimal" android:textDirection="ltr" style="@style/EditTextsimple" />
+                <TextView android:textSize="15.0dip" android:textColor="@color/Red" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="4.0dip" android:text="سعر مبيعها" />
+                <EditText android:textSize="15.0dip" android:textColor="@color/Blue" android:gravity="center" android:id="@id/sale_price" android:layout_width="80.0dip" android:layout_height="wrap_content" android:layout_margin="4.0dip" android:text="5000" android:layout_weight="1.0" android:inputType="numberDecimal" android:textDirection="ltr" style="@style/EditTextsimple" />
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:id="@id/L_showdetail" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <ImageButton android:id="@id/btn_savechange" android:background="@drawable/listpn" android:layout_width="40.0dip" android:layout_height="40.0dip" android:layout_marginStart="5.0dip" android:layout_marginEnd="5.0dip" />
+                <TextView android:textSize="15.0dip" android:textStyle="bold" android:textColor="@color/Black" android:gravity="center|right" android:id="@id/btn_savechange1" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="حفظ التغييرات" android:layout_weight="1.0" />
+                <ImageButton android:id="@id/btn_showDetail" android:background="@drawable/listpoint" android:layout_width="40.0dip" android:layout_height="40.0dip" android:layout_marginStart="5.0dip" android:layout_marginEnd="5.0dip" />
+                <TextView android:textSize="15.0dip" android:textStyle="bold" android:textColor="@color/Black" android:gravity="center|right" android:id="@id/btn_showDetail1" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="تفاصيل الفئات" android:layout_weight="1.0" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</android.support.v7.widget.CardView>

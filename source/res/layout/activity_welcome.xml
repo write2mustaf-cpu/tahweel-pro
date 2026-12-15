@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/background" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <ImageView android:layout_width="100.0dip" android:layout_height="100.0dip" android:layout_marginBottom="20.0dip" android:src="@mipmap/tools" />
+        <TextView android:textColor="@color/White" android:gravity="center" android:layout_gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="شكرا لاختياركم تطبيق تحويل الرصيد \n\n التطبيق مخصص لاصحاب خطوط التحويل في سوريا فقط\n\n  يتطلب التطبيق بعض الصلاحيات\n لتخزين قاعدة البيانات\n والقيام بعملية تحويل الرصيد\n" />
+        <TextView android:textColor="@color/White" android:gravity="center" android:layout_gravity="center" android:id="@id/contunie" android:background="#ff002b99" android:padding="10.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ابدأ العمل" android:paddingStart="20.0dip" android:paddingEnd="20.0dip" />
+    </LinearLayout>
+</LinearLayout>

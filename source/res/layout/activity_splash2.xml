@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout android:background="@color/main1" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <ImageView android:id="@id/imageViewSplash" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/background_splash" android:scaleType="fitCenter" android:layout_weight="1.0" />
+        <TextView android:textSize="32.0sp" android:textColor="@color/White" android:gravity="center" android:layout_gravity="center" android:id="@id/txtSdkNote" android:padding="16.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="التطبيق لا يعمل على هذا الجهاز\n يعمل على الأندرويد 12 وما دون ، " android:fontFamily="@font/jazeera" />
+        <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="@color/White" android:gravity="center" android:layout_gravity="center" android:id="@id/version" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_weight="7.0" android:fontFamily="@font/jazeera" />
+    </LinearLayout>
+</android.support.constraint.ConstraintLayout>

@@ -1,0 +1,73 @@
+name: "💥 الإبلاغ عن انهيار التطبيق"
+description: "أبلغ عن إغلاق مفاجئ للتطبيق مع تفاصيل اللحظة التي حدث فيها."
+title: "[انهيار] "
+labels: ["crash", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        الانهيار يعني إغلاق التطبيق فجأة أو توقفه عن الاستجابة. كل معلومة عن اللحظة التي سبقت
+        الانهيار تقرّبنا من السبب.
+  - type: input
+    id: app_version
+    attributes:
+      label: "إصدار التطبيق"
+      placeholder: "78.6"
+    validations:
+      required: true
+  - type: dropdown
+    id: android_version
+    attributes:
+      label: "إصدار أندرويد"
+      options:
+        - "Android 5 (API 21)"
+        - "Android 6 (API 23)"
+        - "Android 7 (API 24-25)"
+        - "Android 8 (API 26-27)"
+        - "Android 9 (API 28)"
+        - "Android 10 (API 29)"
+        - "Android 11 أو أحدث"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: "نوع الجهاز والذاكرة"
+      placeholder: "مثال: Xiaomi Redmi 9A — 2GB RAM"
+    validations:
+      required: true
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: "تكرار الانهيار"
+      options:
+        - "في كل مرة"
+        - "غالبًا"
+        - "أحيانًا"
+        - "مرة واحدة فقط"
+    validations:
+      required: true
+  - type: textarea
+    id: when
+    attributes:
+      label: "ماذا كنت تفعل قبل الانهيار مباشرة؟"
+      placeholder: "مثال: أدخلت رقمًا في شاشة التحويل ثم ضغطت زر وحدات."
+    validations:
+      required: true
+  - type: textarea
+    id: crash_log
+    attributes:
+      label: "نص رسالة الخطأ أو سجل التشخيص"
+      description: "من داخل التطبيق: القائمة ← حول التطبيق والدعم ← سجل التشخيص، ثم انسخ النص."
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: data_loss
+    attributes:
+      label: "الأثر"
+      options:
+        - label: "فقدت بيانات أو عمليات بعد الانهيار."
+          required: false
+        - label: "الانهيار يتكرر بعد إعادة تشغيل التطبيق."
+          required: false

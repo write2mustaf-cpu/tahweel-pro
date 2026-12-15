@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:layout_gravity="fill_horizontal" android:layout_width="wrap_content" android:layout_height="1.0dip" />
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <TextView android:gravity="center" android:padding="10.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip" android:text="لتفعيل نظام الطلبات يجب منح الصلاحيات للتطبيق من الإعدادات كما في الصورة" />
+        <ImageButton android:background="@drawable/enable_orders" android:layout_width="fill_parent" android:layout_height="100.0dip" />
+        <TextView android:textColor="@color/Green" android:gravity="center" android:padding="10.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:layout_marginBottom="8.0dip" android:text="ملاحظة: إذا كانت الصلاحية مفعلة ، قم بالغاء تفعيلها ثم اعادة التفعيل" />
+        <TextView android:textColor="@color/White" android:gravity="center" android:id="@id/btnEnableNotificationAccess" android:background="@drawable/back2_no_boarder" android:padding="10.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:layout_marginBottom="8.0dip" android:text="اضغط هنا لمنح الصلاحيات" />
+    </LinearLayout>
+</RelativeLayout>

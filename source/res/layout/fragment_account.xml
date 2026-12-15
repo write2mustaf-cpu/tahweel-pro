@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:background="@mipmap/blankback" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layoutDirection="rtl"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:orientation="horizontal" android:background="@mipmap/blankback" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <EditText android:gravity="center" android:layout_gravity="center" android:id="@id/header" android:background="@drawable/rectangelback" android:layout_width="fill_parent" android:layout_height="35.0dip" android:layout_margin="4.0dip" android:hint="ابحث في الاسماء" android:layout_weight="1.0" android:inputType="textNoSuggestions" style="@style/EditTextsimple" />
+            <ImageButton android:id="@id/btn_search" android:background="@mipmap/ic_menu_search" android:layout_width="40.0dip" android:layout_height="40.0dip" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textColor="@color/White" android:gravity="center" android:layout_gravity="center" android:id="@id/getfromcontact" android:background="@color/main1" android:layout_width="fill_parent" android:layout_height="30.0dip" android:text="الاختيار من جهات اتصال الهاتف" android:layout_weight="1.0" />
+            <ImageButton android:id="@id/getfromcontact1" android:background="@mipmap/contact" android:layout_width="40.0dip" android:layout_height="40.0dip" />
+        </LinearLayout>
+        <LinearLayout android:background="@color/Brown" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+        <android.support.v7.widget.RecyclerView android:id="@id/recycler_view" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_margin="5.0dip" android:layout_weight="1.0" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,35 @@
+.class abstract Lv2/m0;
+.super Lv2/o0;
+.source "SourceFile"
+
+
+# direct methods
+.method protected constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Lv2/o0;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public c(Ljava/lang/StringBuffer;)V
+    .locals 2
+
+    .line 1
+    invoke-virtual {p0}, Lv2/m0;->j()D
+
+    move-result-wide v0
+
+    invoke-static {v0, v1}, Ljava/lang/Double;->toString(D)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
+
+    return-void
+.end method
+
+.method public abstract j()D
+.end method

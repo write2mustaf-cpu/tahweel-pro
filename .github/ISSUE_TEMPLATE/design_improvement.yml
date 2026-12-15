@@ -1,0 +1,54 @@
+name: "🎨 اقتراح تحسين التصميم"
+description: "اقترح تحسينًا على الواجهة أو الألوان أو الخطوط أو ترتيب العناصر."
+title: "[تصميم] "
+labels: ["design"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        التصميم يخدم السرعة والدقة. صف الشاشة والمشكلة البصرية، وأرفق لقطة إن أمكن.
+  - type: input
+    id: screen
+    attributes:
+      label: "الشاشة أو القسم"
+      placeholder: "مثال: الشاشة الرئيسية — أزرار وحدات/فواتير/كاش"
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: "ما المزعج في التصميم الحالي؟"
+      description: "مثال: حجم الخط صغير عند القراءة تحت الشمس، أو الأزرار متقاربة."
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: "الاقتراح"
+      description: "صف التغيير المطلوب بدقة: مكان العنصر، حجمه، لونه، ترتيبه."
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: "لقطة شاشة أو رسم توضيحي"
+    validations:
+      required: false
+  - type: dropdown
+    id: device_size
+    attributes:
+      label: "حجم الشاشة المستخدم"
+      options:
+        - "صغير (أقل من 5 بوصة)"
+        - "متوسط (5 إلى 6 بوصات)"
+        - "كبير (أكثر من 6 بوصات)"
+        - "تابلت"
+    validations:
+      required: true
+  - type: checkboxes
+    id: rtl
+    attributes:
+      label: "تأكيدات"
+      options:
+        - label: "الاقتراح يحافظ على دعم الاتجاه من اليمين إلى اليسار (RTL)."
+          required: true

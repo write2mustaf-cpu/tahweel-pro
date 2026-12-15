@@ -1,0 +1,94 @@
+# 6. التنزيل والتحقق
+
+## أحدث إصدار
+
+| البند | القيمة |
+|---|---|
+| الإصدار | `v80.22` |
+| الملف | `TahweelPro-80.22.apk` |
+| تاريخ النشر | 2026-12-12 |
+| الحجم | 5,212,602 بايت (4.97 MiB) |
+| versionName / versionCode | 78.6 / 78 |
+| المعمارية | Universal (بدون مكتبات أصلية) |
+| متطلبات أندرويد | Android 5.0 (API 21) وأحدث — targetSdk 29 |
+| التوقيع | v1 + v2 + v3 |
+
+**رابط مباشر:**
+<https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.22/TahweelPro-80.22.apk>
+
+## كل الإصدارات
+
+كل الأرقام أدناه محسوبة من الملفات المرفقة فعليًا بالإصدارات (وليست تقديرية)، والنسخة المرجعية
+مسجّلة آليًا في [`config/artifacts.json`](../config/artifacts.json).
+
+| الإصدار | التاريخ | الحجم | SHA-256 | التنزيل |
+|---|---|---|---|---|
+| `v80.22` | 2026-12-12 | 5,212,602 بايت (4.97 MiB) | `7139dde0f6e9eb50cb37a243a02b623c235ae8454d0bb29335937e0d476912bd` | [APK](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.22/TahweelPro-80.22.apk) |
+| `v80.21` | 2026-12-12 | 5,212,602 بايت (4.97 MiB) | `4db83681f44bd2ea2b0b0aefb9993893722ece3c8983c09dab7ec5dc9dcdf388` | [APK](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.21/TahweelPro-80.21.apk) |
+| `v80.20` | 2026-12-12 | 5,212,602 بايت (4.97 MiB) | `daa7b7c9ebf3d59e1a792af6876a77cd2274185ef658b1eed9c57d7e04e842bb` | [APK](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.20/TahweelPro-80.20.apk) |
+| `v80.19` | 2026-12-12 | 5,224,269 بايت (4.98 MiB) | `306af99335f3c9c66822a86e9cec8c754a7e30aa1a1dcf21db3d83436180df54` | [APK](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.19/TahweelPro-80.19.apk) |
+| `v80.18` | 2026-12-12 | 5,224,269 بايت (4.98 MiB) | `6a52ce3a64548aa9cc5e25a8132f9460cc8547506d1a0c95215443e39a809098` | [APK](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.18/TahweelPro-80.18.apk) |
+| `v80.17` | 2026-12-12 | 5,224,269 بايت (4.98 MiB) | `e16514fa3d80e56e3c62e1f4b343161fad4ab958905f2587c2e9b4de380a659b` | [APK](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.17/TahweelPro-80.17.apk) |
+
+**ملفات المصدر والبناء:** الشيفرة الكاملة في مجلد [`source/`](../source) داخل هذا المستودع، وملفات
+البناء (`build.gradle.kts`، `settings.gradle.kts`، `gradlew`، `gradle/wrapper/`) في الجذر. لا يوجد
+ملف ZIP بديل — استنساخ المستودع يعطيك المشروع القابل للبناء كاملًا.
+
+الملف `TahweelPro-80.22.apk` في جذر المستودع مطابق تمامًا للملف المرفق بالإصدار `v80.22` (نفس البصمة)،
+ويُستخدم كمرجع في اختبارات التحقق.
+
+## كيف تتحقق من الملف؟
+
+### Linux / macOS
+
+```bash
+sha256sum TahweelPro-80.22.apk
+```
+
+### Windows (PowerShell)
+
+```powershell
+Get-FileHash .\TahweelPro-80.22.apk -Algorithm SHA256
+```
+
+### التحقق من التوقيع (اختياري، يحتاج Android SDK)
+
+```bash
+apksigner verify --print-certs TahweelPro-80.22.apk
+```
+
+يجب أن تظهر النتيجة `Verifies` مع الشهادة:
+
+```
+Signer #1 certificate DN: CN=TahweelPro, O=EasyBusiness, L=Riyadh, C=SA
+Signer #1 certificate SHA-256 digest: 7c1b310d3627a72cc598f3f857a97471a26264c1c708c42466816269c475f055
+```
+
+إذا كانت البصمة مختلفة، توقف عن التثبيت واحذف الملف.
+
+## ما الذي يجعل الملف موثوقًا؟
+
+1. **التوقيع**: كل إصدار موقّع بمفتاح المطوّر، والتوقيع يُتحقق منه آليًا في
+   `./gradlew verifyRelease` قبل النشر.
+2. **البصمة**: البصمة الكاملة منشورة هنا وفي مرفقات الإصدار.
+3. **المرجع**: نسخة مرجعية داخل المستودع تُقارن بها عمليات البناء من المصدر.
+4. **الشفافية**: كل بناء يخضع لاختبارات تحقق من اسم الحزمة والإصدار والأذونات ومعرّفات الموارد.
+
+## بناء من المصدر بدل التنزيل
+
+إذا كنت لا تثق بالملف الجاهز، ابنِ التطبيق بنفسك:
+
+```bash
+git clone https://github.com/write2mustaf-cpu/tahweel-pro.git
+cd tahweel-pro
+pip install -r requirements-dev.txt
+./gradlew assembleRelease
+```
+
+الناتج `build/apk/TahweelPro-78.6.apk` موقّع بمفتاح البناء العام في `signing/`. لن يُحدّث نسخة مثبتة
+بمفتاح المطوّر، لكنه يعمل كتثبيت مستقل بعد إزالة النسخة السابقة.
+
+## الإبلاغ عن ملف مشكوك فيه
+
+إذا وجدت رابطًا يوزّع التطبيق باسم مختلف أو ببصمة مختلفة، أبلغ عبر
+[قوالب البلاغات](https://github.com/write2mustaf-cpu/tahweel-pro/issues/new/choose) فورًا.

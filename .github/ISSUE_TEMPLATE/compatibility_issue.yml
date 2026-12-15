@@ -1,0 +1,62 @@
+name: "📱 الإبلاغ عن مشكلة توافق"
+description: "أبلغ عن مشكلة تظهر على جهاز أو إصدار أندرويد أو شريحة معينة."
+title: "[توافق] "
+labels: ["compatibility", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        استخدم هذا القالب عندما يعمل التطبيق على جهاز ولا يعمل على آخر، أو عندما تظهر مشكلة
+        مرتبطة بإصدار أندرويد أو شبكة معينة.
+  - type: input
+    id: device
+    attributes:
+      label: "الجهاز الذي تظهر عليه المشكلة"
+      placeholder: "مثال: Infinix Hot 10"
+    validations:
+      required: true
+  - type: dropdown
+    id: android_version
+    attributes:
+      label: "إصدار أندرويد"
+      options:
+        - "Android 5 (API 21)"
+        - "Android 6 (API 23)"
+        - "Android 7 (API 24-25)"
+        - "Android 8 (API 26-27)"
+        - "Android 9 (API 28)"
+        - "Android 10 (API 29)"
+        - "Android 11 أو أحدث"
+    validations:
+      required: true
+  - type: dropdown
+    id: network
+    attributes:
+      label: "الشبكة المستخدمة"
+      options:
+        - "MTN"
+        - "SYR (Syriatel)"
+        - "الاثنتان"
+        - "بدون شريحة"
+    validations:
+      required: true
+  - type: input
+    id: working_device
+    attributes:
+      label: "هل يعمل التطبيق على جهاز آخر؟"
+      description: "اذكر الجهاز الذي يعمل عليه إن وُجد."
+    validations:
+      required: false
+  - type: textarea
+    id: behavior
+    attributes:
+      label: "ما الذي لا يعمل على هذا الجهاز؟"
+      description: "مثال: لا يظهر مربع USSD، أو الكاميرا لا تفتح، أو لا تُحفظ النسخة الاحتياطية."
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: "سجل التشخيص أو لقطة الشاشة"
+    validations:
+      required: false

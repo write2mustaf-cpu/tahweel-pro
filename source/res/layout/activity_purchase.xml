@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:background="@drawable/background" android:layout_width="fill_parent" android:layout_height="fill_parent" android:fillViewport="true" android:layoutDirection="rtl"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="22.0sp" android:textStyle="bold" android:textColor="@color/White" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dip" android:text="شراء التطبيق" />
+        <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:id="@id/layoutPrice" android:background="@drawable/back_white" android:padding="10.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip">
+            <TextView android:textSize="13.0sp" android:textColor="#ff666666" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="سعر التطبيق" />
+            <TextView android:textSize="24.0sp" android:textStyle="bold" android:textColor="@color/Green" android:id="@id/txtPrice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8.0dip" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:id="@id/layoutPaymentMethod" android:background="@drawable/back_white" android:padding="12.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip">
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="@color/Green" android:id="@id/txtPaymentMethodName" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                <TextView android:textSize="14.0sp" android:textColor="#ff333333" android:id="@id/txtPaymentInfo" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8.0dip" />
+            </LinearLayout>
+            <ImageView android:layout_gravity="center" android:id="@id/imgQrPayment" android:visibility="gone" android:layout_width="120.0dip" android:layout_height="120.0dip" android:layout_marginTop="8.0dip" />
+            <TextView android:textSize="13.0sp" android:textColor="#ff8b6914" android:gravity="center" android:id="@id/txtNotes" android:background="#fffff9e6" android:padding="8.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" />
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/layoutThesn" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
+                <TextView android:textSize="13.0sp" android:textColor="#ff666666" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="معرف التطبيق: " />
+                <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/Green" android:id="@id/txtThesn" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/btnWhatsapp" android:background="@drawable/back7" android:padding="10.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip">
+            <ImageView android:layout_width="20.0dip" android:layout_height="20.0dip" android:src="@mipmap/whatsapp1" android:layout_marginEnd="6.0dip" />
+            <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="@color/White" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="تواصل معنا عبر الوتساب" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/btnContactDealers" android:background="@drawable/back5" android:padding="10.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/White" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="تواصل مع وكلائنا للشراء" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

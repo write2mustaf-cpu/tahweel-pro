@@ -1,0 +1,82 @@
+name: "🐞 الإبلاغ عن خطأ"
+description: "أبلغ عن خطأ في وظيفة موجودة داخل التطبيق مع خطوات إعادة إنتاجه."
+title: "[خطأ] "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        شكرًا على الإبلاغ. املأ الحقول التالية بدقة، فكل حقل يساعد على تقليل وقت الإصلاح.
+        **لا تُرفق بيانات عملاء حقيقية أو قاعدة البيانات كاملة.**
+  - type: input
+    id: app_version
+    attributes:
+      label: "إصدار التطبيق (versionName)"
+      description: "تجده في القائمة الجانبية ← حول التطبيق والدعم، أو من اسم ملف APK."
+      placeholder: "78.6"
+    validations:
+      required: true
+  - type: dropdown
+    id: android_version
+    attributes:
+      label: "إصدار أندرويد"
+      options:
+        - "Android 5 (API 21)"
+        - "Android 6 (API 23)"
+        - "Android 7 (API 24-25)"
+        - "Android 8 (API 26-27)"
+        - "Android 9 (API 28)"
+        - "Android 10 (API 29)"
+        - "Android 11 أو أحدث"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: "نوع الجهاز"
+      placeholder: "مثال: Samsung Galaxy A10s"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "الخطوات لإعادة إنتاج المشكلة"
+      description: "اكتب خطوة في كل سطر، بدءًا من فتح التطبيق."
+      placeholder: |
+        1. افتح التطبيق
+        2. اختر وحدات MTN
+        3. أدخل الرقم 09xxxxxxxx
+        4. اضغط تحويل
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "السلوك المتوقع"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "السلوك الفعلي"
+      description: "ماذا حدث بدلًا من المتوقع؟"
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: "لقطات شاشة أو تسجيل"
+      description: "اسحب الصور هنا. أخفِ الأرقام الحقيقية."
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: "تأكيدات"
+      options:
+        - label: "بحثت في الأسئلة الشائعة والمشاكل المفتوحة ولم أجد نفس المشكلة."
+          required: true
+        - label: "أستخدم أحدث إصدار منشور."
+          required: true
+        - label: "لم أُرفق بيانات عملاء حقيقية."
+          required: true

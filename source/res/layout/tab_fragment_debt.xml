@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layoutDirection="rtl"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="8.0dip" android:layout_marginBottom="8.0dip" android:layout_marginStart="8.0dip" android:layout_marginEnd="8.0dip">
+        <LinearLayout android:gravity="center" android:layout_gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <EditText android:textStyle="bold" android:textColor="@color/Brown" android:gravity="center" android:id="@id/etSearch" android:paddingTop="4.0dip" android:paddingBottom="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" android:layout_marginTop="8.0dip" android:layout_marginRight="8.0dip" android:layout_marginBottom="8.0dip" android:hint="البحث في الاسم" android:layout_weight="1.0" android:inputType="textNoSuggestions" android:textDirection="ltr" style="@style/EditTextsimple" />
+            <ImageView android:id="@id/btnPrint" android:layout_width="30.0dip" android:layout_height="30.0dip" android:src="@drawable/baseline_print_24" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textStyle="bold" android:gravity="center" android:id="@id/btnTabCustomer" android:paddingTop="4.0dip" android:paddingBottom="4.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="4.0dip" android:text="ديون الزبائن" android:layout_weight="1.0" android:fontFamily="@font/jazeera_backup" />
+            <TextView android:textStyle="bold" android:textColor="@color/Black" android:gravity="center" android:id="@id/btnTabSupplier" android:paddingTop="4.0dip" android:paddingBottom="4.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="4.0dip" android:text="ديون الموردين" android:layout_weight="1.0" android:fontFamily="@font/jazeera_backup" />
+        </LinearLayout>
+        <android.support.v7.widget.RecyclerView android:id="@id/recycler_view" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_margin="5.0dip" android:layout_weight="1.0" />
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textStyle="bold" android:textColor="@color/White" android:gravity="center" android:background="@color/main1" android:paddingTop="4.0dip" android:paddingBottom="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="2.0dip" android:layout_marginRight="2.0dip" android:text="مجموع لنا" android:layout_weight="1.0" android:fontFamily="@font/jazeera_backup" />
+            <TextView android:textStyle="bold" android:textColor="@color/White" android:gravity="center" android:background="@color/main1" android:paddingTop="4.0dip" android:paddingBottom="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="2.0dip" android:layout_marginRight="2.0dip" android:text="مجموع علينا" android:layout_weight="1.0" android:fontFamily="@font/jazeera_backup" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textStyle="bold" android:gravity="center" android:id="@id/txtTotalDebtUs" android:paddingTop="4.0dip" android:paddingBottom="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="2.0dip" android:layout_marginRight="2.0dip" android:text="0" android:layout_weight="1.0" android:fontFamily="@font/jazeera_backup" />
+            <TextView android:textStyle="bold" android:textColor="@color/Black" android:gravity="center" android:id="@id/txtTotalDebtThem" android:paddingTop="4.0dip" android:paddingBottom="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="2.0dip" android:layout_marginRight="2.0dip" android:text="0" android:layout_weight="1.0" android:fontFamily="@font/jazeera_backup" />
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

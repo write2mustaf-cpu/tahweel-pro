@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout android:layout_width="fill_parent" android:layout_height="fill_parent" android:layoutDirection="rtl" app:layout_behavior="@string/appbar_scrolling_view_behavior"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:orientation="horizontal" android:id="@id/L_showdetail" android:layout_width="fill_parent" android:layout_height="30.0dip" android:layout_margin="2.0dip">
+            <TextView android:textStyle="bold" android:textColor="@color/White" android:gravity="center" android:id="@id/btn_print" android:background="@drawable/back2" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="طباعة" android:layout_weight="2.0" android:layout_marginStart="3.0dip" android:layout_marginEnd="3.0dip" />
+            <TextView android:textStyle="bold" android:textColor="@color/White" android:gravity="center" android:id="@id/btn_export" android:background="@drawable/back6" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="تصدير" android:layout_weight="2.0" android:layout_marginStart="3.0dip" android:layout_marginEnd="3.0dip" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:id="@id/obj_L0" android:background="@color/Brown" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textColor="@color/White" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="النقدي" android:layout_weight="1.0" />
+            <TextView android:textColor="@color/White" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="الديون" android:layout_weight="1.0" />
+            <TextView android:textColor="@color/White" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="الدفعات" android:layout_weight="1.0" />
+            <TextView android:textColor="@color/White" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="المبلغ المتبقي" android:layout_weight="1.0" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:id="@id/obj_L" android:background="@color/LightGoldenrodYellow" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textColor="@color/Green" android:gravity="center" android:id="@id/cash" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="0" android:layout_weight="1.0" />
+            <TextView android:textColor="@color/Black" android:gravity="center" android:id="@id/dept" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="0" android:layout_weight="1.0" />
+            <TextView android:textColor="@color/Brown" android:gravity="center" android:id="@id/pay" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="0" android:layout_weight="1.0" />
+            <TextView android:textColor="@color/Blue" android:gravity="center" android:id="@id/balance" android:layout_width="fill_parent" android:layout_height="30.0dip" android:text="0" android:layout_weight="1.0" />
+        </LinearLayout>
+        <TextView android:background="@color/Brown" android:layout_width="fill_parent" android:layout_height="2.0dip" />
+        <android.support.v7.widget.RecyclerView android:id="@id/r_bellItem" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_margin="5.0dip" android:layout_weight="1.0" />
+    </LinearLayout>
+</android.support.constraint.ConstraintLayout>

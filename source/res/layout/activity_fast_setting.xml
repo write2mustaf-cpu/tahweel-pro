@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout android:layout_width="fill_parent" android:layout_height="fill_parent" android:layoutDirection="rtl"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <TextView android:textColor="@color/Red" android:gravity="center" android:layout_gravity="center" android:layout_width="fill_parent" android:layout_height="40.0dip" android:text="اختر النموذج المقابل" />
+        <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="40.0dip" android:layout_marginTop="4.0dip">
+            <TextView android:textStyle="bold" android:textColor="@color/main1" android:gravity="center" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="MTN وحدات" android:layout_weight="2.0" />
+            <Spinner android:gravity="center" android:layout_gravity="center" android:id="@id/profiel1" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_weight="1.0" />
+        </LinearLayout>
+        <View android:background="@color/Brown" android:layout_width="fill_parent" android:layout_height="2.0dip" />
+        <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="40.0dip" android:layout_marginTop="4.0dip">
+            <TextView android:textStyle="bold" android:textColor="@color/main1" android:gravity="center" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="MTN فواتير" android:layout_weight="2.0" />
+            <Spinner android:gravity="center" android:layout_gravity="center" android:id="@id/profiel2" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_weight="1.0" />
+        </LinearLayout>
+        <View android:background="@color/Brown" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="2.0dip" />
+        <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="40.0dip" android:layout_marginTop="4.0dip">
+            <TextView android:textStyle="bold" android:textColor="@color/main1" android:gravity="center" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="MTN كاش" android:layout_weight="2.0" />
+            <Spinner android:gravity="center" android:layout_gravity="center" android:id="@id/profileCashMtn" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_weight="1.0" />
+        </LinearLayout>
+        <View android:background="@color/Brown" android:layout_width="fill_parent" android:layout_height="2.0dip" />
+        <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="40.0dip" android:layout_marginTop="4.0dip">
+            <TextView android:textStyle="bold" android:textColor="@color/main1" android:gravity="center" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="Syriatel وحدات" android:layout_weight="2.0" />
+            <Spinner android:gravity="center" android:layout_gravity="center" android:id="@id/profiel3" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_weight="1.0" />
+        </LinearLayout>
+        <View android:background="@color/Brown" android:layout_width="fill_parent" android:layout_height="2.0dip" />
+        <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="40.0dip" android:layout_marginTop="4.0dip">
+            <TextView android:textStyle="bold" android:textColor="@color/main1" android:gravity="center" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="Syriatel فواتير" android:layout_weight="2.0" />
+            <Spinner android:gravity="center" android:layout_gravity="center" android:id="@id/profiel4" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_weight="1.0" />
+        </LinearLayout>
+        <View android:background="@color/Brown" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="2.0dip" />
+        <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="40.0dip" android:layout_marginTop="4.0dip">
+            <TextView android:textStyle="bold" android:textColor="@color/main1" android:gravity="center" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="Syriatel كاش" android:layout_weight="2.0" />
+            <Spinner android:gravity="center" android:layout_gravity="center" android:id="@id/profileCashSyriatel" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_weight="1.0" />
+        </LinearLayout>
+        <View android:background="@color/Brown" android:layout_width="fill_parent" android:layout_height="2.0dip" />
+        <LinearLayout android:gravity="center" android:layout_gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="5.0dip">
+            <ImageButton android:id="@id/save1" android:background="@drawable/save" android:visibility="gone" android:layout_width="40.0dip" android:layout_height="40.0dip" android:layout_marginStart="5.0dip" android:layout_marginEnd="5.0dip" />
+            <TextView android:textStyle="bold" android:textColor="@color/White" android:gravity="center" android:id="@id/save2" android:background="@drawable/back1" android:padding="4.0dip" android:layout_width="wrap_content" android:layout_height="40.0dip" android:layout_margin="3.0dip" android:text="حفظ التغييرات" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:layout_gravity="center" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:layout_marginBottom="5.0dip">
+            <ImageButton android:id="@id/change1" android:background="@drawable/listpoint" android:visibility="visible" android:layout_width="40.0dip" android:layout_height="40.0dip" android:layout_marginStart="5.0dip" android:layout_marginEnd="5.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+</android.support.constraint.ConstraintLayout>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_margin="2.0dip" android:layoutDirection="rtl"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:id="@id/showdept" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="8.0dip">
+            <ImageButton android:background="@drawable/listpn" android:layout_width="@dimen/accounting_icon_size" android:layout_height="@dimen/accounting_icon_size" />
+            <TextView android:textSize="@dimen/accounting_font_size" android:textColor="@color/Brown" android:layout_gravity="center" android:paddingTop="4.0dip" android:paddingBottom="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="6.0dip" android:text="كشف حساب الزبائن" />
+        </LinearLayout>
+        <TextView android:background="@color/LightGrey" android:layout_width="fill_parent" android:layout_height="2.0dip" />
+        <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:id="@id/addpay" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="3.0dip">
+            <ImageButton android:background="@drawable/add4" android:layout_width="@dimen/accounting_icon_size" android:layout_height="@dimen/accounting_icon_size" />
+            <TextView android:textSize="@dimen/accounting_font_size" android:textColor="@color/Brown" android:layout_gravity="center" android:paddingTop="4.0dip" android:paddingBottom="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="6.0dip" android:text="اضافة دفعة من الزبون" />
+        </LinearLayout>
+        <TextView android:background="@color/LightGrey" android:layout_width="fill_parent" android:layout_height="2.0dip" />
+        <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:id="@id/addpayus" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="3.0dip">
+            <ImageButton android:background="@drawable/add1" android:layout_width="@dimen/accounting_icon_size" android:layout_height="@dimen/accounting_icon_size" />
+            <TextView android:textSize="@dimen/accounting_font_size" android:textColor="@color/Brown" android:layout_gravity="center" android:paddingTop="4.0dip" android:paddingBottom="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="6.0dip" android:text="اضافة دين على الزبون" />
+        </LinearLayout>
+        <TextView android:background="@color/LightGrey" android:layout_width="fill_parent" android:layout_height="2.0dip" />
+        <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:id="@id/btnAddNewAccount" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="3.0dip">
+            <ImageButton android:background="@drawable/baseline_person_add_24" android:layout_width="@dimen/accounting_icon_size" android:layout_height="@dimen/accounting_icon_size" />
+            <TextView android:textSize="@dimen/accounting_font_size" android:textColor="@color/Brown" android:layout_gravity="center" android:paddingTop="4.0dip" android:paddingBottom="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="6.0dip" android:text="اضافة زبون جديد" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:id="@id/showCustomerAccounts" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="3.0dip">
+            <ImageButton android:background="@drawable/listpoint" android:layout_width="@dimen/accounting_icon_size" android:layout_height="@dimen/accounting_icon_size" />
+            <TextView android:textSize="@dimen/accounting_font_size" android:textColor="@color/Brown" android:layout_gravity="center" android:paddingTop="4.0dip" android:paddingBottom="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="6.0dip" android:text="عرض قائمة الزبائن" android:layout_marginStart="2.0dip" android:layout_marginEnd="6.0dip" />
+        </LinearLayout>
+        <TextView android:background="@color/LightGrey" android:layout_width="fill_parent" android:layout_height="2.0dip" />
+    </LinearLayout>
+</RelativeLayout>

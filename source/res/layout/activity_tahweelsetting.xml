@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.design.widget.CoordinatorLayout android:layout_width="fill_parent" android:layout_height="fill_parent" android:layoutDirection="rtl"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:id="@id/main" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <ScrollView android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <LinearLayout android:orientation="vertical" android:padding="5.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="3.0dip" android:layout_weight="1.0">
+                <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dip">
+                    <TextView android:textStyle="bold" android:textColor="@color/Black" android:gravity="center" android:id="@id/retail" android:background="@color/LightBlue" android:padding="3.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="المفرق" android:layout_weight="1.0" />
+                    <TextView android:textStyle="bold" android:textColor="@color/Brown" android:gravity="center" android:id="@id/wholesale" android:padding="3.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="الجملة" android:layout_weight="1.0" />
+                    <TextView android:textStyle="bold" android:textColor="@color/Blue" android:gravity="center" android:id="@id/showother" android:background="@color/White" android:padding="3.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="مخصصة" android:layout_weight="1.0" />
+                </LinearLayout>
+                <TextView android:textStyle="bold" android:textColor="@color/White" android:id="@id/save" android:background="@drawable/back7" android:layout_width="wrap_content" android:layout_marginTop="8.0dip" android:layout_marginBottom="8.0dip" android:text="حفظ اعدادات" android:drawablePadding="16.0dip" android:drawableStart="@drawable/round_save_24" android:paddingStart="16.0dip" android:paddingEnd="16.0dip" style="@style/sytle1" />
+                <LinearLayout android:orientation="vertical" android:id="@id/s_l" android:background="@drawable/rectangelback" android:padding="3.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:layout_marginBottom="8.0dip">
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginEnd="3.0dip">
+                        <TextView android:textStyle="bold" android:textColor="@color/Black" android:gravity="center" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="مكان شريحة " />
+                        <ImageButton android:gravity="center" android:layout_gravity="center" android:background="@mipmap/syriatel" android:layout_width="60.0dip" android:layout_height="30.0dip" />
+                        <RadioGroup android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:id="@id/simgroup" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="2.0dip">
+                            <RadioButton android:id="@id/s_sim1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:shadowColor="@color/Green" />
+                            <ImageView android:id="@id/Image_sim1" android:background="@mipmap/sim1" android:layout_width="30.0dip" android:layout_height="30.0dip" />
+                            <Space android:layout_width="40.0dip" android:layout_height="fill_parent" />
+                            <RadioButton android:id="@id/s_sim2" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            <ImageView android:background="@mipmap/sim2" android:layout_width="30.0dip" android:layout_height="30.0dip" />
+                        </RadioGroup>
+                    </LinearLayout>
+                    <LinearLayout android:layout_gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="1.0dip">
+                        <TextView android:textStyle="bold" android:textColor="@color/Brown" android:gravity="center" android:padding="3.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="الرمز السري للشريحة" android:layout_weight="1.0" />
+                        <EditText android:textStyle="bold" android:textColor="@color/Black" android:gravity="center" android:id="@id/s_pass" android:padding="3.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:hint="الرمز هنا" android:layout_weight="1.0" android:inputType="number" android:textDirection="ltr" style="@style/EditTextsimple" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="1.0dip">
+                        <TextView android:textStyle="bold" android:textColor="@color/Brown" android:gravity="center" android:padding="3.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="كود الموزع" android:layout_weight="1.0" />
+                        <EditText android:textStyle="bold" android:textColor="@color/Black" android:gravity="center" android:id="@id/s_code" android:padding="3.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:hint="الكود" android:layout_weight="1.0" android:inputType="number" android:textDirection="ltr" style="@style/EditTextsimple" />
+                    </LinearLayout>
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <CheckBox android:id="@id/chkEnableSyriatelCashRetail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/enable_syriatel_cash" android:fontFamily="@font/jazeera" android:layout_marginStart="8.0dip" android:layout_marginEnd="8.0dip" />
+                        <CheckBox android:id="@id/chkEnableSyriatelFoateerRetail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/enable_syriatel_foateer" android:fontFamily="@font/jazeera" />
+                    </LinearLayout>
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <CheckBox android:id="@id/chkEnableSyriatelUnitWholesale" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="وحدات" android:fontFamily="@font/jazeera" android:layout_marginStart="8.0dip" android:layout_marginEnd="8.0dip" />
+                        <CheckBox android:id="@id/chkEnableSyriatelCashWholesale" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="كاش" android:fontFamily="@font/jazeera" />
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:id="@id/m_l" android:background="@drawable/rectangelback" android:padding="3.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip">
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginEnd="3.0dip">
+                        <TextView android:textStyle="bold" android:textColor="@color/Black" android:gravity="center" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="مكان شريحة " />
+                        <ImageButton android:gravity="center" android:layout_gravity="center" android:background="@mipmap/mtn" android:layout_width="60.0dip" android:layout_height="30.0dip" />
+                        <RadioGroup android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="2.0dip">
+                            <RadioButton android:id="@id/m_sim1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:shadowColor="@color/Green" />
+                            <ImageView android:background="@mipmap/sim1" android:layout_width="30.0dip" android:layout_height="30.0dip" />
+                            <Space android:layout_width="40.0dip" android:layout_height="fill_parent" />
+                            <RadioButton android:id="@id/m_sim2" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            <ImageView android:id="@id/Image_sim2" android:background="@mipmap/sim2" android:layout_width="30.0dip" android:layout_height="30.0dip" />
+                        </RadioGroup>
+                    </LinearLayout>
+                    <LinearLayout android:layout_gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="1.0dip">
+                        <TextView android:textStyle="bold" android:textColor="@color/Brown" android:gravity="center" android:padding="3.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="الرمز السري لشريحة التحويل" android:layout_weight="1.0" />
+                        <EditText android:textStyle="bold" android:textColor="@color/Black" android:gravity="center" android:id="@id/m_pass" android:padding="3.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:hint="الرمز" android:layout_weight="1.0" android:inputType="number" android:textDirection="ltr" style="@style/EditTextsimple" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="1.0dip">
+                        <TextView android:textStyle="bold" android:textColor="@color/Brown" android:gravity="center" android:id="@id/m_code_lable" android:padding="3.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text=" كود الموزع" android:layout_weight="1.0" />
+                        <EditText android:textStyle="bold" android:textColor="@color/Black" android:gravity="center" android:id="@id/m_code" android:padding="3.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:hint="الكود" android:layout_weight="1.0" android:inputType="number" android:textDirection="ltr" style="@style/EditTextsimple" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="1.0dip">
+                        <TextView android:textStyle="bold" android:textColor="@color/Brown" android:gravity="center" android:padding="3.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="الرمز السري الخاص بالكاش" android:layout_weight="1.0" />
+                        <EditText android:textStyle="bold" android:textColor="@color/Black" android:gravity="center" android:id="@id/m_cash_pass" android:padding="3.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:hint="الرمز" android:layout_weight="1.0" android:inputType="number" android:textDirection="ltr" style="@style/EditTextsimple" />
+                    </LinearLayout>
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <CheckBox android:id="@id/chkEnableMtnCashRetail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/enable_syriatel_cash" android:fontFamily="@font/jazeera" android:layout_marginStart="8.0dip" android:layout_marginEnd="8.0dip" />
+                        <CheckBox android:id="@id/chkEnableMtnFoateerRetail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/enable_syriatel_foateer" android:fontFamily="@font/jazeera" />
+                    </LinearLayout>
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <CheckBox android:id="@id/chkEnableMtnUnitWholesale" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="وحدات" android:fontFamily="@font/jazeera" android:layout_marginStart="8.0dip" android:layout_marginEnd="8.0dip" />
+                        <CheckBox android:id="@id/chkEnableMtnCashWholesale" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="كاش" android:fontFamily="@font/jazeera" />
+                        <CheckBox android:id="@id/chkEnableMtnFoateerWholesale" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="فواتير" android:fontFamily="@font/jazeera" />
+                    </LinearLayout>
+                </LinearLayout>
+                <TextView android:textStyle="bold" android:textColor="@color/White" android:gravity="center" android:layout_gravity="center" android:id="@id/activate_response" android:background="@drawable/back2_no_boarder" android:padding="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="16.0dip" android:layout_marginTop="8.0dip" android:layout_marginRight="16.0dip" android:layout_marginBottom="8.0dip" android:text="لتمييز العمليات الناجحة والفاشلة - اضغط هنا" />
+                <LinearLayout android:orientation="horizontal" android:id="@id/retail_header" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <TextView android:textStyle="bold" android:textColor="@color/White" android:gravity="center" android:layout_gravity="center" android:id="@id/auto_detect" android:background="@drawable/back2_no_boarder" android:padding="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="16.0dip" android:layout_marginTop="8.0dip" android:layout_marginRight="16.0dip" android:layout_marginBottom="8.0dip" android:text="اكتشاف اعدادات الشرائح تلقائيا" />
+                    <TextView android:textStyle="bold" android:textColor="@color/White" android:gravity="center" android:layout_gravity="center" android:id="@id/change_pass" android:background="@color/Brown" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="تغيير كلمة سر سيريتل" android:layout_weight="1.0" android:layout_marginStart="1.0dip" android:layout_marginEnd="1.0dip" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:background="@drawable/rectangelback" android:padding="3.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip">
+                    <RadioGroup android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="1.0dip">
+                        <TextView android:textStyle="bold" android:textColor="@color/Brown" android:gravity="center" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="الواجهة الافتراضية" />
+                        <RadioButton android:textStyle="bold" android:id="@id/defualt_retail" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="المفرق" android:layout_weight="1.0" />
+                        <RadioButton android:textStyle="bold" android:gravity="center" android:id="@id/defualt_wholesale" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="الجملة" android:layout_weight="1.0" />
+                    </RadioGroup>
+                    <CheckBox android:gravity="start|center" android:id="@id/chkShowOnlyWholesale" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginBottom="5.0dip" android:text="عرض خدمات الجملة فقط" android:fontFamily="@font/jazeera" android:layoutDirection="ltr" />
+                    <CheckBox android:gravity="start|center" android:id="@id/updatebalance" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginBottom="5.0dip" android:text="تحديث الرصيد تلقائيا بعد طلبه من الشركة" android:fontFamily="@font/jazeera" android:layoutDirection="ltr" />
+                    <CheckBox android:gravity="start|center" android:id="@id/enablebluetooth" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginBottom="5.0dip" android:text="تفعيل الاتصال بجهاز الملحق" android:fontFamily="@font/jazeera" android:layoutDirection="ltr" />
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:layout_marginStart="30.0dip" android:layout_marginEnd="40.0dip" />
+            </LinearLayout>
+        </ScrollView>
+        <LinearLayout android:orientation="horizontal" android:id="@id/footerL" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="vertical" android:id="@id/btn_jomla" android:background="@color/Lavender" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_margin="2.0dip" android:layout_weight="1.0">
+                <ImageView android:layout_gravity="center" android:id="@id/btn_price1" android:layout_width="30.0dip" android:layout_height="30.0dip" android:src="@drawable/listpoint" />
+                <TextView android:textColor="@color/Black" android:gravity="center" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="اسعار الرصيد" />
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:id="@id/btn_setting" android:background="@color/Lavender" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_margin="2.0dip" android:layout_weight="1.0">
+                <ImageView android:layout_gravity="center" android:id="@id/btn_setting1" android:background="@mipmap/setting2" android:layout_width="30.0dip" android:layout_height="30.0dip" />
+                <TextView android:textColor="@color/Black" android:gravity="center" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="اعدادات وصلاحيات" />
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:id="@id/btn_customer" android:background="@color/Lavender" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_margin="2.0dip" android:layout_weight="1.0">
+                <ImageView android:layout_gravity="center" android:id="@id/btn_customer1" android:background="@mipmap/person" android:layout_width="30.0dip" android:layout_height="30.0dip" />
+                <TextView android:textColor="@color/Black" android:gravity="center" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="اسماء الزبائن" />
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:id="@id/btn_backup" android:background="@color/Lavender" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_margin="2.0dip" android:layout_weight="1.0">
+                <ImageView android:layout_gravity="center" android:id="@id/btn_backup1" android:background="@mipmap/restore2" android:layout_width="30.0dip" android:layout_height="29.0dip" />
+                <TextView android:textColor="@color/Black" android:gravity="center" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="صيانة البيانات" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</android.support.design.widget.CoordinatorLayout>

@@ -1,0 +1,107 @@
+"""source/ must be a complete, self-consistent apktool project."""
+
+from __future__ import annotations
+
+import re
+import xml.etree.ElementTree as ET
+
+import apk_tools
+
+ANDROID_NS = apk_tools.ANDROID_NS
+
+
+def test_manifest_declares_expected_identity(root):
+    manifest = (root / "source" / "AndroidManifest.xml").read_text(encoding="utf-8")
+    assert f'package="{apk_tools.EXPECTED_PACKAGE}"' in manifest
+    assert 'android:supportsRtl="true"' in manifest
+    assert 'android:allowBackup="true"' in manifest
+
+
+def test_manifest_keeps_every_original_component(root):
+    activities = apk_tools.manifest_activities(root / "source")
+    expected = {
+        "com.easybusiness.fadi.tahweelpro.MainActivity",
+        "com.easybusiness.fadi.tahweelpro.splash2",
+        "com.easybusiness.fadi.tahweelpro.unitcalc",
+        "com.easybusiness.fadi.tahweelpro.accounting",
+        "com.easybusiness.fadi.tahweelpro.fast",
+        "com.easybusiness.fadi.tahweelpro.premium.backup.DailyBackupActivity",
+        "com.easybusiness.fadi.tahweelpro.retail_prices.UpdateRetailPriceActivity",
+    }
+    assert expected <= set(activities)
+
+    manifest = (root / "source" / "AndroidManifest.xml").read_text(encoding="utf-8")
+    for service in (
+        "com.easybusiness.fadi.tahweelpro.USSDService",
+        "com.easybusiness.fadi.tahweelpro.orders.services.MyNotificationListenerService",
+    ):
+        assert service in manifest
+
+    assert apk_tools.manifest_launcher(root / "source") == "com.easybusiness.fadi.tahweelpro.splash2"
+
+
+def test_manifest_permissions_are_documented(root):
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    docs = (root / "docs" / "05-requirements.md").read_text(encoding="utf-8")
+    permissions = apk_tools.manifest_permissions(root / "source")
+    assert len(permissions) == 15
+    for permission in permissions:
+        short = permission.split(".")[-1]
+        assert short in readme or short in docs, f"{short} is not documented"
+
+
+def test_apktool_config_matches_manifest(root):
+    config = apk_tools.apktool_config(root / "source")
+    manifest = (root / "source" / "AndroidManifest.xml").read_text(encoding="utf-8")
+    assert config["versionInfo"]["versionName"] in ("78.6",)
+    assert config["versionInfo"]["versionCode"] == "78"
+    assert f'android:versionCode="{config["versionInfo"]["versionCode"]}"' not in manifest  # stored by apktool.yml
+    assert config["sdkInfo"]["minSdkVersion"] == "21"
+    assert config["sdkInfo"]["targetSdkVersion"] == "29"
+
+
+def test_smali_sources_are_present(root):
+    smali = root / "source" / "smali"
+    files = list(smali.rglob("*.smali"))
+    assert len(files) > 3000
+    app_sources = list((smali / "com" / "easybusiness" / "fadi" / "tahweelpro").rglob("*.smali"))
+    assert len(app_sources) > 100
+    assert (smali / "com" / "easybusiness" / "fadi" / "tahweelpro" / "MainActivity.smali").is_file()
+
+
+def test_resources_are_decoded(root):
+    public = ET.parse(root / "source" / "res" / "values" / "public.xml").getroot()
+    ids = public.findall("public")
+    assert len(ids) > 1000
+    names = {element.get("name") for element in ids}
+    assert {"ic_launcher", "AppTheme"} & names or "app_name" in names
+    for folder in ("layout", "values", "drawable", "mipmap-xxxhdpi"):
+        assert (root / "source" / "res" / folder).is_dir(), f"missing res/{folder}"
+
+
+def test_no_binary_blobs_in_res(root):
+    for path in (root / "source" / "res").rglob("*.xml"):
+        head = path.read_bytes()[:4]
+        assert head != b"\x03\x00\x08\x00", f"{path} is still a binary XML file"
+
+
+def test_assets_are_complete(root):
+    fonts = root / "source" / "assets" / "fonts"
+    assert (fonts / "jazeera.ttf").stat().st_size > 40_000
+    assert (fonts / "arial.ttf").stat().st_size > 500_000
+
+
+def test_public_xml_ids_are_unique(root):
+    public = ET.parse(root / "source" / "res" / "values" / "public.xml").getroot()
+    values = [element.get("id") for element in public.findall("public")]
+    assert len(values) == len(set(values))
+
+
+def test_smali_has_no_absolute_paths(root):
+    offenders = []
+    pattern = re.compile(r"[A-Za-z]:\\\\|/home/|/Users/")
+    for path in (root / "source" / "smali").rglob("*.smali"):
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        if pattern.search(text):
+            offenders.append(path.name)
+    assert not offenders, offenders[:5]

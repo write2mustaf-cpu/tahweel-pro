@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="fill_parent" android:layout_height="fill_parent" android:layoutDirection="rtl"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:orientation="horizontal" android:id="@id/backl" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <LinearLayout android:orientation="vertical" android:id="@id/backs" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <TextView android:textSize="12.0sp" android:textColor="@color/White" android:gravity="center" android:layout_gravity="center" android:id="@id/header" android:background="@color/Green" android:padding="5.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/dealerheader" />
+        <TextView android:textColor="@color/White" android:gravity="center" android:layout_gravity="center" android:id="@id/txtNoInternet" android:background="@color/Brown" android:padding="5.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/check_internet_to_get_agents" />
+        <android.support.v7.widget.RecyclerView android:orientation="horizontal" android:id="@id/rvCities" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:layout_marginBottom="8.0dip" android:layout_marginStart="8.0dip" android:layout_marginEnd="8.0dip" />
+        <android.support.v7.widget.RecyclerView android:id="@id/rvitem" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_margin="5.0dip" android:layout_weight="1.0" />
+        <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:id="@id/btnRefresh" android:background="@drawable/back7" android:padding="4.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:layout_marginBottom="8.0dip" android:layout_marginStart="5.0dip" android:layout_marginEnd="5.0dip">
+            <TextView android:textStyle="bold" android:textColor="@color/White" android:gravity="center" android:layout_gravity="center" android:paddingLeft="18.0dip" android:paddingTop="8.0dip" android:paddingRight="18.0dip" android:paddingBottom="8.0dip" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="تحديث القائمة " android:drawablePadding="8.0dip" android:drawableStart="@mipmap/ic_refresh_white_24dp" />
+            <TextView android:textColor="@color/White" android:gravity="center" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="تواصل معنا" />
+            <ImageButton android:id="@id/btn_sendSMS1" android:background="@mipmap/whatsapp1" android:visibility="gone" android:layout_width="30.0dip" android:layout_height="30.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+    <ImageView android:layout_gravity="end" android:id="@id/whatsapp" android:visibility="gone" android:layout_width="40.0dip" android:layout_height="40.0dip" android:layout_margin="25.0dip" android:src="@mipmap/whatsapp1" />
+</FrameLayout>

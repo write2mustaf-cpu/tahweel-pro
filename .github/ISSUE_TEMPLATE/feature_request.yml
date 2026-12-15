@@ -1,0 +1,55 @@
+name: "✨ طلب إضافة ميزة"
+description: "اقترح ميزة جديدة تخدم عملك اليومي داخل التطبيق."
+title: "[ميزة] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        قبل الاقتراح: تحقق أن الميزة غير موجودة في [الميزات](../../docs/02-features.md).
+  - type: textarea
+    id: problem
+    attributes:
+      label: "المشكلة التي تواجهها"
+      description: "صف الموقف الذي تحتاج فيه إلى هذه الميزة، لا الحل فقط."
+      placeholder: "مثال: لا أستطيع معرفة أرباح الأسبوع مقارنة بالأسبوع الماضي."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "الميزة المقترحة"
+      description: "كيف تتخيل أن تعمل؟ ما المدخلات والمخرجات؟"
+    validations:
+      required: true
+  - type: textarea
+    id: benefit
+    attributes:
+      label: "الفائدة المتوقعة"
+      description: "كم وقتًا أو جهدًا توفره؟ لمن تفيد؟"
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "بدائل جرّبتها"
+    validations:
+      required: false
+  - type: dropdown
+    id: priority
+    attributes:
+      label: "أهمية الميزة بالنسبة لك"
+      options:
+        - "حرجة — تمنعني من العمل"
+        - "عالية — توفر وقتًا كبيرًا"
+        - "متوسطة — تحسين مريح"
+        - "منخفضة — فكرة للمستقبل"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: "تأكيدات"
+      options:
+        - label: "بحثت في المشاكل المفتوحة ولم أجد اقتراحًا مشابهًا."
+          required: true

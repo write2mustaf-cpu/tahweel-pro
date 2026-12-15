@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:background="@mipmap/blankback" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layoutDirection="rtl"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <View android:layout_gravity="fill_horizontal" android:layout_width="wrap_content" android:layout_height="1.0dip" />
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:background="@mipmap/blankback" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <ImageView android:textColor="@color/White" android:layout_gravity="center" android:id="@id/btnAddNewAccount" android:paddingLeft="4.0dip" android:paddingRight="4.0dip" android:layout_width="40.0dip" android:layout_height="40.0dip" android:src="@drawable/baseline_person_add_24" android:paddingHorizontal="4.0dip" />
+            <EditText android:gravity="center" android:layout_gravity="center" android:id="@id/header" android:background="@drawable/rectangelback" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="4.0dip" android:hint="ابحث في الاسماء" android:layout_weight="1.0" android:inputType="textNoSuggestions" style="@style/EditTextsimple" />
+            <ImageButton android:id="@id/btn_search" android:background="@mipmap/ic_menu_search" android:layout_width="40.0dip" android:layout_height="40.0dip" />
+        </LinearLayout>
+        <RadioGroup android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <RadioButton android:textColor="@color/Brown" android:id="@id/radioSaveEventToAccount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:layout_marginBottom="4.0dip" android:text="تسجيل التحويلة للحساب لهذه المرة فقط" android:layout_marginVertical="4.0dip" />
+            <RadioButton android:textColor="@color/Brown" android:id="@id/radioSaveEventToAccountAndAddNumber" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:layout_marginBottom="4.0dip" android:text="تسجيل وإضافة الرقم للحساب دوما" android:layout_marginVertical="4.0dip" />
+        </RadioGroup>
+        <android.support.v7.widget.RecyclerView android:id="@id/recycler_view" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_margin="5.0dip" android:layout_weight="1.0" />
+    </LinearLayout>
+</RelativeLayout>

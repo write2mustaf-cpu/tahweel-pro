@@ -1,0 +1,54 @@
+name: "🛟 طلب مساعدة ودعم"
+description: "اسأل عن طريقة استخدام ميزة أو اطلب مساعدة في إعداد التطبيق."
+title: "[دعم] "
+labels: ["support"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        للأسئلة العامة والمساعدة في الاستخدام. للمشاكل البرمجية استخدم قالب «الإبلاغ عن خطأ».
+        راجع أولًا [الأسئلة الشائعة](../../docs/09-faq.md).
+  - type: dropdown
+    id: topic
+    attributes:
+      label: "نوع الدعم المطلوب"
+      options:
+        - "تثبيت أو تحديث التطبيق"
+        - "إعداد USSD وخدمة إمكانية الوصول"
+        - "النسخ الاحتياطي والاستعادة"
+        - "المحاسبة والديون"
+        - "نظام نقاط البيع والباركود"
+        - "الطباعة على طابعة حرارية"
+        - "موضوع آخر"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "اشرح المشكلة أو ما تحتاج المساعدة فيه"
+      description: "كن محددًا: ماذا تريد أن تفعل، وأين تتوقف؟"
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: "ما جرّبته بالفعل"
+    validations:
+      required: false
+  - type: input
+    id: app_version
+    attributes:
+      label: "إصدار التطبيق"
+      placeholder: "78.6"
+    validations:
+      required: true
+  - type: dropdown
+    id: contact
+    attributes:
+      label: "طريقة التواصل المفضلة"
+      options:
+        - "داخل هذا البلاغ"
+        - "البريد الإلكتروني"
+        - "Telegram"
+    validations:
+      required: true

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layoutDirection="rtl"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <View android:layout_gravity="fill_horizontal" android:layout_width="wrap_content" android:layout_height="1.0dip" />
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="8.0dip">
+        <RadioGroup android:orientation="horizontal" android:id="@id/radioGroupMtnCash" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" android:layout_marginTop="12.0dip" android:layout_marginRight="8.0dip" android:layout_marginBottom="12.0dip">
+            <RadioButton android:id="@id/radioBtnMtnUnit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="وحدات MTN" />
+            <View android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_weight="1.0" />
+            <RadioButton android:id="@id/radioBtnMtnCash" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="كاش MTN" />
+        </RadioGroup>
+        <Switch android:layout_gravity="start" android:id="@id/switchOldCurrency" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:layout_marginBottom="8.0dip" android:checked="false" android:text="العملة القديمة" />
+        <LinearLayout android:background="@color/Brown" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+        <android.support.v7.widget.RecyclerView android:id="@id/recycler_view" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_margin="5.0dip" android:layout_weight="1.0" />
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="3.0dip" android:layout_marginTop="8.0dip" android:layout_marginRight="3.0dip" android:layout_marginBottom="8.0dip">
+            <TextView android:textStyle="bold" android:textColor="@color/White" android:gravity="center" android:id="@id/btnEditPrice" android:background="@drawable/back3" android:padding="12.0dip" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="تعديل الفئات يدويا" android:layout_weight="1.0" android:layout_marginEnd="4.0dip" />
+            <TextView android:textStyle="bold" android:textColor="@color/White" android:gravity="center" android:id="@id/btnUpdateFromServer" android:background="@drawable/back6" android:padding="12.0dip" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="تحديث من السيرفر" android:layout_weight="1.0" android:layout_marginStart="4.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

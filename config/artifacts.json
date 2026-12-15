@@ -1,0 +1,20 @@
+{
+  "package": "com.easybusiness.fadi.tahweelpro",
+  "minSdk": "21",
+  "targetSdk": "29",
+  "launcher": "com.easybusiness.fadi.tahweelpro.splash2",
+  "architecture": "universal",
+  "artifacts": [
+    {
+      "file": "TahweelPro-80.22.apk",
+      "release": "v80.22",
+      "sha256": "7139dde0f6e9eb50cb37a243a02b623c235ae8454d0bb29335937e0d476912bd",
+      "size": 5212602,
+      "versionName": "78.6",
+      "versionCode": "78",
+      "signed": true,
+      "signer": "7c1b310d3627a72cc598f3f857a97471a26264c1c708c42466816269c475f055",
+      "zipaligned": true
+    }
+  ]
+}
