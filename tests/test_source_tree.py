@@ -138,3 +138,38 @@ def test_nullable_query_results_are_checked_before_use(root):
                     problems.append(f"{path.name}:{start + offset + 1}")
                     break
     assert not problems, f"unchecked null from a database query at {problems}"
+
+
+ACCESSIBILITY_GETTERS = (
+    "AccessibilityRecord;->getText()Ljava/util/List;",
+    "AccessibilityRecord;->getClassName()Ljava/lang/CharSequence;",
+    "AccessibilityEvent;->getClassName()Ljava/lang/CharSequence;",
+)
+ACCESSIBILITY_USES = ("Object;->toString()", "Object;->equals(", "List;->size()", "List;->get(")
+
+
+def test_accessibility_event_values_are_null_checked(root):
+    """getText()/getClassName() return null for events that carry no text; use after a check."""
+    package = root / "source" / "smali" / "com" / "easybusiness" / "fadi" / "tahweelpro"
+    problems = []
+    for path in package.rglob("*.smali"):
+        lines = path.read_text(errors="ignore").splitlines()
+        for index, line in enumerate(lines):
+            if "invoke-" not in line or not any(getter in line for getter in ACCESSIBILITY_GETTERS):
+                continue
+            register, start = None, None
+            for offset in range(1, 6):
+                match = re.match(r"\s+move-result-object\s+(\w+)", lines[index + offset])
+                if match:
+                    register, start = match.group(1), index + offset
+                    break
+            if register is None:
+                continue
+            for offset in range(1, 8):
+                current = lines[start + offset]
+                if f"if-eqz {register}" in current or f"if-nez {register}" in current:
+                    break
+                if f"{{{register}}}" in current and any(use in current for use in ACCESSIBILITY_USES):
+                    problems.append(f"{path.name}:{start + offset + 1}")
+                    break
+    assert not problems, f"accessibility values read without a null check at {problems}"
