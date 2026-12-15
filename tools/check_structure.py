@@ -118,16 +118,32 @@ def local_target(document: Path, link: str) -> Path | None:
     return (document.parent / parsed.path).resolve()
 
 
+LINK_PATTERNS = (
+    re.compile(r"\]\(([^)\s]+)\)"),
+    re.compile(r'(?:href|src)="([^"]+)"'),
+)
+
+
+def iter_local_links(document: Path, text: str):
+    for pattern in LINK_PATTERNS:
+        for link in pattern.findall(text):
+            target = local_target(document, link)
+            if target is None or target.is_dir():
+                continue
+            yield link, target
+
+
 def check_markdown_links() -> None:
-    documents = [ROOT / "README.md", ROOT / "README.en.md", *sorted((ROOT / "docs").glob("*.md"))]
+    documents = [
+        ROOT / "README.md",
+        ROOT / "README.en.md",
+        ROOT / "CONTRIBUTING.md",
+        ROOT / "SECURITY.md",
+        *sorted((ROOT / "docs").glob("*.md")),
+    ]
     for document in documents:
         text = document.read_text(encoding="utf-8")
-        for link in re.findall(r"\]\(([^)\s]+)\)", text):
-            target = local_target(document, link)
-            if target is None:
-                continue
-            if target.is_dir():
-                continue
+        for link, target in iter_local_links(document, text):
             check(target.exists(), f"{document.relative_to(ROOT)}: broken link -> {link}")
 
 
