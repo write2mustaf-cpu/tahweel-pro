@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="abc_action_bar_home_description">Navigate home</string>
+    <string name="abc_action_bar_up_description">Navigate up</string>
+    <string name="abc_action_menu_overflow_description">More options</string>
+    <string name="abc_action_mode_done">Done</string>
+    <string name="abc_activity_chooser_view_see_all">See all</string>
+    <string name="abc_activitychooserview_choose_application">Choose an app</string>
+    <string name="abc_capital_off">OFF</string>
+    <string name="abc_capital_on">ON</string>
+    <string name="abc_font_family_body_1_material">sans-serif</string>
+    <string name="abc_font_family_body_2_material">sans-serif-medium</string>
+    <string name="abc_font_family_button_material">sans-serif-medium</string>
+    <string name="abc_font_family_caption_material">sans-serif</string>
+    <string name="abc_font_family_display_1_material">sans-serif</string>
+    <string name="abc_font_family_display_2_material">sans-serif</string>
+    <string name="abc_font_family_display_3_material">sans-serif</string>
+    <string name="abc_font_family_display_4_material">sans-serif-light</string>
+    <string name="abc_font_family_headline_material">sans-serif</string>
+    <string name="abc_font_family_menu_material">sans-serif</string>
+    <string name="abc_font_family_subhead_material">sans-serif</string>
+    <string name="abc_font_family_title_material">sans-serif-medium</string>
+    <string name="abc_menu_alt_shortcut_label">Alt+</string>
+    <string name="abc_menu_ctrl_shortcut_label">Ctrl+</string>
+    <string name="abc_menu_delete_shortcut_label">delete</string>
+    <string name="abc_menu_enter_shortcut_label">enter</string>
+    <string name="abc_menu_function_shortcut_label">Function+</string>
+    <string name="abc_menu_meta_shortcut_label">Meta+</string>
+    <string name="abc_menu_shift_shortcut_label">Shift+</string>
+    <string name="abc_menu_space_shortcut_label">space</string>
+    <string name="abc_menu_sym_shortcut_label">Sym+</string>
+    <string name="abc_prepend_shortcut_label">Menu+</string>
+    <string name="abc_search_hint">Search…</string>
+    <string name="abc_searchview_description_clear">Clear query</string>
+    <string name="abc_searchview_description_query">Search query</string>
+    <string name="abc_searchview_description_search">Search</string>
+    <string name="abc_searchview_description_submit">Submit query</string>
+    <string name="abc_searchview_description_voice">Voice search</string>
+    <string name="abc_shareactionprovider_share_with">Share with</string>
+    <string name="abc_shareactionprovider_share_with_application">Share with %s</string>
+    <string name="abc_toolbar_collapse_description">Collapse</string>
+    <string name="ac_note">2YTYp9i32KrZitioINmC2K7Zhdi12LXZhCDYtdij2KfYrSDYqNi32K7Yt9mI2Kcg2KrZhNmI2K3Z hNmK2YEg2LfZgtiMINi6INix2YrZhSDYtdiuINi12K7ZhNmI2Lcg2LfZhNin2KrYp9in2LUg2YTZ hNin2KfYudmK2K8K2KnYsdmK2YnYrNinINiq2YTZg9inINiv2YbZhdmIINi52LbYtCDZitix2KnY rdinINiq2YTZiNit2YTZitmBICDZitmE2KfZitizINmF2YLYsSDZhSAx2KjZgiDZhNmE2KfZgdiq 2YrYudmE</string>
+    <string name="accessibility_service_description">فعل هذه الميزة لتسجيل ردود الشركة وتمييز العمليات الناجحة والفاشلة</string>
+    <string name="action_settings">Settings</string>
+    <string name="android_version_note">2YTYp9i32KrZitioINmC2LnZitmE2YXYuSDZidmE2Kcg2KfZhNiv2YbZiNix2K/ZitinINil2YTYr9i12LHYpzEgIDLZhdmIINin2YjYr9mG</string>
+    <string name="app_name">تحويل</string>
+    <string name="appbar_scrolling_view_behavior">android.support.design.widget.AppBarLayout$ScrollingViewBehavior</string>
+    <string name="bottom_sheet_behavior">android.support.design.widget.BottomSheetBehavior</string>
+    <string name="bt_not_enabled_leaving">البلوتوث غير فعال</string>
+    <string name="button_negative">لا</string>
+    <string name="button_positive">نعم</string>
+    <string name="button_scan">البحث عن اجهزة</string>
+    <string name="c0n_msg">2YTZh9inINiq2YbZhSDYp9iq2K/Zg9mFICDZhti22Ygg2LnYsdi02K3ZiiDYqdmE2KfYrdiq2YrZiCDZhNmK2YHYpyDYs9mE2YXZitixINmF2YI=</string>
+    <string name="cash_enable_note">ميزة [الكاش] يجب ان تفعل من الشركة اولا ، ليس كل الخطوط فيها هذه الميزة</string>
+    <string name="character_counter_content_description">Character limit exceeded %1$d of %2$d</string>
+    <string name="character_counter_pattern">%1$d / %2$d</string>
+    <string name="check_internet_to_get_agents">يرجى التاكد من الاتصال بالانترنت للحصول على احدث قائمة للموزعين</string>
+    <string name="check_sim_note">2LHZitmJ2KzYpyDYqtmE2YPYpyDYr9mG2YXZiCDYudi22Kcg2LTZhNmK2LHYqdit2YEgINmK2YTYp9mK2LMg2YXZgtixINmFIDEg2IzYp9mI2KrZhNmD2Kcg2K/ZhtmF2YUg2K3ZhtinINi12YTYp9mE2YrYrdiq2KfZgyDZhdin2KnZhNmEINiq2YTYqNi32YLZig==</string>
+    <string name="choose_file">Choose a file</string>
+    <string name="connectionString">/storage/emulated/0/tahweelpro/tahweel.db</string>
+    <string name="connectionString18">/mnt/sdcard/tahweelpro/tahweel.db</string>
+    <string name="contactus">2LDYpSDYp9mF2YTZiiDZhtmD2YQgINmD2YHYqtmK2Lkg2YTYp9iz2YLYqNiqINin2YjZhNi12YUgINi52YPZiNin2YTZhtimINin2YTZhNix2LTYodin</string>
+    <string name="create_gain">CREATE TABLE if not exists gain ( ID INTEGER PRIMARY KEY NOT NULL, profile INTEGER NOT NULL REFERENCES profile (id) ON DELETE CASCADE, qty DOUBLE DEFAULT (0) NOT NULL, price DOUBLE DEFAULT (0) NOT NULL, UNIQUE ( profile, qty ) );</string>
+    <string name="create_public_main">"CREATE TRIGGER if not exists create_public_main AFTER INSERT ON profile BEGIN INSERT INTO main ( name, code, phone, phonecall ) VALUES ('زبون عام', '', '', last_insert_rowid() ); UPDATE profile SET publicid = last_insert_rowid() WHERE id = ( SELECT max(id) FROM profile ); END"</string>
+    <string name="create_table_account">CREATE TABLE if not exists account ( ID INTEGER PRIMARY KEY AUTOINCREMENT, name STRING UNIQUE, type STRING DEFAULT p );</string>
+    <string name="create_table_agents">CREATE TABLE if not exists agents ( id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, mobile TEXT, city TEXT, company_name TEXT, address TEXT );</string>
+    <string name="create_table_event">CREATE TABLE if not exists event ( id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, callid INTEGER, date DATETIME, time TEXT, qty REAL, profilename TEXT, phone TEXT NOT NULL, code TEXT NOT NULL, gain DOUBLE NOT NULL DEFAULT (0), iscash TEXT DEFAULT y, price INTEGER DEFAULT (0) NOT NULL, response TEXT DEFAULT ##, stamp DECIMAL DEFAULT (0), result INTEGER DEFAULT (1) NOT NULL );</string>
+    <string name="create_table_main">CREATE TABLE if not exists main ( id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, code TEXT, phone TEXT, phonecall INTEGER, sale_qty DOUBLE DEFAULT (1000) NOT NULL, sale_price DOUBLE DEFAULT (0) NOT NULL );</string>
+    <string name="create_table_main_sim">CREATE TABLE if not exists main_sim ( id INTEGER PRIMARY KEY AUTOINCREMENT, sim TEXT NOT NULL, main_name TEXT NOT NULL, is_enabled DEFAULT (1) );</string>
+    <string name="create_table_orders">CREATE TABLE if not exists orders ( id INTEGER PRIMARY KEY AUTOINCREMENT, number TEXT , code TEXT , profile TEXT NOT NULL, qty TEXT NOT NULL, sender TEXT, message TEXT, date TEXT, timestamp NUMERIC, status NUMERIC DEFAULT (0) );</string>
+    <string name="create_table_parents">CREATE TABLE if not exists parents ( id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, can_delete INTEGER DEFAULT (1) );</string>
+    <string name="create_table_pay">CREATE TABLE if not exists pay ( ID INTEGER PRIMARY KEY AUTOINCREMENT, date STRING, time STRING, callid INTEGER REFERENCES main (id) ON DELETE CASCADE ON UPDATE CASCADE, qty DECIMAL DEFAULT (0), direction INTEGER DEFAULT (1), note STRING DEFAULT ## );</string>
+    <string name="create_table_profile">CREATE TABLE if not exists profile ( id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, name TEXT UNIQUE NOT NULL, value TEXT, sim TEXT, publicid INTEGER, type TEXT DEFAULT f NOT NULL, buy_qty DOUBLE DEFAULT (1000) NOT NULL, buy_price DOUBLE DEFAULT (1060) NOT NULL, sale_qty DOUBLE DEFAULT (5000) NOT NULL, sale_price DOUBLE DEFAULT (5500) NOT NULL, balance TEXT DEFAULT ##, lowbalance INTEGER DEFAULT (0), theorder INTEGER DEFAULT (9999) )</string>
+    <string name="create_table_purch">CREATE TABLE if not exists purch ( ID INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, account INTEGER NOT NULL REFERENCES account (name) ON DELETE CASCADE ON UPDATE CASCADE, date STRING NOT NULL, time STRING, type STRING DEFAULT p, value INTEGER DEFAULT (0), profile INTEGER, price INTEGER DEFAULT (0), note STRING DEFAULT ##, iscash STRING DEFAULT y );</string>
+    <string name="create_table_settings">CREATE TABLE if not exists settings ( id INTEGER NOT NULL, name TEXT UNIQUE, value TEXT, PRIMARY KEY ( id ) );</string>
+    <string name="create_veiw_event">CREATE VIEW if not exists view_evnet AS SELECT event.*, main.name, main.phonecall FROM main INNER JOIN event ON main.id = event.callid;</string>
+    <string name="ddddgdg">2LPZhtip2K7ZhSDYudmB2KnZhA==</string>
+    <string name="ddgdg">2YbYp9mH2Kog2KrZhNin2KrZgdip2LHYpyDYqtmE2LHYrNio2YrYqdmKLSDZiiDYrNixINmJ2YTYp9mB2KrZiti52YQ=</string>
+    <string name="dealerheader">"يمكنكم شراء التطبيق 
+ من خلال المركز الأقرب اليكم 
+من خلال الوتساب او زيارة المركز"</string>
+    <string name="dgdg">2LPZhtip2K7YqiDYsdis2KjZitip2Yo=</string>
+    <string name="dialog_cancel">إلفاء</string>
+    <string name="dialog_ok">Select</string>
+    <string name="discoverable">Make discoverable</string>
+    <string name="dkdk">2LnZhdmB2LHYpyDYrNmE2KfZhyDYstmK2Log2LHZiNmF2YjYrNiv</string>
+    <string name="dkdk33k">2LDZhyDZh9mE2KfZitmF2KnYstmEICDYp9i52KrZhNmF2YEgINmK2YTYp9iz2YbYqdiu2Kcg2KrZhNix2KzYqNmK2KnZig==</string>
+    <string name="dkdkd">2YTYp9mI2YMg2K/Ziti6INix2YjZhdmI2Kwg2K/YsdmK2YnYrNinINiq2YTZg9inINiv2YbZhdmIINi52LbYpyDYtNmE2YrYsdip2K3YpyDYtdmE2YrYrdip2K0=</string>
+    <string name="drawer_ac_info">2LnZhdmI2YTYp9mFINiq2YTYp9mB2KrZiti52YQ=</string>
+    <string name="ekekek">2YXZhNmKINmF2KrYqiDYr9iz2K/ZitirINmG2YXYpyDYqtmE2KjYt9mC2YrYqCDYr9i52Yog2KzYsSDZidmE2KfZiNiq2LXYpyDZhNi52YXYpyDYqNmE2KbYp9i5</string>
+    <string name="empty_directory">Empty Directory</string>
+    <string name="enable_mtn_cash">اظهار الكاش MTN في الواجهة</string>
+    <string name="enable_mtn_foateer">اظهار الفواتير MTN في الواجهة</string>
+    <string name="enable_orders">تفعيل طلبات التحويل</string>
+    <string name="enable_syriatel_cash">اظهار الكاش في الواجهة</string>
+    <string name="enable_syriatel_foateer">اظهار الفواتير</string>
+    <string name="error_selecting_file">Error selecting File</string>
+    <string name="event_count_alert">بلغ عدد سجلات التحويل النقدية لديك اكثر من 3000 سجل حذف هذه السجلات سيحسن من أداء التطبيق دون التأثير على الديون</string>
+    <string name="fab_transformation_scrim_behavior">android.support.design.transformation.FabTransformationScrimBehavior</string>
+    <string name="fab_transformation_sheet_behavior">android.support.design.transformation.FabTransformationSheetBehavior</string>
+    <string name="haveold">2YXZgiDYqtin2KjYtNmE2KfYsSDYodin2LPZgtioINinIC3Yttin2LfYutmHINin2YY=</string>
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="hide_bottom_view_on_scroll_behavior">android.support.design.behavior.HideBottomViewOnScrollBehavior</string>
+    <string name="idx_main_name">CREATE INDEX IF NOT EXISTS idx_main_name ON main(name);</string>
+    <string name="idx_main_phone">CREATE INDEX IF NOT EXISTS idx_main_phone ON main(phone);</string>
+    <string name="idx_main_phonecall">CREATE INDEX IF NOT EXISTS idx_main_phonecall ON main(phonecall);</string>
+    <string name="insecure_connect">Connect a device - Insecure</string>
+    <string name="insert_gain_1">INSERT INTO gain (price, qty, profile) VALUES (12, 10, 4), (15, 12, 4), (18, 15, 4), (24, 20, 4), (30, 25, 4), (36, 30, 4), (42, 35, 4), (48, 40, 4), (60, 50, 4), (72, 60, 4), (84, 70, 4), (102, 85, 4), (108, 90, 4), (120, 100, 4), (132, 110, 4), (180, 150, 4), (205, 170, 4), (230, 190, 4), (240, 200, 4), (275, 230, 4), (310, 260, 4), (335, 280, 4), (360, 300, 4), (385, 320, 4), (410, 340, 4), (430, 360, 4), (480, 400, 4), (505, 420, 4), (530, 440, 4), (550, 460, 4), (575, 480, 4), (600, 500, 4), (660, 550, 4), (720, 600, 4), (780, 650, 4), (840, 700, 4), (900, 750, 4), (1200, 1000, 4), (1800, 1500, 4), (2400, 2000, 4), (3000, 2500, 4), (3600, 3000, 4), (4200, 3500, 4), (4320, 3600, 4), (5400, 4500, 4), (5760, 4800, 4), (6000, 5000, 4), (6600, 5500, 4), (7200, 6000, 4), (8640, 7200, 4);</string>
+    <string name="insert_gain_3">INSERT INTO gain (price, qty, profile) VALUES (1.25, 96, 6), (2.5, 192, 6), (3.5, 288, 6), (5, 384, 6), (6, 480, 6), (7, 576, 6), (12, 961, 6), (25, 2019, 6), (28, 2307, 6), (29, 2403, 6), (32, 2596, 6), (38, 3076, 6), (50, 4038, 6), (55, 4519, 6), (58, 4807, 6), (65, 5288, 6), (75, 6250, 6), (82, 6826, 6), (87, 7211, 6), (95, 7788, 6), (98, 8173, 6), (105, 8653, 6), (115, 9615, 6), (120, 10096, 6), (127, 10576, 6), (140, 11538, 6), (157, 13076, 6), (175, 14423, 6), (195, 16057, 6), (198, 16346, 6), (210, 17307, 6), (220, 18365, 6), (230, 19230, 6), (255, 21153, 6), (290, 24038, 6), (345, 28846, 6), (380, 31730, 6), (445, 37019, 6), (520, 43269, 6), (575, 48076, 6), (690, 57692, 6), (865, 72115, 6), (925, 76923, 6), (1140, 95192, 6), (1270, 105769, 6), (2310, 192307, 6), (2540, 211538, 6), (2885, 240384, 6), (4615,384615,6);</string>
+    <string name="insert_gain_mtn_cash">INSERT INTO gain (qty, price, profile) VALUES (5, 6, 100003), (10, 12, 100003), (15, 18, 100003), (20, 24, 100003), (40, 48, 100003), (50, 60, 100003), (60, 72, 100003), (80, 96, 100003), (100, 120, 100003), (150, 180, 100003), (200, 240, 100003), (250, 300, 100003), (300, 360, 100003), (400, 480, 100003), (500, 600, 100003), (600, 720, 100003), (700, 840, 100003), (750, 900, 100003), (800, 960, 100003), (900, 1080, 100003), (1000, 1200, 100003), (1500, 1800, 100003), (2000, 2400, 100003), (2500, 3000, 100003), (3000, 3600, 100003), (3500, 4200, 100003), (5000, 6000, 100003);</string>
+    <string name="internal_storage">Internal storage</string>
+    <string name="kdeks">2LDYpyDYp9in2YMg2YbYr9mE2YPZitiqINi52YHZhNmK2YUg2KjYsyDZgtmE2Ygg2YXYuNmK2LHZh9mKINis2LEg2YnZhNin2YjYqti12Kcg2YTYudmF2KfZhti5INmJ2YTYpyDZiNmE2LPYqg==</string>
+    <string name="msg_savechange">"سيتم حذف كافة البيانات 
+
+ هل تريد المتابعة"</string>
+    <string name="mtrl_chip_close_icon_content_description">Remove %1$s</string>
+    <string name="new_folder_cancel">Cancel</string>
+    <string name="new_folder_ok">OK</string>
+    <string name="none_found">لا توجد اجهزة</string>
+    <string name="none_paired">لا توجد اجهزة مقترنه</string>
+    <string name="not_connected">غير متصل بالتطبيق الملحق</string>
+    <string name="notes">2LHZitmJ2KzZgiDYp9ix2KnYodi0INmI2LEg2LfZhNin2YHYqtmK2Lkg2YTYtNio2YTZg9isINiv 2YrZgiDZhNio2Kcg2LTZhNin2LEK2KEgLdmE2KfZgdiq2YrYuSDZhNin2K/Zhdim2YUg2YnYr9in INit2YTYp9mKINip2YTZiCDYp9it2YrYp9iqINis2YTYpSDZidis2KrZitivCtivIC3ZhNin2YHY qtmK2Lkg2YTYsdmF2KjYqiDYt9in2KjYtNmE2YrYsdip2K3YsSDZhdmCMSDYpyDZhdmE2KzZiNiv 2Ygg2KnZitmB2Kcg2KzZhNin2Ycg2LLZgtmD2LnYtyDYqdmE2YjYs9mK2YMg2YLYsSDZhdmI2YMK 2K/ZitmB2K0g2YTYp9iqINmK2LrYsdmK2Kcg2LPZhNmF2YrYqCDYqNizINio2K/YqCDZhNin2KrZ gdmE2KcgINmI2K/YqCDZhNin2YHYr9mC2KcgINmI2K/Yp9ix2Kcg2YrYqtiz2KrYrdis2KfYpSDZ idmE2Kog2LnZgdmE2YrYrCDZitivCtivIC3ZhdmK2YbZgyDZg9i62KrZitmKINix2YTYp9mI2KzZ hNin2Ygg2LPYp9iu2KrYp9ivINmF2YHZhiDYs9mE2KfZgdiq2YrYuSDZhNin2YXYp9iv2KrZhdmG INiz2YHYpyDYtNmE2YrYsdip2K3YpyDZhdmE2KzZiNiv2YjZgSAg2YrZhNin2YbZhdiw2YHYpyDY o9mE2YTZiNmGINiz2YHYp9mH2Ygg2YXZhNiqINi62KrYsdmK2YEgINmK2YTYp9mH2KzYstin2Kcg 2KzZhNmK2K8K2K/ZhNin2LnYryDZhdmE2KfZhtmBINmK2KzZhdmG2Kcg2YrZhdmE2KnYr9i0INix 2YfZhSAg2YbYp9iq2YrYsSDYrtmE2KfZgdiq2YrYuSDZhNmG2LnYtyDZitixINmC2YTYp9mE2KrY sdi62YXYpw==</string>
+    <string name="option_create_folder">New folder</string>
+    <string name="options_delete">Delete</string>
+    <string name="password_toggle_content_description">Show password</string>
+    <string name="path_password_eye">M12,4.5C7,4.5 2.73,7.61 1,12c1.73,4.39 6,7.5 11,7.5s9.27,-3.11 11,-7.5c-1.73,-4.39 -6,-7.5 -11,-7.5zM12,17c-2.76,0 -5,-2.24 -5,-5s2.24,-5 5,-5 5,2.24 5,5 -2.24,5 -5,5zM12,9c-1.66,0 -3,1.34 -3,3s1.34,3 3,3 3,-1.34 3,-3 -1.34,-3 -3,-3z</string>
+    <string name="path_password_eye_mask_strike_through">M2,4.27 L19.73,22 L22.27,19.46 L4.54,1.73 L4.54,1 L23,1 L23,23 L1,23 L1,4.27 Z</string>
+    <string name="path_password_eye_mask_visible">M2,4.27 L2,4.27 L4.54,1.73 L4.54,1.73 L4.54,1 L23,1 L23,23 L1,23 L1,4.27 Z</string>
+    <string name="path_password_strike_through">M3.27,4.27 L19.74,20.74</string>
+    <string name="phonenumber">954932753</string>
+    <string name="phonenumber0">2YTYp9iz2YbYqdiu2YQg2YrYryDZg9is2KrZitix2YrYqCDYqSAt2LHYtNih2KfYpyDYqtmE2KjYt9mC2Yo=</string>
+    <string name="prob">يرجى التاكد من الاتصال بالانترنت</string>
+    <string name="receipt_html" formatted="false">" &lt;!DOCTYPE html> &lt;html dir=rtl> &lt;head> &lt;style> .card { width: 350px; padding: 20px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%); font-family: Arial, sans-serif; position: relative; } .status-icon { position: absolute; top: -30px; left: 50%%; transform: translateX(-50%%); width: 60px; height: 60px; background: white; border-radius: 50%%; padding: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); } .header { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 15px; margin-bottom: 20px; } .logo-placeholder { width: 50px; height: 50px; background: linear-gradient(145deg, #e2e8f0 0%%, #cbd5e1 100%%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #64748b; } .timestamp-container { background: linear-gradient(145deg, #f8fafc 0%%, #f1f5f9 100%%); padding: 8px 12px; border-radius: 8px; text-align: center; } .date, .time { color: #64748b; font-size: 0.85em; display: block; } .time { font-weight: bold; color: #475569; margin-top: 2px; } .details { margin: 15px 0; background: linear-gradient(145deg, #f1f5f9 0%%, #e2e8f0 100%%); padding: 15px; border-radius: 12px; } .labels-row { display: flex; justify-content: space-between; margin-bottom: 8px; } .values-row { display: flex; justify-content: space-between; color: #1e40af; font-weight: bold; } .label { color: #64748b; font-size: 0.9em; } .value-container { text-align: center; flex: 1; } .footer { text-align: center; color: #94a3b8; font-size: 0.75em; margin-top: 20px; padding-top: 15px; border-top: 1px solid #e2e8f0; } .response { background: linear-gradient(145deg, #e2e8f0 0%%, #f1f5f9 100%%); padding: 12px; border-radius: 8px; margin: 15px 0; } .response-text { color: #334155; font-size: 0.95em; line-height: 1.5; } &lt;/style> &lt;/head> &lt;body> &lt;div class=card> &lt;div class=status-icon> %ICON_SVG% &lt;/div> &lt;div class=header> &lt;div class=logo-placeholder>الشركة&lt;/div> &lt;div class=timestamp-container> &lt;span class=date>%DATE%&lt;/span> &lt;span class=time>%TIME%&lt;/span> &lt;/div> &lt;/div> &lt;div class=details> &lt;div class=labels-row> &lt;div class=value-container> &lt;span class=label>الرصيد&lt;/span> &lt;/div> &lt;div class=value-container> &lt;span class=label>المبلغ&lt;/span> &lt;/div> &lt;/div> &lt;div class=values-row> &lt;div class=value-container> &lt;span>%BALANCE%&lt;/span> &lt;/div> &lt;div class=value-container> &lt;span>%AMOUNT%&lt;/span> &lt;/div> &lt;/div> &lt;/div> &lt;div class=response> &lt;div class=response-text> &lt;span class=label>رد الشركة: &lt;/span> %COMPANY_RESPONSE% &lt;/div> &lt;/div> &lt;div class=footer> عن طريق تطبيق تحويل برو &lt;/div> &lt;/div> &lt;/body> &lt;/html> "</string>
+    <string name="renew_syriatel">تجديد رمز سيريتل</string>
+    <string name="scanning">البحث عن اجهزة</string>
+    <string name="search_menu_title">Search</string>
+    <string name="section_format">Hello World from section: %1$d</string>
+    <string name="secure_connect">Connect a device - Secure</string>
+    <string name="select_device">اختر موبايل التحويل</string>
+    <string name="send">Send</string>
+    <string name="signup">2YTYtyDYqNmB2KrZiti5INmE2K/YrNiv2Yo=</string>
+    <string name="status_bar_notification_info_overflow">999+</string>
+    <string name="storage_removed">Storage was removed or unmounted.</string>
+    <string name="tab_text_1">O</string>
+    <string name="tab_text_2">O</string>
+    <string name="tab_text_3">O</string>
+    <string name="text_sim_note">2LHZitmJ2KzZiCDYudi22LQg2YrYsdip2K3YpyDYqtmE2YjYrdmE2YrZgSAg2YrZhNin2YjYrNmE2Kc=</string>
+    <string name="title_activity_accounting">accounting</string>
+    <string name="title_activity_activate">activity</string>
+    <string name="title_activity_how">HowActivity</string>
+    <string name="title_activity_settings">settings</string>
+    <string name="title_activity_statment_detail">statment_detail</string>
+    <string name="title_choose">اختيار</string>
+    <string name="title_choose_dict_file">Pick a dictionary</string>
+    <string name="title_choose_file">اختر مسار الحفظ</string>
+    <string name="title_connected_to">متصل بـ %1$s</string>
+    <string name="title_connecting">جاري الاتصال</string>
+    <string name="title_not_connected">غير متصل بالتطبيق الملحق</string>
+    <string name="title_other_devices">اجهزة اخرى</string>
+    <string name="title_paired_devices">الاجهزة المقترنة</string>
+    <string name="toast_message">Toast message</string>
+    <string name="txtAccept">2LbYp9i32LrZhCDZhdmE2KfZiNmC2YEg2KnYp9mI2YXZhNin2KrYudio2Kk=</string>
+    <string name="txtVar">2LDYpSDYp9mG2YMg2KrYtNin2LHYqtiq2YrYpyDYqtmE2KjYt9mC2YrYsyDYqNin2KfZgtiqCtmD 2Kcg2K/ZhtmF2Kcg2LXYqtmE2Kcg2YPYp9io2KfZhNiq2YbZhtixINiqICjYp9mI2YHZitmK2Kcp INmIINi22KfYt9i62YQg2YrYr9iqINi52YHZhNmK2LMg2KjYpwrZgtmK2YHYrSDZhNin2Lkg2YXY r9inINiq2YTYudmB2YTZiti6INix2YrYpyDYp9mF2YbZg9inINi02YTYp9ix2K3YptmIINi52Kcg 2K/ZhNin2YXYudmK2YTYqQ==</string>
+    <string name="uri_authority">cd</string>
+    <string name="uri_param_name">uval</string>
+    <string name="uri_path">/</string>
+    <string name="uri_scheme">ussd</string>
+    <string name="zxing_app_name">Barcode Scanner</string>
+    <string name="zxing_button_ok">OK</string>
+    <string name="zxing_msg_camera_framework_bug">Sorry, the Android camera encountered a problem. You may need to restart the device.</string>
+    <string name="zxing_msg_default_status">Place a barcode inside the viewfinder rectangle to scan it.</string>
+</resources>

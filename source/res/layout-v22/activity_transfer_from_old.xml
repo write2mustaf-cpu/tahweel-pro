@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:gravity="center" android:layout_gravity="center" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_margin="8.0dip" android:layoutDirection="rtl"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ScrollView android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0sp" android:layout_marginBottom="16.0sp" android:text="التطبيق مخصص لأصحاب خطوط التحويل السورية فقط" android:layout_marginVertical="16.0sp" />
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/linChooseService" android:background="@drawable/back_border" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="16.0dip">
+                <TextView android:textStyle="bold" android:textColor="@color/Brown" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip" android:text="هل تريد استخدام التطبيق في مجال جملة أو مفرق" />
+                <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:layout_marginBottom="8.0dip" android:layout_marginVertical="8.0dip">
+                    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/btnRetail" android:background="@drawable/back_selected" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" android:layout_marginRight="8.0dip" android:layout_weight="1.0" android:layout_marginHorizontal="8.0dip">
+                        <ImageView android:layout_gravity="center" android:layout_width="75.0dip" android:layout_height="75.0dip" android:src="@drawable/retail_user" />
+                        <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="@color/Brown" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:layout_marginBottom="12.0dip" android:text="المفرق" android:layout_marginVertical="12.0dip" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/btnWholesale" android:background="@drawable/back_unselected" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" android:layout_marginRight="8.0dip" android:layout_weight="1.0" android:layout_marginHorizontal="8.0dip">
+                        <ImageView android:layout_gravity="center" android:layout_width="75.0dip" android:layout_height="75.0dip" android:src="@drawable/wholesale_user" />
+                        <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="@color/Brown" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:layout_marginBottom="12.0dip" android:text="الجملة" android:layout_marginVertical="12.0dip" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/linImportNames" android:background="@drawable/back_border" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <ImageView android:layout_width="fill_parent" android:layout_height="150.0dip" android:src="@drawable/transfer_data" />
+                <TextView android:textStyle="bold" android:textColor="@color/Brown" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="هل تريد استيراد الأسماء من تطبيق التحويل السابق" />
+                <TextView android:textColor="@color/White" android:layout_gravity="center" android:id="@id/btnFilePicker" android:background="@drawable/back7" android:paddingLeft="32.0dip" android:paddingTop="8.0dip" android:paddingRight="32.0dip" android:paddingBottom="8.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" android:text="تعيين الملف" android:paddingHorizontal="32.0dip" android:paddingVertical="8.0dip" />
+                <TextView android:textColor="@color/White" android:layout_gravity="center" android:id="@id/btnImport" android:background="@drawable/back2_no_boarder" android:paddingLeft="16.0dip" android:paddingTop="8.0dip" android:paddingRight="16.0dip" android:paddingBottom="8.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" android:text="استيراد الاسماء" android:paddingHorizontal="16.0dip" android:paddingVertical="8.0dip" />
+            </LinearLayout>
+            <TextView android:textStyle="bold" android:id="@id/txtImported" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="تم استيراد الحسابات بنجاح" android:drawablePadding="9.0dip" android:drawableStart="@drawable/baseline_check_circle_24" />
+            <ProgressBar android:id="@id/progressBar" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="50.0dip" />
+            <TextView android:textColor="@color/White" android:layout_gravity="center" android:id="@id/btnStartApp" android:background="@drawable/back7" android:paddingLeft="32.0dip" android:paddingTop="8.0dip" android:paddingRight="32.0dip" android:paddingBottom="8.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" android:text="البدء في التطبيق" android:paddingHorizontal="32.0dip" android:paddingVertical="8.0dip" />
+        </LinearLayout>
+    </ScrollView>
+</RelativeLayout>

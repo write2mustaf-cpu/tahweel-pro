@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:background="@mipmap/blankback" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="2.0dip" android:layoutDirection="rtl"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:id="@id/back" android:background="@drawable/rectangelback" android:padding="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textStyle="bold" android:textColor="@color/Black" android:layout_gravity="center" android:id="@id/name" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_weight="1.0" />
+            <TextView android:textSize="15.0dip" android:textStyle="bold" android:textColor="@color/main1" android:gravity="center" android:layout_gravity="center" android:id="@id/type" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_weight="2.0" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:id="@id/cback" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="17.0dip" android:textStyle="bold" android:textColor="@color/main1" android:gravity="right" android:layout_gravity="center" android:id="@id/profile" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_weight="1.0" />
+            <TextView android:textSize="15.0dip" android:textColor="@color/Brown" android:gravity="center" android:layout_gravity="center" android:id="@id/code" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_weight="1.3" />
+            <TextView android:textSize="15.0dip" android:textColor="@color/Green" android:gravity="center" android:layout_gravity="center" android:id="@id/phone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_weight="1.3" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

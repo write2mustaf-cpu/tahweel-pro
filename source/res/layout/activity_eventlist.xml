@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout android:id="@id/main" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layoutDirection="rtl"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layoutDirection="rtl">
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/headerback" android:background="@drawable/simplerectangle" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <Spinner android:gravity="center" android:layout_gravity="center" android:id="@id/event_spinner" android:paddingLeft="10.0dip" android:paddingRight="10.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" style="@style/EditTextsimple" />
+            <TextView android:textColor="@color/Blue" android:id="@id/t_from" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="من" />
+            <TextView android:textSize="12.0dip" android:id="@id/tdateto" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="4.0dip" android:text="2017-12-12" style="@style/EditTextsimple" />
+            <android.support.v4.widget.Space android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <TextView android:textColor="@color/Blue" android:id="@id/t_to" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" الى " />
+            <TextView android:textSize="12.0dip" android:id="@id/tdatefrom" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="4.0dip" android:text="2017-12-12" style="@style/EditTextsimple" />
+        </LinearLayout>
+        <RadioGroup android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:id="@id/r_main" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="2.0dip">
+            <RadioButton android:textStyle="bold" android:textColor="@color/Blue" android:layout_gravity="center" android:id="@id/r_all" android:layout_width="fill_parent" android:layout_height="wrap_content" android:checked="true" android:text="الكل" android:layout_weight="1.0" />
+            <RadioButton android:textStyle="bold" android:textColor="@color/Green" android:id="@id/r_ok" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="الناجحة" android:layout_weight="1.0" />
+            <RadioButton android:textStyle="bold" android:textColor="@color/Brown" android:id="@id/r_fail" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="للمراجعة" android:layout_weight="1.0" />
+        </RadioGroup>
+        <TextView android:textStyle="bold" android:textColor="@color/Red" android:gravity="center" android:layout_gravity="center" android:id="@id/activate_response" android:background="@color/LightYellow" android:layout_width="fill_parent" android:layout_height="30.0dip" android:text="لتمييز العمليات الناجحة والفاشلة - اضغط هنا" />
+        <ScrollView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <android.support.v7.widget.RecyclerView android:id="@id/revent" android:padding="6.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+        </ScrollView>
+        <LinearLayout android:gravity="center" android:id="@id/footerL" android:background="@drawable/simplerectangle" android:padding="5.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <ImageButton android:id="@id/btn_share" android:background="@mipmap/excel" android:layout_width="35.0dip" android:layout_height="35.0dip" />
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_weight="1.0">
+                <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                    <TextView android:textStyle="bold" android:textColor="@color/BlueViolet" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="الرصيد " />
+                    <Space android:layout_width="5.0dip" android:layout_height="wrap_content" />
+                    <TextView android:textColor="@color/Black" android:id="@id/msum" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" />
+                    <android.support.v4.widget.Space android:layout_width="5.0dip" android:layout_height="wrap_content" />
+                    <TextView android:textStyle="bold" android:textColor="@color/BlueViolet" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="النقدي" />
+                    <Space android:layout_width="5.0dip" android:layout_height="wrap_content" />
+                    <TextView android:textColor="@color/Black" android:id="@id/mcash" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" />
+                    <android.support.v4.widget.Space android:layout_width="5.0dip" android:layout_height="wrap_content" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                    <TextView android:textStyle="bold" android:textColor="@color/Green" android:id="@id/t_gain" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="الأرباح" />
+                    <android.support.v4.widget.Space android:layout_width="5.0dip" android:layout_height="wrap_content" />
+                    <TextView android:textColor="@color/Black" android:id="@id/gsum" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" />
+                    <android.support.v4.widget.Space android:layout_width="5.0dip" android:layout_height="wrap_content" />
+                    <TextView android:textStyle="bold" android:textColor="@color/Red" android:id="@id/t_dept" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="الديون" />
+                    <android.support.v4.widget.Space android:layout_width="5.0dip" android:layout_height="wrap_content" />
+                    <TextView android:textColor="@color/Black" android:id="@id/gdebt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" />
+                </LinearLayout>
+            </LinearLayout>
+            <ImageButton android:id="@id/btn_pdf" android:background="@mipmap/pdf" android:layout_width="35.0dip" android:layout_height="35.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+</android.support.constraint.ConstraintLayout>

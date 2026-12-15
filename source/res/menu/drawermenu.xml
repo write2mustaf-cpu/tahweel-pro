@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <group android:menuCategory="alternative">
+        <item android:icon="@drawable/ic_update" android:id="@id/app_update" android:title="تحديث التطبيق" />
+        <item android:icon="@drawable/ic_settings" android:id="@id/setting" android:title="اعدادات التحويل والتطبيق" />
+        <item android:icon="@drawable/ic_message" android:id="@id/activate_response" android:title="تفعيل تمييز التحويلات الفاشلة" />
+        <item android:icon="@drawable/ic_backup" android:id="@id/backup" android:title="صيانة البيانات" />
+        <item android:id="@id/main_accounting" android:title="المحاسبة">
+            <menu>
+                <item android:icon="@drawable/ic_accounting" android:id="@id/dept" android:title="استعلام العمليات الأخيرة" />
+                <item android:icon="@drawable/ic_owner" android:id="@id/accounts" android:title="اسماء الزبائن" />
+            </menu>
+        </item>
+        <item android:visible="false" android:title="استعلامات">
+            <menu>
+                <item android:icon="@drawable/ic_id" android:id="@id/lastresponse" android:visible="false" android:title="عرض اخر تحويلة" />
+                <item android:icon="@drawable/ic_call" android:id="@id/lastoper" android:visible="false" android:title="العمليات الاخيرة من الشركة" />
+            </menu>
+        </item>
+        <item android:title="التطبيق">
+            <menu>
+                <item android:icon="@drawable/ic_jomal" android:id="@id/gofast" android:title="واجهة الجملة" />
+                <item android:icon="@drawable/ic_explain" android:id="@id/explain" android:title="حول التطبيق والدعم" />
+            </menu>
+        </item>
+    </group>
+</menu>

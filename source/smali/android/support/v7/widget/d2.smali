@@ -1,0 +1,26 @@
+.class public abstract Landroid/support/v7/widget/d2;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# direct methods
+.method public static a(Landroid/view/View;Ljava/lang/CharSequence;)V
+    .locals 2
+
+    .line 1
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1a
+
+    if-lt v0, v1, :cond_0
+
+    invoke-static {p0, p1}, Landroid/support/v7/widget/c2;->a(Landroid/view/View;Ljava/lang/CharSequence;)V
+
+    goto :goto_0
+
+    :cond_0
+    invoke-static {p0, p1}, Landroid/support/v7/widget/e2;->f(Landroid/view/View;Ljava/lang/CharSequence;)V
+
+    :goto_0
+    return-void
+.end method

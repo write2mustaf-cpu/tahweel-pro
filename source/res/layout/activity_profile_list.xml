@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layoutDirection="rtl"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:id="@id/L_help" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layoutDirection="rtl">
+        <ImageView android:visibility="gone" android:layout_width="fill_parent" android:layout_height="142.0dip" android:src="@mipmap/help" />
+        <Space android:layout_width="fill_parent" android:layout_height="10.0dip" />
+        <TextView android:textSize="15.0dip" android:textStyle="bold" android:textColor="@color/Brown" android:gravity="center" android:id="@id/saveorder" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="اضف نماذجك الخاصة" />
+    </LinearLayout>
+    <android.support.v7.widget.RecyclerView android:id="@id/rvprofile" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" android:layoutDirection="rtl" />
+    <TextView android:textStyle="bold" android:textColor="@color/White" android:gravity="center" android:layout_gravity="center" android:id="@id/btnAddNew" android:background="@drawable/back7" android:paddingLeft="18.0dip" android:paddingTop="8.0dip" android:paddingRight="18.0dip" android:paddingBottom="8.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="16.0dip" android:text="اضافة نموذج تحويل جديد" android:drawablePadding="8.0dip" android:drawableStart="@mipmap/ic_add_circle_white_24dp" />
+</LinearLayout>

@@ -1,0 +1,67 @@
+"""Workflows must be pinned, least-privileged and wired to the real scripts."""
+
+from __future__ import annotations
+
+import re
+
+import pytest
+import yaml
+
+WORKFLOWS = ["build.yml", "tests.yml", "android-lint.yml", "code-quality.yml", "release.yml"]
+
+
+def load(root, name):
+    return yaml.safe_load((root / ".github" / "workflows" / name).read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("name", WORKFLOWS)
+def test_workflow_is_pinned_and_scoped(root, name):
+    data = load(root, name)
+    jobs = data["jobs"]
+    assert jobs, f"{name} has no jobs"
+    for job_name, job in jobs.items():
+        assert job["runs-on"], f"{name}:{job_name} has no runner"
+        assert "timeout-minutes" in job, f"{name}:{job_name} has no timeout"
+        for step in job.get("steps", []):
+            uses = step.get("uses")
+            if uses:
+                assert re.match(r"^[\w./-]+@(v\d+|[\w.-]+)$", uses), f"{name}: bad pin {uses}"
+                assert uses.split("@")[1] not in {"main", "master"}, f"{name}: moving ref {uses}"
+
+
+@pytest.mark.parametrize("name", WORKFLOWS)
+def test_workflow_declares_permissions(root, name):
+    data = load(root, name)
+    assert data.get("permissions") is not None, f"{name} has no permissions block"
+
+
+def test_release_workflow_can_publish(root):
+    data = load(root, "release.yml")
+    assert data["permissions"].get("contents") == "write"
+    assert any("tags" in str(trigger) for trigger in (data.get("on") or data.get(True) or {}).values())
+
+
+def test_build_workflow_uses_gradle_tasks(root):
+    text = (root / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8")
+    assert "./gradlew assembleRelease" in text
+    assert "./gradlew verifyRelease" in text
+    assert "upload-artifact" in text
+
+
+def test_lint_workflow_uses_committed_baseline(root):
+    text = (root / ".github" / "workflows" / "android-lint.yml").read_text(encoding="utf-8")
+    assert "tools/android_lint.sh" in text or "gradlew lint" in text
+    assert "config/lint-baseline.xml" in text
+
+
+def test_quality_workflow_checks_markdown_and_yaml(root):
+    text = (root / ".github" / "workflows" / "code-quality.yml").read_text(encoding="utf-8")
+    assert "check_structure.py" in text
+    assert "yamllint" in text or "actionlint" in text
+
+
+def test_no_workflow_checks_out_fork_code_in_target_context(root):
+    for name in WORKFLOWS:
+        text = (root / ".github" / "workflows" / name).read_text(encoding="utf-8")
+        if "pull_request_target" in text:
+            assert "github.event.pull_request.head.sha" not in text, f"{name} runs fork code with write tokens"

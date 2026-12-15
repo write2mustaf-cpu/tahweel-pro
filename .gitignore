@@ -1,0 +1,25 @@
+# Gradle
+.gradle/
+build/
+source/build/
+
+# Toolchain cache (downloaded jars)
+.cache/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local run logs
+nohup.out

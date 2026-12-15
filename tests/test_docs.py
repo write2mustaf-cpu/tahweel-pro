@@ -1,0 +1,78 @@
+"""Documentation must cover the ten required sections in both languages."""
+
+from __future__ import annotations
+
+import re
+
+import pytest
+
+SECTIONS = {
+    "01-introduction.md": ["مقدمة", "Introduction"],
+    "02-features.md": ["الميزات", "Features"],
+    "03-screenshots.md": ["اللقطات", "Screenshots"],
+    "04-installation.md": ["التثبيت", "Installation"],
+    "05-requirements.md": ["المتطلبات", "Requirements"],
+    "06-download.md": ["التنزيل", "Download"],
+    "07-source-code.md": ["الشيفرة", "Source"],
+    "08-build.md": ["البناء", "Build"],
+    "09-faq.md": ["الأسئلة", "FAQ"],
+    "10-support.md": ["الدعم", "Support"],
+}
+
+ARABIC = re.compile(r"[\u0600-\u06FF]")
+
+
+@pytest.mark.parametrize("filename,keywords", SECTIONS.items())
+def test_section_exists_and_is_bilingual(root, filename, keywords):
+    path = root / "docs" / filename
+    assert path.is_file(), f"missing docs/{filename}"
+    text = path.read_text(encoding="utf-8")
+    assert len(text) > 600, f"docs/{filename} is too short to be useful"
+    assert ARABIC.search(text), f"docs/{filename} has no Arabic content"
+    assert any(keyword.lower() in text.lower() for keyword in keywords), f"docs/{filename} misses its heading"
+
+
+def test_readme_has_required_sections(root):
+    text = (root / "README.md").read_text(encoding="utf-8")
+    required = [
+        "assets/branding/banner-ar.png",
+        "assets/branding/icon.png",
+        "فهرس",
+        "الميزات",
+        "اللقطات",
+        "التثبيت",
+        "المتطلبات",
+        "التنزيل",
+        "الشيفرة",
+        "البناء",
+        "الأسئلة",
+        "الدعم",
+    ]
+    for needle in required:
+        assert needle in text, f"README.md is missing '{needle}'"
+
+
+def test_english_readme_mirrors_arabic_readme(root):
+    arabic = (root / "README.md").read_text(encoding="utf-8")
+    english = (root / "README.en.md").read_text(encoding="utf-8")
+    for link in ("docs/01-introduction.md", "docs/06-download.md", "docs/10-support.md", "LICENSE"):
+        assert link in arabic and link in english
+    assert "README.md" in english and "README.en.md" in arabic
+
+
+def test_readme_documents_real_version_and_size(root):
+    import apk_tools
+
+    text = (root / "README.md").read_text(encoding="utf-8")
+    config = apk_tools.apktool_config(root / "source")["versionInfo"]
+    assert config["versionName"] in text
+    assert config["versionCode"] in text
+    assert apk_tools.sha256_file(root / apk_tools.SHIPPED_APK) in text
+    size_mb = round((root / apk_tools.SHIPPED_APK).stat().st_size / 1024 / 1024, 1)
+    assert f"{size_mb}" in text
+
+
+def test_docs_index_lists_all_sections(root):
+    index = (root / "docs" / "README.md").read_text(encoding="utf-8")
+    for filename in SECTIONS:
+        assert filename in index, f"docs/README.md does not link {filename}"

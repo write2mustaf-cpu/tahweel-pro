@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.v7.widget.Toolbar android:id="@id/toolbarLogo" android:background="@color/Black" android:layout_width="fill_parent" android:layout_height="?actionBarSize" android:layoutDirection="rtl" app:popupTheme="@style/Theme.AppCompat" app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:gravity="right" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:gravity="center|right" android:layout_gravity="center" android:id="@id/toolbar_text_title" android:background="@color/Black" android:layout_width="fill_parent" android:layout_height="fill_parent" android:singleLine="true" android:layout_centerHorizontal="true" />
+    </RelativeLayout>
+</android.support.v7.widget.Toolbar>

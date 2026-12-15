@@ -1,0 +1,288 @@
+.class Lb3/t1;
+.super Lt2/h0;
+.source "SourceFile"
+
+
+# static fields
+.field private static i:I = 0x2018
+
+
+# instance fields
+.field private c:I
+
+.field private d:I
+
+.field private e:Ljava/util/ArrayList;
+
+.field private f:Ljava/util/ArrayList;
+
+.field private g:[B
+
+.field private h:I
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 0
+
+    .line 1
+    return-void
+.end method
+
+.method public constructor <init>(II)V
+    .locals 1
+
+    .line 1
+    sget-object v0, Lt2/e0;->t:Lt2/e0;
+
+    invoke-direct {p0, v0}, Lt2/h0;-><init>(Lt2/e0;)V
+
+    iput p1, p0, Lb3/t1;->c:I
+
+    iput p2, p0, Lb3/t1;->d:I
+
+    const/4 p1, 0x0
+
+    iput p1, p0, Lb3/t1;->h:I
+
+    new-instance p1, Ljava/util/ArrayList;
+
+    const/16 p2, 0x32
+
+    invoke-direct {p1, p2}, Ljava/util/ArrayList;-><init>(I)V
+
+    iput-object p1, p0, Lb3/t1;->e:Ljava/util/ArrayList;
+
+    new-instance p1, Ljava/util/ArrayList;
+
+    invoke-direct {p1, p2}, Ljava/util/ArrayList;-><init>(I)V
+
+    iput-object p1, p0, Lb3/t1;->f:Ljava/util/ArrayList;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public B(Ljava/lang/String;)I
+    .locals 5
+
+    .line 1
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result v0
+
+    mul-int/lit8 v0, v0, 0x2
+
+    add-int/lit8 v0, v0, 0x3
+
+    iget v1, p0, Lb3/t1;->h:I
+
+    sget v2, Lb3/t1;->i:I
+
+    add-int/lit8 v2, v2, -0x5
+
+    if-lt v1, v2, :cond_1
+
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result v0
+
+    if-lez v0, :cond_0
+
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result p1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 p1, -0x1
+
+    :goto_0
+    return p1
+
+    :cond_1
+    iget-object v1, p0, Lb3/t1;->f:Ljava/util/ArrayList;
+
+    new-instance v2, Ljava/lang/Integer;
+
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result v3
+
+    invoke-direct {v2, v3}, Ljava/lang/Integer;-><init>(I)V
+
+    invoke-virtual {v1, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    iget v1, p0, Lb3/t1;->h:I
+
+    add-int v2, v0, v1
+
+    sget v3, Lb3/t1;->i:I
+
+    const/4 v4, 0x0
+
+    if-ge v2, v3, :cond_2
+
+    iget-object v1, p0, Lb3/t1;->e:Ljava/util/ArrayList;
+
+    invoke-virtual {v1, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    iget p1, p0, Lb3/t1;->h:I
+
+    add-int/2addr p1, v0
+
+    iput p1, p0, Lb3/t1;->h:I
+
+    return v4
+
+    :cond_2
+    add-int/lit8 v3, v3, -0x3
+
+    sub-int/2addr v3, v1
+
+    rem-int/lit8 v0, v3, 0x2
+
+    if-nez v0, :cond_3
+
+    goto :goto_1
+
+    :cond_3
+    add-int/lit8 v3, v3, -0x1
+
+    :goto_1
+    div-int/lit8 v3, v3, 0x2
+
+    iget-object v0, p0, Lb3/t1;->e:Ljava/util/ArrayList;
+
+    invoke-virtual {p1, v4, v3}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    iget v0, p0, Lb3/t1;->h:I
+
+    mul-int/lit8 v1, v3, 0x2
+
+    add-int/lit8 v1, v1, 0x3
+
+    add-int/2addr v0, v1
+
+    iput v0, p0, Lb3/t1;->h:I
+
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result p1
+
+    sub-int/2addr p1, v3
+
+    return p1
+.end method
+
+.method public C()I
+    .locals 1
+
+    .line 1
+    iget v0, p0, Lb3/t1;->h:I
+
+    add-int/lit8 v0, v0, 0x8
+
+    return v0
+.end method
+
+.method public z()[B
+    .locals 7
+
+    .line 1
+    iget v0, p0, Lb3/t1;->h:I
+
+    const/16 v1, 0x8
+
+    add-int/2addr v0, v1
+
+    new-array v0, v0, [B
+
+    iput-object v0, p0, Lb3/t1;->g:[B
+
+    iget v2, p0, Lb3/t1;->c:I
+
+    const/4 v3, 0x0
+
+    invoke-static {v2, v0, v3}, Lt2/z;->a(I[BI)V
+
+    iget v0, p0, Lb3/t1;->d:I
+
+    iget-object v2, p0, Lb3/t1;->g:[B
+
+    const/4 v4, 0x4
+
+    invoke-static {v0, v2, v4}, Lt2/z;->a(I[BI)V
+
+    iget-object v0, p0, Lb3/t1;->e:Ljava/util/ArrayList;
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :goto_0
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_0
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/String;
+
+    iget-object v4, p0, Lb3/t1;->f:Ljava/util/ArrayList;
+
+    invoke-virtual {v4, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Ljava/lang/Integer;
+
+    invoke-virtual {v4}, Ljava/lang/Integer;->intValue()I
+
+    move-result v4
+
+    iget-object v5, p0, Lb3/t1;->g:[B
+
+    invoke-static {v4, v5, v1}, Lt2/z;->f(I[BI)V
+
+    iget-object v4, p0, Lb3/t1;->g:[B
+
+    add-int/lit8 v5, v1, 0x2
+
+    const/4 v6, 0x1
+
+    aput-byte v6, v4, v5
+
+    add-int/lit8 v5, v1, 0x3
+
+    invoke-static {v2, v4, v5}, Lt2/d0;->e(Ljava/lang/String;[BI)V
+
+    invoke-virtual {v2}, Ljava/lang/String;->length()I
+
+    move-result v2
+
+    mul-int/lit8 v2, v2, 0x2
+
+    add-int/lit8 v2, v2, 0x3
+
+    add-int/2addr v1, v2
+
+    add-int/2addr v3, v6
+
+    goto :goto_0
+
+    :cond_0
+    iget-object v0, p0, Lb3/t1;->g:[B
+
+    return-object v0
+.end method

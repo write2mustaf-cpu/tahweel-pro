@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="29" android:compileSdkVersionCodename="10" package="com.easybusiness.fadi.tahweelpro" platformBuildVersionCode="29" platformBuildVersionName="10">
+    <uses-feature android:name="android.hardware.telephony" android:required="false"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.CALL_PHONE"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.READ_CONTACTS"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
+    <uses-permission android:name="android.permission.BLUETOOTH"/>
+    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <uses-feature android:name="android.hardware.camera.front" android:required="false"/>
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
+    <uses-feature android:name="android.hardware.camera.flash" android:required="false"/>
+    <uses-feature android:name="android.hardware.screen.landscape" android:required="false"/>
+    <uses-feature android:name="android.hardware.wifi" android:required="false"/>
+    <application android:allowBackup="true" android:appComponentFactory="android.support.v4.app.CoreComponentFactory" android:extractNativeLibs="true" android:hardwareAccelerated="false" android:icon="@mipmap/ic_launcher" android:label="تحويل برو" android:largeHeap="true" android:launchMode="singleTop" android:name="com.easybusiness.fadi.tahweelpro.dodo.MyApp" android:requestLegacyExternalStorage="true" android:roundIcon="@mipmap/ic_launcher_round" android:supportsRtl="true" android:theme="@style/AppTheme.NoActionBar" android:usesCleartextTraffic="true">
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:name="com.easybusiness.fadi.tahweelpro.unitcalc"/>
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:name="com.easybusiness.fadi.tahweelpro.showdealer"/>
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:name="com.easybusiness.fadi.tahweelpro.Dealersactivity"/>
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:name="com.easybusiness.fadi.tahweelpro.welcome"/>
+        <activity android:name="com.easybusiness.fadi.tahweelpro.imeicheck"/>
+        <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@color/colorAccent"/>
+        <activity android:exported="true" android:name="com.easybusiness.fadi.tahweelpro.splash2" android:theme="@style/SplashTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="com.easybusiness.fadi.tahweelpro.MainActivity" android:theme="@style/AppTheme" android:windowSoftInputMode="stateAlwaysHidden"/>
+        <activity android:name="com.easybusiness.fadi.tahweelpro.ProfileListActivity"/>
+        <activity android:name="com.easybusiness.fadi.tahweelpro.eventlist"/>
+        <activity android:name="com.easybusiness.fadi.tahweelpro.premium.backup.DailyBackupActivity"/>
+        <activity android:name="com.easybusiness.fadi.tahweelpro.addNew"/>
+        <activity android:name="com.easybusiness.fadi.tahweelpro.backup"/>
+        <activity android:name="com.easybusiness.fadi.tahweelpro.gain_detail"/>
+        <activity android:name="com.easybusiness.fadi.tahweelpro.gain_group" android:theme="@style/AppTheme"/>
+        <service android:exported="true" android:name="com.easybusiness.fadi.tahweelpro.USSDService" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService"/>
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/ussd_service"/>
+        </service>
+        <activity android:label="مراكز البيع المعتمدة" android:name="com.easybusiness.fadi.tahweelpro.premium.transfer_old.TransferFromOldActivity"/>
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:exported="true" android:launchMode="singleTask" android:name="com.easybusiness.fadi.tahweelpro.fast" android:theme="@style/AppTheme.NoActionBar" android:windowSoftInputMode="stateAlwaysHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="text/plain"/>
+            </intent-filter>
+        </activity>
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:name="com.easybusiness.fadi.tahweelpro.fast_setting"/>
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:name="com.easybusiness.fadi.tahweelpro.settingapp"/>
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:name="com.easybusiness.fadi.tahweelpro.retail_prices.UpdateRetailPriceActivity"/>
+        <activity android:name="com.easybusiness.fadi.tahweelpro.mydailog" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:name="com.easybusiness.fadi.tahweelpro.pay_search"/>
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:name="com.easybusiness.fadi.tahweelpro.statment_detail"/>
+        <activity android:label="@string/title_activity_accounting" android:name="com.easybusiness.fadi.tahweelpro.accounting"/>
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:name="com.easybusiness.fadi.tahweelpro.accountedit"/>
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:name="com.easybusiness.fadi.tahweelpro.tahweelsetting"/>
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:name="com.easybusiness.fadi.tahweelpro.eventmain"/>
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:name="com.easybusiness.fadi.tahweelpro.CheckDataActivity"/>
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:name="com.easybusiness.fadi.tahweelpro.UpdateActivity"/>
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:name="com.easybusiness.fadi.tahweelpro.PurchaseActivity"/>
+        <service android:exported="true" android:label="@string/enable_orders" android:name="com.easybusiness.fadi.tahweelpro.orders.services.MyNotificationListenerService">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService"/>
+            </intent-filter>
+        </service>
+        <provider android:authorities="com.easybusiness.fadi.tahweelpro.fileprovider" android:exported="false" android:grantUriPermissions="true" android:name="android.support.v4.content.FileProvider">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths"/>
+        </provider>
+        <provider android:authorities="com.easybusiness.fadi.tahweelpro.com.squareup.picasso" android:exported="false" android:name="com.squareup.picasso.PicassoProvider"/>
+        <activity android:label="" android:name="com.obsez.android.lib.filechooser.permissions.PermissionActivity" android:theme="@style/Theme.Transparent"/>
+        <activity android:clearTaskOnLaunch="true" android:name="com.journeyapps.barcodescanner.CaptureActivity" android:screenOrientation="sensorLandscape" android:stateNotNeeded="true" android:theme="@style/zxing_CaptureTheme" android:windowSoftInputMode="stateAlwaysHidden"/>
+    </application>
+</manifest>

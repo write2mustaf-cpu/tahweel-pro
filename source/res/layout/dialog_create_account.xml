@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:layout_gravity="fill_horizontal" android:layout_width="wrap_content" android:layout_height="1.0dip" />
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="8.0dip">
+        <EditText android:gravity="center" android:id="@id/editName" android:layout_width="fill_parent" android:layout_height="wrap_content" android:hint="اسم الحساب" android:layout_marginStart="20.0dip" android:layout_marginEnd="20.0dip" style="@style/EditTextsimple" />
+        <EditText android:gravity="center" android:id="@id/editMobile" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:hint="رقم الموبايل" android:maxLength="10" android:inputType="number" android:layout_marginStart="20.0dip" android:layout_marginEnd="20.0dip" style="@style/EditTextsimple" />
+        <EditText android:gravity="center" android:id="@id/editCode" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:hint="كود الموزع" android:maxLength="10" android:inputType="number" android:layout_marginStart="20.0dip" android:layout_marginEnd="20.0dip" style="@style/EditTextsimple" />
+        <TextView android:textColor="@color/White" android:layout_gravity="center" android:id="@id/btnSave" android:background="@drawable/back2_no_boarder" android:paddingTop="8.0dip" android:paddingBottom="8.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="حفظ" android:drawablePadding="8.0dip" android:drawableStart="@drawable/baseline_person_add_24" android:paddingStart="16.0dip" android:paddingEnd="16.0dip" />
+    </LinearLayout>
+</RelativeLayout>

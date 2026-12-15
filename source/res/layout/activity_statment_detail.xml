@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.design.widget.CoordinatorLayout android:layout_width="fill_parent" android:layout_height="fill_parent" android:layoutDirection="rtl"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <android.support.design.widget.AppBarLayout android:theme="@style/AppTheme.AppBarOverlay" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <android.support.v7.widget.Toolbar android:id="@id/toolbar" android:background="?colorPrimary" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="?actionBarSize" app:popupTheme="@style/AppTheme.PopupOverlay" />
+    </android.support.design.widget.AppBarLayout>
+    <include layout="@layout/content_statment_detail" />
+    <TextView android:id="@id/trans" android:background="@color/Black" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <ImageButton android:layout_gravity="end|bottom|center" android:id="@id/t0" android:background="@drawable/add4" android:layout_width="50.0dip" android:layout_height="50.0dip" android:layout_margin="@dimen/fab_margin" />
+    <LinearLayout android:layout_gravity="end|bottom|center" android:orientation="horizontal" android:id="@id/t2" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/fab_margin">
+        <TextView android:textSize="16.0dip" android:textColor="@color/White" android:gravity="center" android:layout_gravity="center" android:background="@color/Brown" android:paddingLeft="4.0dip" android:paddingRight="4.0dip" android:layout_width="wrap_content" android:layout_height="35.0dip" android:text="اضافة دين سابق" />
+        <ImageButton android:id="@id/fab2" android:background="@drawable/listpoint" android:layout_width="45.0dip" android:layout_height="45.0dip" />
+    </LinearLayout>
+    <LinearLayout android:layout_gravity="end|bottom|center" android:orientation="horizontal" android:id="@id/t1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/fab_margin">
+        <TextView android:textSize="16.0dip" android:textColor="@color/White" android:gravity="center" android:layout_gravity="center" android:background="@color/colorPrimary" android:paddingLeft="4.0dip" android:paddingRight="4.0dip" android:layout_width="wrap_content" android:layout_height="35.0dip" android:text="       اضافة دفعة " />
+        <ImageButton android:id="@id/fab1" android:background="@mipmap/person" android:layout_width="45.0dip" android:layout_height="45.0dip" app:srcCompat="@drawable/listpoint" />
+    </LinearLayout>
+</android.support.design.widget.CoordinatorLayout>

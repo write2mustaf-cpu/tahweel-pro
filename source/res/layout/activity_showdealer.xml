@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:background="@color/White" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layoutDirection="rtl"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:layout_gravity="bottom" android:id="@id/whatsapp" android:background="@mipmap/whatsapp1" android:layout_width="50.0dip" android:layout_height="50.0dip" android:layout_margin="20.0sp" />
+    <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_margin="5.0dip">
+        <TextView android:textSize="20.0sp" android:textColor="@color/Brown" android:gravity="center" android:layout_gravity="center" android:id="@id/name" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="3.0dip" />
+        <TextView android:textSize="12.0sp" android:textColor="@color/Blue" android:gravity="center" android:layout_gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="مركز معتمد \nلتفعيل تطبيق تحويل الرصيد" />
+        <ImageView android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_margin="5.0dip" android:src="@mipmap/infot" android:layout_weight="1.0" />
+        <TextView android:textColor="@color/Brown" android:gravity="right" android:layout_gravity="bottom|center" android:id="@id/address" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dip" android:layout_marginEnd="10.0sp" />
+        <TextView android:textColor="@color/Black" android:gravity="center|right" android:layout_gravity="bottom|center|right" android:id="@id/contact" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="25.0dip" android:layout_marginEnd="20.0sp" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layoutDirection="rtl"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="8.0dip">
+        <ImageView android:id="@id/receiptImageView" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="8.0dip" android:scaleType="fitCenter" android:adjustViewBounds="true" />
+        <CheckBox android:id="@id/cbShowPrice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:layout_marginBottom="8.0dip" android:text="إظهار السعر" />
+        <TextView android:textStyle="bold" android:textColor="@color/White" android:gravity="center" android:id="@id/btnShare" android:background="@drawable/back2" android:padding="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:layout_marginBottom="8.0dip" android:text="مشاركة" android:layout_marginStart="3.0dip" android:layout_marginEnd="3.0dip" />
+    </LinearLayout>
+</RelativeLayout>

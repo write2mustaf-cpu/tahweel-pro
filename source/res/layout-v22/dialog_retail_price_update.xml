@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@android:color/white" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layoutDirection="rtl"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="#ff8852ff" android:padding="2.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <ImageView android:layout_width="48.0dip" android:layout_height="48.0dip" android:src="@drawable/tahweel_pro_logo_s" />
+        <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@android:color/white" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="تطبيق تحويل برو" android:layout_weight="1.0" android:layout_marginStart="8.0dip" />
+        <ImageButton android:id="@id/btnClose" android:background="?android:selectableItemBackgroundBorderless" android:layout_width="28.0dip" android:layout_height="28.0dip" android:src="@drawable/baseline_close_24" android:tint="@android:color/white" />
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dip">
+            <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="#ff333333" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="تحديث الفئات" android:layout_weight="1.0" />
+            <ImageView android:layout_width="24.0dip" android:layout_height="24.0dip" android:src="@drawable/baseline_auto_awesome_24" android:tint="#ff6200ea" />
+        </LinearLayout>
+        <View android:background="#ffe0e0e0" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+        <TextView android:textSize="14.0sp" android:textColor="#ff333333" android:id="@id/tvMessage" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" android:text="فئات التحويل لديكم غير محدثة حسب الفئات الجديدة ، اضغط هنا للتحديث" android:lineSpacingExtra="4.0dip" />
+        <CheckBox android:textSize="12.0sp" android:textColor="#ff666666" android:id="@id/checkBoxDontShowAgain" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" android:text="عدم الاظهار مجددا" />
+        <View android:background="#ffe0e0e0" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginTop="16.0dip" />
+        <LinearLayout android:gravity="start" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip">
+            <TextView android:textSize="12.0sp" android:textColor="@android:color/white" android:id="@id/btnUpdate" android:background="@drawable/bg_button_primary" android:paddingLeft="24.0dip" android:paddingTop="10.0dip" android:paddingRight="24.0dip" android:paddingBottom="10.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="تحديث" android:paddingHorizontal="24.0dip" android:paddingVertical="10.0dip" />
+            <TextView android:textSize="12.0sp" android:textColor="#ff6200ea" android:id="@id/btnLater" android:background="?android:selectableItemBackground" android:padding="10.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="لاحقا" android:layout_marginStart="8.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_width="fill_parent" android:layout_height="fill_parent" android:layoutDirection="rtl"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:id="@id/s_l" android:background="@mipmap/blankback" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="5.0dip">
+        <TextView android:textStyle="bold" android:textColor="@color/Brown" android:gravity="center" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_marginTop="10.0dip" android:layout_marginBottom="10.0dip" android:text="أدخل معرف الجهاز" />
+        <EditText android:textStyle="bold" android:textColor="@color/Blue" android:gravity="center" android:id="@id/imei" android:padding="10.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:hint="معرف الجهاز" android:maxLength="15" android:layout_weight="1.0" android:inputType="number" android:textDirection="ltr" style="@style/EditTextsimple" />
+        <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <Button android:textStyle="bold" android:textColor="@color/White" android:id="@id/check" android:background="@drawable/back3" android:padding="10.0dip" android:layout_width="wrap_content" android:layout_height="40.0dip" android:text="تحقق من التصريح" style="@style/sytle1" />
+            <ProgressBar android:layout_gravity="center" android:id="@id/progressBar" android:layout_width="30.0dip" android:layout_height="30.0dip" />
+        </LinearLayout>
+        <TextView android:textStyle="bold" android:textColor="@color/Red" android:gravity="center" android:layout_gravity="center" android:id="@id/result" android:background="@color/LightYellow" android:padding="10.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="20.0dip" android:layout_marginBottom="10.0dip" />
+    </LinearLayout>
+</LinearLayout>

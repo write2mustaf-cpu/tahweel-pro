@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout android:layout_width="fill_parent" android:layout_height="fill_parent" android:layoutDirection="rtl"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:orientation="horizontal" android:background="@color/BlueViolet" android:layout_width="fill_parent" android:layout_height="45.0dip">
+            <TextView android:textSize="15.0dip" android:textColor="@color/White" android:gravity="center" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_margin="4.0dip" android:text="الرصيد" android:layout_weight="1.0" />
+            <Space android:layout_width="20.0dip" android:layout_height="fill_parent" />
+            <TextView android:textSize="15.0dip" android:textColor="@color/White" android:gravity="center" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_margin="4.0dip" android:text="السعر" android:layout_weight="1.0" />
+            <ImageButton android:background="@mipmap/edit2" android:visibility="invisible" android:layout_width="40.0dip" android:layout_height="40.0dip" android:layout_marginStart="5.0dip" android:layout_marginEnd="10.0dip" />
+            <ImageButton android:background="@drawable/delete1" android:visibility="invisible" android:layout_width="40.0dip" android:layout_height="40.0dip" android:layout_marginStart="25.0dip" android:layout_marginEnd="25.0dip" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:id="@id/L_add" android:layout_width="fill_parent" android:layout_height="45.0dip">
+            <EditText android:textSize="15.0dip" android:textColor="@color/Green" android:gravity="center" android:id="@id/buy_qty" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_margin="4.0dip" android:hint="اضف" android:layout_weight="1.0" android:inputType="numberDecimal" android:textDirection="ltr" style="@style/EditTextsimple" />
+            <Space android:layout_width="20.0dip" android:layout_height="fill_parent" />
+            <EditText android:textSize="15.0dip" android:textColor="@color/Blue" android:gravity="center" android:id="@id/buy_price" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_margin="4.0dip" android:hint="أضف" android:layout_weight="1.0" android:inputType="numberDecimal" android:textDirection="ltr" style="@style/EditTextsimple" />
+            <ImageButton android:background="@mipmap/edit2" android:visibility="invisible" android:layout_width="40.0dip" android:layout_height="40.0dip" android:layout_marginStart="5.0dip" android:layout_marginEnd="10.0dip" />
+            <ImageButton android:id="@id/btn_save" android:background="@drawable/add4" android:layout_width="40.0dip" android:layout_height="40.0dip" android:layout_marginStart="25.0dip" android:layout_marginEnd="25.0dip" />
+        </LinearLayout>
+        <LinearLayout android:background="@color/Brown" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+        <LinearLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <android.support.v7.widget.RecyclerView android:id="@id/r_gain" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_margin="5.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+</android.support.constraint.ConstraintLayout>

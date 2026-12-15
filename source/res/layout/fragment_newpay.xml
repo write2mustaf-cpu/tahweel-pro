@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="fill_parent" android:layout_height="fill_parent" android:layoutDirection="rtl"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:background="@drawable/simplerectangle" android:padding="5.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="3.0dip">
+        <TextView android:textSize="15.0dip" android:textColor="@color/Red" android:gravity="center" android:layout_gravity="center" android:id="@id/header" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="4.0dip" android:text="." android:inputType="textNoSuggestions" />
+        <LinearLayout android:layout_gravity="center" android:orientation="horizontal" android:background="@mipmap/blankback" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textColor="@color/Brown" android:gravity="center" android:id="@id/showaccount1" android:background="@drawable/rectangelback" android:layout_width="fill_parent" android:layout_height="fill_parent" android:hint="اسم الزبون" android:layout_weight="1.0" style="@style/sytle1" />
+            <ImageButton android:layout_gravity="center" android:id="@id/showaccount" android:background="@mipmap/person" android:layout_width="@dimen/main_icon_size" android:layout_height="@dimen/main_icon_size" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textColor="@color/Brown" android:gravity="center" android:paddingLeft="3.0dip" android:paddingRight="3.0dip" android:layout_width="wrap_content" android:layout_height="30.0dip" android:text="المبلغ" />
+            <EditText android:textColor="@color/Black" android:id="@id/value" android:background="@drawable/rectangelback" android:hint="المبلغ" android:layout_weight="2.2" android:inputType="number" android:textDirection="ltr" style="@style/sytle1" />
+            <TextView android:textColor="@color/Brown" android:gravity="center" android:paddingLeft="3.0dip" android:paddingRight="3.0dip" android:layout_width="wrap_content" android:layout_height="30.0dip" android:text="التاريخ" />
+            <TextView android:textColor="@color/Black" android:id="@id/date_from" android:background="@drawable/rectangelback" android:text="2018-03-21" android:layout_weight="2.0" android:inputType="date" android:textDirection="ltr" style="@style/sytle1" />
+            <Space android:layout_gravity="center" android:layout_width="@dimen/main_icon_size" android:layout_height="@dimen/main_icon_size" />
+        </LinearLayout>
+        <EditText android:textColor="@color/Black" android:id="@id/note" android:layout_width="fill_parent" android:layout_height="30.0dip" android:hint="ملاحظات" android:inputType="textNoSuggestions" android:textDirection="ltr" style="@style/sytle1" />
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="5.0dip">
+            <Space android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_weight="1.0" />
+            <Button android:textStyle="bold" android:textColor="@color/White" android:id="@id/save" android:background="@drawable/back3" android:layout_width="fill_parent" android:layout_height="40.0dip" android:text="حفظ" android:layout_weight="1.0" android:textDirection="ltr" style="@style/sytle1" />
+            <Button android:textStyle="bold" android:textColor="@color/White" android:id="@id/delete" android:background="@drawable/back1" android:layout_width="fill_parent" android:layout_height="40.0dip" android:text="حذف" android:layout_weight="1.0" android:textDirection="ltr" style="@style/sytle1" />
+            <Space android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_weight="1.0" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

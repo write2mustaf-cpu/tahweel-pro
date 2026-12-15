@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@id/action_search" android:visible="false" android:title="بحث.." app:actionViewClass="android.support.v7.widget.SearchView" />
+    <item android:icon="@drawable/baseline_search_24" android:id="@id/action_search_accounts" android:title="بحث" app:showAsAction="always" />
+    <item android:id="@id/action_setting1" android:title="الإعدادات" app:itemTextColor="@color/Red" />
+    <item android:icon="@drawable/ic_centers" android:id="@id/action_dealers" android:title="مراكز البيع المعتمدة" />
+    <item android:id="@id/action_appsetting" android:visible="false" android:title="إعدادات التطبيق" />
+    <item android:icon="@drawable/baseline_privacy_tip_24" android:id="@id/drawer_ac_info" android:title="" />
+    <item android:icon="@drawable/ic_message" android:id="@id/change_pass" android:title="تغيير الرمز السري سيريتل" />
+    <item android:id="@id/action_setting2" android:visible="false" android:title="الرصيد" />
+    <item android:icon="@drawable/ic_jomal" android:id="@id/action_statment" android:visible="true" android:title="واجهة المفرق السريعة" />
+    <item android:id="@id/action_manyevent" android:title="استعلام العمليات الاخيرة من الشركة" />
+    <item android:title="المزيد...">
+        <menu>
+            <item android:icon="@drawable/ic_message" android:id="@id/activate_response" android:title="تفعيل ردود الشركة" />
+            <item android:icon="@drawable/ic_backup" android:id="@id/backup" android:title="صيانة البيانات" />
+            <item android:id="@id/action_detalaoo" android:visible="false" android:title="مجمل التحويلات" />
+            <item android:icon="@drawable/ic_owner" android:id="@id/accounts" android:title="اسماء الزبائن" />
+        </menu>
+    </item>
+</menu>

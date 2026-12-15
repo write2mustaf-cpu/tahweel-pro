@@ -1,0 +1,73 @@
+.class abstract Ln/e0;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# direct methods
+.method constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public abstract a(Landroid/view/View;)V
+.end method
+
+.method public b(Landroid/view/View;)F
+    .locals 1
+
+    .line 1
+    sget v0, Ln/i;->a:I
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->getTag(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Float;
+
+    invoke-virtual {p1}, Landroid/view/View;->getAlpha()F
+
+    move-result p1
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0}, Ljava/lang/Float;->floatValue()F
+
+    move-result v0
+
+    div-float/2addr p1, v0
+
+    :cond_0
+    return p1
+.end method
+
+.method public abstract c(Landroid/view/View;)V
+.end method
+
+.method public d(Landroid/view/View;IIII)V
+    .locals 0
+
+    .line 1
+    invoke-virtual {p1, p2}, Landroid/view/View;->setLeft(I)V
+
+    invoke-virtual {p1, p3}, Landroid/view/View;->setTop(I)V
+
+    invoke-virtual {p1, p4}, Landroid/view/View;->setRight(I)V
+
+    invoke-virtual {p1, p5}, Landroid/view/View;->setBottom(I)V
+
+    return-void
+.end method
+
+.method public abstract e(Landroid/view/View;F)V
+.end method
+
+.method public abstract f(Landroid/view/View;Landroid/graphics/Matrix;)V
+.end method
+
+.method public abstract g(Landroid/view/View;Landroid/graphics/Matrix;)V
+.end method

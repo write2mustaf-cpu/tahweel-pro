@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "📖 التوثيق الكامل"
+    url: "https://github.com/write2mustaf-cpu/tahweel-pro/tree/main/docs"
+    about: "عشرة أقسام تشرح التثبيت والمتطلبات والبناء والأسئلة الشائعة."
+  - name: "❓ الأسئلة الشائعة قبل الإبلاغ"
+    url: "https://github.com/write2mustaf-cpu/tahweel-pro/blob/main/docs/09-faq.md"
+    about: "أجوبة سريعة لأكثر المشاكل تكرارًا."
+  - name: "🛟 قنوات الدعم والتواصل"
+    url: "https://github.com/write2mustaf-cpu/tahweel-pro/blob/main/docs/10-support.md"
+    about: "البريد الإلكتروني وقنوات التحديث وطريقة الإبلاغ الصحيحة."

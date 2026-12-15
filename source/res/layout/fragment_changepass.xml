@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent" android:layoutDirection="rtl"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:layout_gravity="fill_horizontal" android:layout_width="wrap_content" android:layout_height="1.0dip" />
+    <LinearLayout android:orientation="vertical" android:id="@id/s_l" android:background="@mipmap/blankback" android:padding="3.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginEnd="3.0dip">
+            <TextView android:textStyle="bold" android:textColor="@color/Blue" android:gravity="center" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="الرمز السري لشريحة" />
+            <ImageButton android:gravity="center" android:layout_gravity="center" android:background="@mipmap/syriatel" android:layout_width="60.0dip" android:layout_height="30.0dip" />
+        </LinearLayout>
+        <TextView android:textStyle="bold" android:textColor="@color/Black" android:gravity="center" android:id="@id/lastchange" android:padding="3.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="اخر تغيير في: " android:layout_weight="1.0" />
+        <Button android:textStyle="bold" android:textColor="@color/White" android:id="@id/renew" android:background="@drawable/back3" android:layout_width="fill_parent" android:layout_height="40.0dip" android:layout_margin="25.0dip" android:text="تجديد كلمة السر بدون تغيير" android:layout_weight="1.0" style="@style/sytle1" />
+        <TextView android:background="@color/Brown" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_margin="4.0dip" />
+        <LinearLayout android:layout_gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="1.0dip">
+            <TextView android:textStyle="bold" android:textColor="@color/Brown" android:gravity="center" android:padding="3.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="الرمز السري الجديد" android:layout_weight="1.0" />
+            <EditText android:textStyle="bold" android:textColor="@color/Black" android:gravity="center" android:id="@id/pass1" android:padding="3.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:hint="الرمز الجديد" android:layout_weight="1.0" android:inputType="number" android:textDirection="ltr" style="@style/EditTextsimple" />
+        </LinearLayout>
+        <LinearLayout android:layout_gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="1.0dip">
+            <TextView android:textStyle="bold" android:textColor="@color/Brown" android:gravity="center" android:padding="3.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="تاكيد الرمز السري" android:layout_weight="1.0" />
+            <EditText android:textStyle="bold" android:textColor="@color/Black" android:gravity="center" android:id="@id/pass2" android:padding="3.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:hint="تاكيد الرمز" android:layout_weight="1.0" android:inputType="number" android:textDirection="ltr" style="@style/EditTextsimple" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:layout_marginStart="30.0dip" android:layout_marginEnd="40.0dip">
+            <Button android:textStyle="bold" android:textColor="@color/White" android:id="@id/save" android:background="@drawable/back1" android:layout_width="wrap_content" android:layout_height="40.0dip" android:text="تغيير كلمة السر" android:layout_weight="1.0" style="@style/sytle1" /> /> </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>
