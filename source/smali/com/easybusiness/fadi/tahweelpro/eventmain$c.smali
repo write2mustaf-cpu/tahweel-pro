@@ -39,7 +39,7 @@
 
 # virtual methods
 .method public run()V
-    .locals 3
+    .locals 5
 
     :try_start_0
     iget-object v0, p0, Lcom/easybusiness/fadi/tahweelpro/eventmain$c;->b:Lcom/easybusiness/fadi/tahweelpro/eventmain;
@@ -58,9 +58,13 @@
 
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
+    iget-object v3, p0, Lcom/easybusiness/fadi/tahweelpro/eventmain$c;->b:Lcom/easybusiness/fadi/tahweelpro/eventmain;
+
+    const-string v4, "com.easybusiness.fadi.tahweelpro.fileprovider"
+
     iget-object v1, p0, Lcom/easybusiness/fadi/tahweelpro/eventmain$c;->a:Ljava/io/File;
 
-    invoke-static {v1}, Landroid/net/Uri;->fromFile(Ljava/io/File;)Landroid/net/Uri;
+    invoke-static {v3, v4, v1}, Landroid/support/v4/content/FileProvider;->e(Landroid/content/Context;Ljava/lang/String;Ljava/io/File;)Landroid/net/Uri;
 
     move-result-object v1
 
@@ -72,7 +76,7 @@
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->setFlags(I)Landroid/content/Intent;
 
-    const/high16 v1, 0x4000000
+    const v1, 0x4000001
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->setFlags(I)Landroid/content/Intent;
 

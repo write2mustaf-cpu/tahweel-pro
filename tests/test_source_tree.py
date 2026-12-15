@@ -193,3 +193,14 @@ def test_bound_system_services_require_their_bind_permission(root):
                 name = re.search(r'android:name="([^"]+)"', block)
                 problems.append(f"{name.group(1) if name else '?'} ({action})")
     assert not problems, f"exported services missing their bind permission: {problems}"
+
+
+def test_app_code_shares_files_through_the_file_provider(root):
+    """Uri.fromFile() in an outgoing Intent throws FileUriExposedException on API 24+."""
+    package = root / "source" / "smali" / "com" / "easybusiness" / "fadi" / "tahweelpro"
+    offenders = []
+    for path in package.rglob("*.smali"):
+        for number, line in enumerate(path.read_text(errors="ignore").splitlines(), 1):
+            if "Landroid/net/Uri;->fromFile(Ljava/io/File;)Landroid/net/Uri;" in line:
+                offenders.append(f"{path.name}:{number}")
+    assert not offenders, f"file:// URIs must not leave the app: {offenders}"
