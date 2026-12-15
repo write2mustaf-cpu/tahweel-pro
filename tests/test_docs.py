@@ -107,3 +107,22 @@ def test_support_page_lists_every_channel_from_the_about_dialog(root):
     missing = sorted(channel for channel in channels if channel not in support)
     assert not missing, f"docs/10-support.md does not list: {missing}"
     assert "mwings740@gmail.com" in support
+
+
+def test_permission_table_matches_the_manifest(root):
+    manifest = (root / "source" / "AndroidManifest.xml").read_text(encoding="utf-8")
+    declared = set(re.findall(r'<uses-permission android:name="android\.permission\.([A-Z_]+)"', manifest))
+    assert declared, "no permissions found in the manifest"
+    docs = (root / "docs" / "05-requirements.md").read_text(encoding="utf-8")
+    missing = sorted(name for name in declared if f"`{name}`" not in docs)
+    assert not missing, f"docs/05-requirements.md does not list: {missing}"
+    assert f"({len(declared)} إذنًا)" in docs, f"the heading does not say {len(declared)} permissions"
+
+
+def test_package_flags_are_documented(root):
+    manifest = (root / "source" / "AndroidManifest.xml").read_text(encoding="utf-8")
+    docs = (root / "docs" / "05-requirements.md").read_text(encoding="utf-8")
+    for attribute in ("usesCleartextTraffic", "allowBackup", "requestLegacyExternalStorage", "largeHeap", "hardwareAccelerated"):
+        match = re.search(rf'android:{attribute}="(\w+)"', manifest)
+        assert match, f"{attribute} missing from the manifest"
+        assert f"`{attribute}` | `{match.group(1)}`" in docs, f"docs/05 does not record {attribute}={match.group(1)}"
