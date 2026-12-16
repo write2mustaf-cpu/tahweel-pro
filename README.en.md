@@ -72,7 +72,8 @@ refreshing prices and fetching reseller lists. Every screen is Arabic and laid o
 | Package | `com.easybusiness.fadi.tahweelpro` |
 | versionName | **78.6** |
 | versionCode | **78** |
-| Latest published release | [`v80.22`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest) |
+| Latest published release | [`v80.23`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest) — built from source |
+| Latest developer-signed APK | [`v80.22`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.22/TahweelPro-80.22.apk) |
 | Minimum Android | 5.0 (API 21) |
 | Target Android | 10 (API 29) |
 | Size | 4.97 MiB |
@@ -194,7 +195,7 @@ Full technical detail in [docs/05-requirements.md](docs/05-requirements.md).
 
 <p align="center">
   <a href="https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest">
-    <img src="https://img.shields.io/badge/latest%20release-TahweelPro--80.22.apk-0A9DC0?style=for-the-badge&logo=android&logoColor=white" alt="Latest release 80.22">
+    <img src="https://img.shields.io/badge/latest%20release-v80.23-0A9DC0?style=for-the-badge&logo=android&logoColor=white" alt="Latest release v80.23">
   </a>
 </p>
 
@@ -208,6 +209,19 @@ Full technical detail in [docs/05-requirements.md](docs/05-requirements.md).
 | Signature | Verified (APK Signature Scheme v1 + v2 + v3) |
 | Architecture | Universal |
 | versionName / versionCode | 78.6 / 78 |
+
+**Built from source: `v80.23`** — assembled by the release workflow from `source/` in this
+repository and signed with the public build key in `signing/`, so it cannot update an
+installed copy: uninstall the app first, then install it.
+
+| Item | Value |
+|---|---|
+| File | `TahweelPro-78.6-from-source.apk` |
+| Size | 5,252,873 bytes (5.01 MiB) |
+| SHA-256 | `f7310b2864b22a2dc3ec027631ba72617775348dba6d4e76fe9f7c8751e6af37` |
+| Release | [`v80.23`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/tag/v80.23) |
+| Signature | Repository build key — not the developer key |
+| versionName / versionCode | 78.6 / 78 (from `source/apktool.yml`) |
 
 **All published releases:**
 

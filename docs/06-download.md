@@ -1,6 +1,10 @@
 # 6. التنزيل والتحقق
 
-## أحدث إصدار
+## أحدث ملف موقّع من المطوّر
+
+أحدث إصدار منشور في المستودع هو [`v80.23`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/tag/v80.23)،
+وهو **بناء من المصدر** موقّع بمفتاح المستودع — تفاصيله في القسم التالي. أما الملف الموقّع من المطوّر
+بمفتاحه فهو `v80.22`:
 
 | البند | القيمة |
 |---|---|
@@ -15,6 +19,24 @@
 
 **رابط مباشر:**
 <https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.22/TahweelPro-80.22.apk>
+
+## بناء من المصدر (`v80.23`)
+
+يبني سير العمل [`release.yml`](../.github/workflows/release.yml) هذا الملف من `source/` عند كل وسم،
+ويوقّعه بمفتاح البناء العام في `signing/tahweelpro-build.keystore`، ويرفق معه `SHA256SUMS.txt`
+و`BUILD-INFO.txt`.
+
+| البند | القيمة |
+|---|---|
+| الإصدار | [`v80.23`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/tag/v80.23) |
+| الملف | `TahweelPro-78.6-from-source.apk` |
+| الحجم | 5,252,873 بايت (5.01 MiB) |
+| SHA-256 | `f7310b2864b22a2dc3ec027631ba72617775348dba6d4e76fe9f7c8751e6af37` |
+| versionName / versionCode | 78.6 / 78 — من `source/apktool.yml` لا من الوسم |
+| التوقيع | مفتاح المستودع العام |
+| التحقق | `./gradlew check` و`assembleRelease` و`verifyRelease` نجحت قبل النشر |
+
+**قبل التثبيت:** أزل النسخة المثبّتة، لأن التوقيع مختلف عن توقيع المطوّر، ولن يقبل أندرويد التحديث فوقه.
 
 ## كل الإصدارات
 
