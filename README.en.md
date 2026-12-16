@@ -72,8 +72,7 @@ refreshing prices and fetching reseller lists. Every screen is Arabic and laid o
 | Package | `com.easybusiness.fadi.tahweelpro` |
 | versionName | **78.6** |
 | versionCode | **78** |
-| Latest published release | [`v80.23`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest) — built from source |
-| Latest developer-signed APK | [`v80.22`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.22/TahweelPro-80.22.apk) |
+| Latest published release | [`v80.23`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest) |
 | Minimum Android | 5.0 (API 21) |
 | Target Android | 10 (API 29) |
 | Size | 4.97 MiB |
@@ -199,34 +198,25 @@ Full technical detail in [docs/05-requirements.md](docs/05-requirements.md).
   </a>
 </p>
 
-**Latest developer-signed APK: `v80.22`** — final fix for the input crash, published 2026-12-12.
+**Latest: `v80.23`**
 
 | Item | Value |
 |---|---|
-| File | `TahweelPro-80.22.apk` |
-| Size | 5,212,602 bytes (4.97 MiB) |
-| SHA-256 | `7139dde0f6e9eb50cb37a243a02b623c235ae8454d0bb29335937e0d476912bd` |
-| Signature | Verified (APK Signature Scheme v1 + v2 + v3) |
-| Architecture | Universal |
-| versionName / versionCode | 78.6 / 78 |
-
-**Built from source: `v80.23`** — assembled by the release workflow from `source/` in this
-repository and signed with the public build key in `signing/`, so it cannot update an
-installed copy: uninstall the app first, then install it.
-
-| Item | Value |
-|---|---|
-| File | `TahweelPro-78.6-from-source.apk` |
+| File | `TahweelPro-80.23.apk` |
 | Size | 5,252,873 bytes (5.01 MiB) |
 | SHA-256 | `f7310b2864b22a2dc3ec027631ba72617775348dba6d4e76fe9f7c8751e6af37` |
-| Release | [`v80.23`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/tag/v80.23) |
-| Signature | Repository build key — not the developer key |
-| versionName / versionCode | 78.6 / 78 (from `source/apktool.yml`) |
+| Signature | Verified (APK Signature Scheme v1 + v2 + v3) |
+| Architecture | Universal — no native libraries |
+| versionName / versionCode | 78.6 / 78 |
+
+> **Before installing:** if the app is already installed, uninstall it and back up your data first —
+> Android rejects an update whose signature differs from the installed copy.
 
 **All published releases:**
 
 | Release | Date | Size | SHA-256 (first 16) | Download |
 |---|---|---|---|---|
+| `v80.23` | 2026-12-16 | 5,252,873 | `f7310b2864b22a2d` | [download](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.23/TahweelPro-80.23.apk) |
 | `v80.22` | 2026-12-12 | 5,212,602 | `7139dde0f6e9eb50` | [download](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.22/TahweelPro-80.22.apk) |
 | `v80.21` | 2026-12-12 | 5,212,602 | `4db83681f44bd2ea` | [download](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.21/TahweelPro-80.21.apk) |
 | `v80.20` | 2026-12-12 | 5,212,602 | `daa7b7c9ebf3d59e` | [download](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.20/TahweelPro-80.20.apk) |
@@ -294,8 +284,8 @@ pip install -r requirements-dev.txt
 Output: `build/apk/TahweelPro-78.6.apk` next to its `SHA256SUMS`.
 
 **CI:** every push to `main` runs four independent workflows — build, tests, lint and code quality. Tagging
-`v*` makes `release.yml` run every check, then attach a **from-source** build named
-`TahweelPro-<versionName>-from-source.apk` with `SHA256SUMS.txt` and `BUILD-INFO.txt`, and writes
+`v*` makes `release.yml` run every check, then publish `TahweelPro-<version>.apk` with
+`SHA256SUMS.txt` and `BUILD-INFO.txt`, and writes
 the release notes itself (size, hash, commit, verification steps). The
 developer-signed APK already on the release is never replaced.
 

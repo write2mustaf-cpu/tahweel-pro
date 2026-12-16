@@ -76,8 +76,7 @@
 | اسم الحزمة | `com.easybusiness.fadi.tahweelpro` |
 | إصدار الشيفرة (versionName) | **78.6** |
 | رقم البناء (versionCode) | **78** |
-| أحدث إصدار منشور | [`v80.23`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest) — بناء من المصدر |
-| آخر ملف موقّع من المطوّر | [`v80.22`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.22/TahweelPro-80.22.apk) |
+| أحدث إصدار منشور | [`v80.23`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest) |
 | أقل إصدار أندرويد | Android 5.0 (API 21) |
 | إصدار الهدف | Android 10 (API 29) |
 | الحجم | 4.97 MiB |
@@ -157,12 +156,12 @@
 
 ## 4. التثبيت
 
-1. نزّل ملف `TahweelPro-80.22.apk` من [أحدث إصدار](https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest).
-   وإذا اخترت البناء من المصدر (`TahweelPro-78.6-from-source.apk` في `v80.23`) فأزل النسخة المثبّتة أولًا.
+1. نزّل ملف `TahweelPro-80.23.apk` من [أحدث إصدار](https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest).
 2. تحقّق من البصمة `SHA-256` المذكورة في [قسم التنزيل](#download) أو في `SHA256SUMS` المرفق بالإصدار.
 3. افتح الملف على الهاتف، وإذا ظهر تحذير فاسمح بـ«تثبيت التطبيقات من مصادر غير معروفة» لهذا المصدر فقط.
 4. ثبّت التطبيق ثم افتحه، وامنح الأذونات التي يطلبها عند أول استخدام لكل قسم.
-5. عند التحديث: ثبّت الإصدار الجديد فوق القديم — تُحفظ قاعدة البيانات تلقائيًا. أنشئ نسخة احتياطية قبل أي تحديث كبير.
+5. عند التحديث: أنشئ نسخة احتياطية، ثم أزل النسخة المثبّتة وثبّت الجديدة واستعد النسخة — أندرويد يرفض
+   التحديث إذا اختلف توقيع الملف الجديد عن توقيع النسخة المثبّتة.
 
 تفاصيل كل خطوة ومشاكل التثبيت الشائعة في [docs/04-installation.md](docs/04-installation.md).
 
@@ -204,33 +203,25 @@
   </a>
 </p>
 
-**آخر ملف موقّع من المطوّر: `v80.22`** — إصلاح نهائي لانهيار الإدخال، منشور في 2026-12-12.
+**أحدث إصدار: `v80.23`**
 
 | البند | القيمة |
 |---|---|
-| اسم الملف | `TahweelPro-80.22.apk` |
-| الحجم | 5,212,602 بايت (4.97 MiB) |
-| SHA-256 | `7139dde0f6e9eb50cb37a243a02b623c235ae8454d0bb29335937e0d476912bd` |
-| التوقيع | مُوقّع ومُتحقّق منه (APK Signature Scheme v1 + v2 + v3) |
-| المعمارية | Universal |
-| versionName / versionCode | 78.6 / 78 |
-
-**بناء من المصدر: `v80.23`** — يبنيه سير العمل من `source/` داخل المستودع ويوقّعه بمفتاح
-البناء العام في `signing/`، لذلك لا يحدّث نسخة مثبّتة فوقه: أزل التطبيق أولًا ثم ثبّته.
-
-| البند | القيمة |
-|---|---|
-| اسم الملف | `TahweelPro-78.6-from-source.apk` |
+| اسم الملف | `TahweelPro-80.23.apk` |
 | الحجم | 5,252,873 بايت (5.01 MiB) |
 | SHA-256 | `f7310b2864b22a2dc3ec027631ba72617775348dba6d4e76fe9f7c8751e6af37` |
-| الإصدار | [`v80.23`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/tag/v80.23) |
-| التوقيع | مفتاح المستودع العام — ليس مفتاح المطوّر |
-| versionName / versionCode | 78.6 / 78 (من `source/apktool.yml`) |
+| التوقيع | مُوقّع ومُتحقّق منه (APK Signature Scheme v1 + v2 + v3) |
+| المعمارية | Universal — لا توجد مكتبات أصلية |
+| versionName / versionCode | 78.6 / 78 |
+
+> **قبل التثبيت:** إن كانت لديك نسخة مثبّتة فأزلها أولًا واحفظ نسخة احتياطية من بياناتك، لأن أندرويد لا
+> يقبل تحديث ملف يختلف توقيعه عن توقيع النسخة المثبّتة.
 
 **كل الإصدارات المنشورة:**
 
 | الإصدار | التاريخ | الحجم | SHA-256 (أول 16 حرفًا) | التنزيل |
 |---|---|---|---|---|
+| `v80.23` | 2026-12-16 | 5,252,873 | `f7310b2864b22a2d` | [تنزيل](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.23/TahweelPro-80.23.apk) |
 | `v80.22` | 2026-12-12 | 5,212,602 | `7139dde0f6e9eb50` | [تنزيل](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.22/TahweelPro-80.22.apk) |
 | `v80.21` | 2026-12-12 | 5,212,602 | `4db83681f44bd2ea` | [تنزيل](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.21/TahweelPro-80.21.apk) |
 | `v80.20` | 2026-12-12 | 5,212,602 | `daa7b7c9ebf3d59e` | [تنزيل](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.20/TahweelPro-80.20.apk) |
@@ -238,13 +229,16 @@
 | `v80.18` | 2026-12-12 | 5,224,269 | `6a52ce3a64548aa9` | [تنزيل](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.18/TahweelPro-80.18.apk) |
 | `v80.17` | 2026-12-12 | 5,224,269 | `e16514fa3d80e56e` | [تنزيل](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.17/TahweelPro-80.17.apk) |
 
+الملف المرجعي داخل المستودع `TahweelPro-80.22.apk` بصمته الكاملة
+`7139dde0f6e9eb50cb37a243a02b623c235ae8454d0bb29335937e0d476912bd`، ويُستخدم في اختبارات التحقق.
+
 **كيف تتحقق من سلامة الملف؟**
 
 ```bash
 # Linux / macOS
-sha256sum TahweelPro-80.22.apk
+sha256sum TahweelPro-80.23.apk
 # Windows PowerShell
-Get-FileHash .\TahweelPro-80.22.apk -Algorithm SHA256
+Get-FileHash .\TahweelPro-80.23.apk -Algorithm SHA256
 ```
 
 يجب أن تطابق الناتج البصمة أعلاه. البصمات الكاملة لكل إصدار في [docs/06-download.md](docs/06-download.md).
@@ -298,10 +292,9 @@ pip install -r requirements-dev.txt
 الناتج: `build/apk/TahweelPro-78.6.apk` مع ملف `SHA256SUMS` بجانبه.
 
 **التكامل المستمر:** كل دفعة إلى `main` تشغّل أربع عمليات مستقلة: البناء، الاختبارات، Lint، وجودة الشيفرة.
-وعند نشر وسم `v*` يشغّل `release.yml` كل الفحوص ثم يرفق **بناءً من المصدر** باسم
-`TahweelPro-<versionName>-from-source.apk` مع `SHA256SUMS.txt` و`BUILD-INFO.txt`، ويكتب ملاحظات الإصدار
-تلقائيًا (الحجم والبصمة والالتزام وطريقة التحقق) — دون المساس
-بملف APK الأصلي الموقّع من المطوّر.
+وعند نشر وسم `v*` يشغّل `release.yml` كل الفحوص ثم ينشر `TahweelPro-<الإصدار>.apk` مع
+`SHA256SUMS.txt` و`BUILD-INFO.txt`، ويكتب ملاحظات الإصدار تلقائيًا (الحجم والبصمة والالتزام وطريقة
+التحقق).
 
 شرح كل خطوة ومتغيرات البيئة في [docs/08-build.md](docs/08-build.md).
 
@@ -343,9 +336,10 @@ pip install -r requirements-dev.txt
 </details>
 
 <details>
-<summary><b>البناء من المصدر ينتج APK لا يُحدّث التطبيق المثبّت — لماذا؟</b></summary>
+<summary><b>لماذا يرفض أندرويد تثبيت الإصدار الجديد فوق القديم؟</b></summary>
 
-لأن المفتاح المستخدم في `signing/` مفتاح بناء عام مختلف عن مفتاح المطوّر. يجب إزالة النسخة المثبتة أولًا.
+لأن توقيع الملف الجديد قد يختلف عن توقيع النسخة المثبّتة. احفظ نسخة احتياطية، ثم أزل التطبيق وثبّت
+الإصدار الجديد واستعد النسخة من النسخة الاحتياطية.
 </details>
 
 المزيد في [docs/09-faq.md](docs/09-faq.md).
