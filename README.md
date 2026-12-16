@@ -76,7 +76,7 @@
 | اسم الحزمة | `com.easybusiness.fadi.tahweelpro` |
 | إصدار الشيفرة (versionName) | **78.6** |
 | رقم البناء (versionCode) | **78** |
-| أحدث إصدار منشور | [`v80.26`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest) |
+| أحدث إصدار منشور | [`v80.27`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest) |
 | أقل إصدار أندرويد | Android 5.0 (API 21) |
 | إصدار الهدف | Android 10 (API 29) |
 | الحجم | 4.97 MiB |
@@ -156,7 +156,7 @@
 
 ## 4. التثبيت
 
-1. نزّل ملف `TahweelPro-80.26.apk` من [أحدث إصدار](https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest).
+1. نزّل ملف `TahweelPro-80.27.apk` من [أحدث إصدار](https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest).
 2. تحقّق من البصمة `SHA-256` المذكورة في [قسم التنزيل](#download) أو في `SHA256SUMS` المرفق بالإصدار.
 3. افتح الملف على الهاتف، وإذا ظهر تحذير فاسمح بـ«تثبيت التطبيقات من مصادر غير معروفة» لهذا المصدر فقط.
 4. ثبّت التطبيق ثم افتحه، وامنح الأذونات التي يطلبها عند أول استخدام لكل قسم.
@@ -199,17 +199,17 @@
 
 <p align="center">
   <a href="https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest">
-    <img src="https://img.shields.io/badge/%D8%A3%D8%AD%D8%AF%D8%AB%20%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-v80.26-0A9DC0?style=for-the-badge&logo=android&logoColor=white" alt="أحدث إصدار v80.26">
+    <img src="https://img.shields.io/badge/%D8%A3%D8%AD%D8%AF%D8%AB%20%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-v80.27-0A9DC0?style=for-the-badge&logo=android&logoColor=white" alt="أحدث إصدار v80.27">
   </a>
 </p>
 
-**أحدث إصدار: `v80.26`**
+**أحدث إصدار: `v80.27`**
 
 | البند | القيمة |
 |---|---|
-| اسم الملف | `TahweelPro-80.26.apk` |
+| اسم الملف | `TahweelPro-80.27.apk` |
 | الحجم | 5,252,873 بايت (5.01 MiB) |
-| SHA-256 | `e22334010c60d3dfc7c0c1199fc141e9cb003a64ad3ca8e32af1a4da0b64f99d` |
+| SHA-256 | `7a66fa9c61f38ae2cb8ebed45bf18f849558b057a121ef414dd9f75196807b6b` |
 | التوقيع | مُوقّع ومُتحقّق منه (APK Signature Scheme v1 + v2 + v3) |
 | المعمارية | Universal — لا توجد مكتبات أصلية |
 | versionName / versionCode | 78.6 / 78 |
@@ -221,6 +221,7 @@
 
 | الإصدار | التاريخ | الحجم | SHA-256 (أول 16 حرفًا) | التنزيل |
 |---|---|---|---|---|
+| `v80.27` | 2026-12-16 | 5,252,873 | `7a66fa9c61f38ae2` | [تنزيل](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.27/TahweelPro-80.27.apk) |
 | `v80.26` | 2026-12-16 | 5,252,873 | `e22334010c60d3df` | [تنزيل](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.26/TahweelPro-80.26.apk) |
 | `v80.25` | 2026-12-16 | 5,252,873 | `4ffa85c8b1cc65aa` | [تنزيل](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.25/TahweelPro-80.25.apk) |
 | `v80.24` | 2026-12-16 | 5,252,873 | `5c4fafa431222abc` | [تنزيل](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.24/TahweelPro-80.24.apk) |
@@ -239,9 +240,9 @@
 
 ```bash
 # Linux / macOS
-sha256sum TahweelPro-80.26.apk
+sha256sum TahweelPro-80.27.apk
 # Windows PowerShell
-Get-FileHash .\TahweelPro-80.26.apk -Algorithm SHA256
+Get-FileHash .\TahweelPro-80.27.apk -Algorithm SHA256
 ```
 
 يجب أن تطابق الناتج البصمة أعلاه. البصمات الكاملة لكل إصدار في [docs/06-download.md](docs/06-download.md).
