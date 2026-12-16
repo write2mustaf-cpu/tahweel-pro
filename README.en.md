@@ -72,7 +72,7 @@ refreshing prices and fetching reseller lists. Every screen is Arabic and laid o
 | Package | `com.easybusiness.fadi.tahweelpro` |
 | versionName | **78.6** |
 | versionCode | **78** |
-| Latest published release | [`v80.27`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest) |
+| Latest published release | [`v80.29`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest) |
 | Minimum Android | 5.0 (API 21) |
 | Target Android | 10 (API 29) |
 | Size | 4.97 MiB |
@@ -198,13 +198,13 @@ Full technical detail in [docs/05-requirements.md](docs/05-requirements.md).
   </a>
 </p>
 
-**Latest: `v80.27`**
+**Latest: `v80.29`**
 
 | Item | Value |
 |---|---|
-| File | `TahweelPro-80.27.apk` |
+| File | `TahweelPro-80.29.apk` |
 | Size | 5,252,873 bytes (5.01 MiB) |
-| SHA-256 | `7a66fa9c61f38ae2cb8ebed45bf18f849558b057a121ef414dd9f75196807b6b` |
+| SHA-256 | `afb5e4a90916b9f91f5b80a238088ab9406aa08b41159ca3b686b46929fc84b6` |
 | Signature | Verified (APK Signature Scheme v1 + v2 + v3) |
 | Architecture | Universal — no native libraries |
 | versionName / versionCode | 78.6 / 78 |
@@ -216,6 +216,7 @@ Full technical detail in [docs/05-requirements.md](docs/05-requirements.md).
 
 | Release | Date | Size | SHA-256 (first 16) | Download |
 |---|---|---|---|---|
+| `v80.29` | 2026-12-16 | 5,252,873 | `afb5e4a90916b9f9` | [download](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.29/TahweelPro-80.29.apk) |
 | `v80.27` | 2026-12-16 | 5,252,873 | `7a66fa9c61f38ae2` | [download](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.27/TahweelPro-80.27.apk) |
 | `v80.26` | 2026-12-16 | 5,252,873 | `e22334010c60d3df` | [download](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.26/TahweelPro-80.26.apk) |
 | `v80.25` | 2026-12-16 | 5,252,873 | `4ffa85c8b1cc65aa` | [download](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.25/TahweelPro-80.25.apk) |
