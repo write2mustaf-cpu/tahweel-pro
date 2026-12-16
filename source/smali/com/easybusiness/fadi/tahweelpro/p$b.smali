@@ -163,9 +163,12 @@
 
     move-result-object p2
 
+    :try_start_0
     invoke-static {p2}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
 
     move-result-wide v0
+    :try_end_0
+    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
 
     double-to-int p2, v0
 
@@ -180,6 +183,11 @@
     invoke-virtual {p2, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     goto :goto_0
+
+    :catch_0
+    const-string p2, ""
+
+    goto :cond_0
 
     :cond_0
     iget-object p1, p0, Lcom/easybusiness/fadi/tahweelpro/p$b;->b:Lcom/easybusiness/fadi/tahweelpro/p;
