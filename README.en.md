@@ -199,7 +199,7 @@ Full technical detail in [docs/05-requirements.md](docs/05-requirements.md).
   </a>
 </p>
 
-**Latest: `v80.22`** — final fix for the input crash, published 2026-12-12.
+**Latest developer-signed APK: `v80.22`** — final fix for the input crash, published 2026-12-12.
 
 | Item | Value |
 |---|---|
