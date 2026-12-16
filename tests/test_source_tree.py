@@ -374,3 +374,36 @@ def test_services_guard_operator_replies(root):
                 unguarded.append(f"{path.name}:{method}:{index + 1}")
     assert scanned, "no service classes found; the scan is not looking at anything"
     assert not unguarded, f"services parse unguarded text: {unguarded}"
+
+
+def test_stored_numbers_are_parsed_through_the_safe_helpers(root):
+    """Records carry numbers as strings, and a stored string can be empty.
+
+    ``Integer.valueOf(text).intValue()`` and ``Double.valueOf(text).doubleValue()``
+    throw on an empty or malformed value, so a record with no amount crashes the
+    screen that reads it. Both shapes must go through q.z0(String) and q.z1(String),
+    which return 0 instead. USSDService is the exception: its guard returns early
+    so the balance update is skipped, and test_services_guard_operator_replies
+    covers it.
+    """
+    int_shape = re.compile(
+        r"Ljava/lang/Integer;->valueOf\(Ljava/lang/String;\)Ljava/lang/Integer;\n"
+        r"\n    move-result-object (\w+)\n"
+        r"\n    invoke-virtual \{\1\}, Ljava/lang/Integer;->intValue\(\)I")
+    double_shape = re.compile(
+        r"Ljava/lang/Double;->valueOf\(Ljava/lang/String;\)Ljava/lang/Double;\n"
+        r"\n    move-result-object (\w+)\n"
+        r"\n    invoke-virtual \{\1\}, Ljava/lang/Double;->doubleValue\(\)D")
+    leftovers = []
+    for path in (root / "source" / "smali" / "com" / "easybusiness" / "fadi" / "tahweelpro").rglob("*.smali"):
+        if path.name == "USSDService.smali":
+            continue
+        text = path.read_text(encoding="utf-8")
+        for match in list(int_shape.finditer(text)) + list(double_shape.finditer(text)):
+            leftovers.append(f"{path.name}:{text[:match.start()].count(chr(10)) + 1}")
+    assert not leftovers, f"parses bypass q.z0/q.z1: {leftovers}"
+
+    helpers = (root / "source" / "smali" / "com" / "easybusiness" / "fadi" / "tahweelpro" / "q.smali").read_text(encoding="utf-8")
+    for name in ("z0", "z1"):
+        body = helpers.split(f".method public static {name}(")[1].split(".end method")[0]
+        assert "NumberFormatException" in body, f"q.{name} does not guard its parse"

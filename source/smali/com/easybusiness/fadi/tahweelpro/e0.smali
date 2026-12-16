@@ -150,11 +150,7 @@
 
     div-double/2addr v0, v2
 
-    invoke-static {p1}, Ljava/lang/Double;->valueOf(Ljava/lang/String;)Ljava/lang/Double;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/lang/Double;->doubleValue()D
+    invoke-static {p1}, Lcom/easybusiness/fadi/tahweelpro/q;->z1(Ljava/lang/String;)D
 
     move-result-wide v2
 

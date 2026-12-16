@@ -2170,3 +2170,38 @@
     :goto_0
     return-void
 .end method
+
+
+.method public static z0(Ljava/lang/String;)I
+    .locals 1
+
+    const/4 v0, 0x0
+
+    :try_start_0
+    invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result v0
+    :try_end_0
+    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
+    .catch Ljava/lang/NullPointerException; {:try_start_0 .. :try_end_0} :catch_0
+
+    :catch_0
+    return v0
+.end method
+
+.method public static z1(Ljava/lang/String;)D
+    .locals 2
+
+    const-wide/16 v0, 0x0
+
+    :try_start_0
+    invoke-static {p0}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
+
+    move-result-wide v0
+    :try_end_0
+    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
+    .catch Ljava/lang/NullPointerException; {:try_start_0 .. :try_end_0} :catch_0
+
+    :catch_0
+    return-wide v0
+.end method
