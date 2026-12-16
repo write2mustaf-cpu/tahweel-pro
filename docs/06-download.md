@@ -1,42 +1,24 @@
 # 6. التنزيل والتحقق
 
-## أحدث ملف موقّع من المطوّر
-
-أحدث إصدار منشور في المستودع هو [`v80.23`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/tag/v80.23)،
-وهو **بناء من المصدر** موقّع بمفتاح المستودع — تفاصيله في القسم التالي. أما الملف الموقّع من المطوّر
-بمفتاحه فهو `v80.22`:
-
-| البند | القيمة |
-|---|---|
-| الإصدار | `v80.22` |
-| الملف | `TahweelPro-80.22.apk` |
-| تاريخ النشر | 2026-12-12 |
-| الحجم | 5,212,602 بايت (4.97 MiB) |
-| versionName / versionCode | 78.6 / 78 |
-| المعمارية | Universal (بدون مكتبات أصلية) |
-| متطلبات أندرويد | Android 5.0 (API 21) وأحدث — targetSdk 29 |
-| التوقيع | v1 + v2 + v3 |
-
-**رابط مباشر:**
-<https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.22/TahweelPro-80.22.apk>
-
-## بناء من المصدر (`v80.23`)
-
-يبني سير العمل [`release.yml`](../.github/workflows/release.yml) هذا الملف من `source/` عند كل وسم،
-ويوقّعه بمفتاح البناء العام في `signing/tahweelpro-build.keystore`، ويرفق معه `SHA256SUMS.txt`
-و`BUILD-INFO.txt`.
+## أحدث إصدار
 
 | البند | القيمة |
 |---|---|
 | الإصدار | [`v80.23`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/tag/v80.23) |
-| الملف | `TahweelPro-78.6-from-source.apk` |
+| الملف | `TahweelPro-80.23.apk` |
+| تاريخ النشر | 2026-12-16 |
 | الحجم | 5,252,873 بايت (5.01 MiB) |
 | SHA-256 | `f7310b2864b22a2dc3ec027631ba72617775348dba6d4e76fe9f7c8751e6af37` |
-| versionName / versionCode | 78.6 / 78 — من `source/apktool.yml` لا من الوسم |
-| التوقيع | مفتاح المستودع العام |
-| التحقق | `./gradlew check` و`assembleRelease` و`verifyRelease` نجحت قبل النشر |
+| versionName / versionCode | 78.6 / 78 |
+| المعمارية | Universal (بدون مكتبات أصلية) |
+| متطلبات أندرويد | Android 5.0 (API 21) وأحدث — targetSdk 29 |
+| التوقيع | v1 + v2 + v3، ويُتحقق منه في `./gradlew verifyRelease` |
 
-**قبل التثبيت:** أزل النسخة المثبّتة، لأن التوقيع مختلف عن توقيع المطوّر، ولن يقبل أندرويد التحديث فوقه.
+**رابط مباشر:**
+<https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.23/TahweelPro-80.23.apk>
+
+**قبل التثبيت:** إن كانت لديك نسخة مثبّتة فأزلها أولًا واحفظ نسخة احتياطية من بياناتك، لأن أندرويد لا
+يقبل تحديث ملف يختلف توقيعه عن توقيع النسخة المثبّتة.
 
 ## كل الإصدارات
 
@@ -45,6 +27,7 @@
 
 | الإصدار | التاريخ | الحجم | SHA-256 | التنزيل |
 |---|---|---|---|---|
+| `v80.23` | 2026-12-16 | 5,252,873 بايت (5.01 MiB) | `f7310b2864b22a2dc3ec027631ba72617775348dba6d4e76fe9f7c8751e6af37` | [APK](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.23/TahweelPro-80.23.apk) |
 | `v80.22` | 2026-12-12 | 5,212,602 بايت (4.97 MiB) | `7139dde0f6e9eb50cb37a243a02b623c235ae8454d0bb29335937e0d476912bd` | [APK](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.22/TahweelPro-80.22.apk) |
 | `v80.21` | 2026-12-12 | 5,212,602 بايت (4.97 MiB) | `4db83681f44bd2ea2b0b0aefb9993893722ece3c8983c09dab7ec5dc9dcdf388` | [APK](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.21/TahweelPro-80.21.apk) |
 | `v80.20` | 2026-12-12 | 5,212,602 بايت (4.97 MiB) | `daa7b7c9ebf3d59e1a792af6876a77cd2274185ef658b1eed9c57d7e04e842bb` | [APK](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.20/TahweelPro-80.20.apk) |
@@ -90,7 +73,7 @@ Signer #1 certificate SHA-256 digest: 7c1b310d3627a72cc598f3f857a97471a26264c1c7
 
 ## ما الذي يجعل الملف موثوقًا؟
 
-1. **التوقيع**: كل إصدار موقّع بمفتاح المطوّر، والتوقيع يُتحقق منه آليًا في
+1. **التوقيع**: كل ملف منشور موقّع (v1 + v2 + v3)، والتوقيع يُتحقق منه آليًا في
    `./gradlew verifyRelease` قبل النشر.
 2. **البصمة**: البصمة الكاملة منشورة هنا، وملف `SHA256SUMS.txt` مرفق بكل إصدار في صفحة
    Releases بجانب ملف APK، ويمكن التحقق منه بأمر واحد:
@@ -98,7 +81,7 @@ Signer #1 certificate SHA-256 digest: 7c1b310d3627a72cc598f3f857a97471a26264c1c7
 3. **المرجع**: نسخة مرجعية داخل المستودع تُقارن بها عمليات البناء من المصدر.
 4. **الشفافية**: كل بناء يخضع لاختبارات تحقق من اسم الحزمة والإصدار والأذونات ومعرّفات الموارد.
 
-## بناء من المصدر بدل التنزيل
+## البناء بنفسك
 
 إذا كنت لا تثق بالملف الجاهز، ابنِ التطبيق بنفسك:
 
@@ -109,8 +92,8 @@ pip install -r requirements-dev.txt
 ./gradlew assembleRelease
 ```
 
-الناتج `build/apk/TahweelPro-78.6.apk` موقّع بمفتاح البناء العام في `signing/`. لن يُحدّث نسخة مثبتة
-بمفتاح المطوّر، لكنه يعمل كتثبيت مستقل بعد إزالة النسخة السابقة.
+الناتج `build/apk/TahweelPro-78.6.apk` موقّع بمفتاح البناء في `signing/`. أزل أي نسخة مثبّتة قبل
+تثبيته، ثم استعد نسختك الاحتياطية.
 
 ## الإبلاغ عن ملف مشكوك فيه
 

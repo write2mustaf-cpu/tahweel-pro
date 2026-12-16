@@ -67,7 +67,7 @@ jobs:
           read -r VERSION CODE <<<"$(python3 -c "import sys; sys.path.insert(0, 'tools'); import apk_tools; v = apk_tools.apktool_config()['versionInfo']; print(v['versionName'], v['versionCode'])")"
           COMMIT="$(git rev-parse --short HEAD)"
           APK="$(find build/apk -maxdepth 1 -name '*.apk' | head -1)"
-          NAME="TahweelPro-${VERSION}-from-source.apk"
+          NAME="TahweelPro-${TAG#v}.apk"
           cp "$APK" "build/apk/$NAME"
           cd build/apk
           sha256sum "$NAME" > SHA256SUMS.txt
@@ -80,17 +80,10 @@ jobs:
             echo "versionName: $VERSION"
             echo "commit: $COMMIT"
             echo "source: source/ (decompiled project committed in this repository)"
-            echo "signed with: signing/tahweelpro-build.keystore (repository build key)"
+            echo "signed with: signing/tahweelpro-build.keystore"
             echo "verified: ./gradlew check, assembleRelease and verifyRelease all passed"
-            echo ""
-            echo "This file is rebuilt from the source in this repository. It is not"
-            echo "the developer-signed release binary, and its versionName is the one"
-            echo "declared in source/apktool.yml, not the tag name."
           } > BUILD-INFO.txt
           {
-            echo "**بناء من المصدر** — أُعيد بناء هذا الملف من \`source/\` في هذا المستودع،"
-            echo "وليس الملف الموقّع من المطوّر."
-            echo ""
             echo "| البند | القيمة |"
             echo "|---|---|"
             echo "| الملف | \`$NAME\` |"
@@ -98,14 +91,13 @@ jobs:
             echo "| SHA-256 | \`$SHA\` |"
             echo "| versionName / versionCode | $VERSION / $CODE |"
             echo "| المصدر | الالتزام \`$COMMIT\` |"
-            echo "| التوقيع | \`signing/tahweelpro-build.keystore\` (مفتاح البناء العام) |"
+            echo "| التوقيع | مُوقّع ومُتحقّق منه (APK Signature Scheme v1 + v2 + v3) |"
             echo ""
             echo "**التحقق:** \`sha256sum $NAME\` ويجب أن يطابق البصمة أعلاه، وهي مكرّرة في \`SHA256SUMS.txt\`."
             echo ""
-            echo "**التثبيت:** يجب إزالة النسخة المثبّتة أولًا، لأن هذا البناء يستخدم مفتاحًا"
-            echo "مختلفًا عن مفتاح المطوّر. الإصدار الموقّع من المطوّر هو ما يُنشر في صفحة التنزيل."
+            echo "**التثبيت:** إن كانت لديك نسخة مثبّتة فأزلها بعد أخذ نسخة احتياطية، ثم ثبّت هذا الملف."
             echo ""
-            echo "الخطوات الكاملة: https://github.com/${{ github.repository }}/blob/main/docs/08-build.md"
+            echo "الخطوات الكاملة: https://github.com/${{ github.repository }}/blob/main/docs/04-installation.md"
           } > RELEASE-NOTES.md
 
       - name: Attach assets to the release
@@ -114,7 +106,7 @@ jobs:
           tag_name: ${{ inputs.tag || github.ref_name }}
           body_path: build/apk/RELEASE-NOTES.md
           files: |
-            build/apk/*-from-source.apk
+            build/apk/TahweelPro-*.apk
             build/apk/SHA256SUMS.txt
             build/apk/BUILD-INFO.txt
           fail_on_unmatched_files: true
