@@ -76,7 +76,8 @@
 | اسم الحزمة | `com.easybusiness.fadi.tahweelpro` |
 | إصدار الشيفرة (versionName) | **78.6** |
 | رقم البناء (versionCode) | **78** |
-| أحدث إصدار منشور | [`v80.22`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest) |
+| أحدث إصدار منشور | [`v80.23`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest) — بناء من المصدر |
+| آخر ملف موقّع من المطوّر | [`v80.22`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.22/TahweelPro-80.22.apk) |
 | أقل إصدار أندرويد | Android 5.0 (API 21) |
 | إصدار الهدف | Android 10 (API 29) |
 | الحجم | 4.97 MiB |
@@ -198,7 +199,7 @@
 
 <p align="center">
   <a href="https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest">
-    <img src="https://img.shields.io/badge/%D8%A3%D8%AD%D8%AF%D8%AB%20%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-TahweelPro--80.22.apk-0A9DC0?style=for-the-badge&logo=android&logoColor=white" alt="أحدث إصدار 80.22">
+    <img src="https://img.shields.io/badge/%D8%A3%D8%AD%D8%AF%D8%AB%20%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-v80.23-0A9DC0?style=for-the-badge&logo=android&logoColor=white" alt="أحدث إصدار v80.23">
   </a>
 </p>
 
@@ -212,6 +213,18 @@
 | التوقيع | مُوقّع ومُتحقّق منه (APK Signature Scheme v1 + v2 + v3) |
 | المعمارية | Universal |
 | versionName / versionCode | 78.6 / 78 |
+
+**بناء من المصدر: `v80.23`** — يبنيه سير العمل من `source/` داخل المستودع ويوقّعه بمفتاح
+البناء العام في `signing/`، لذلك لا يحدّث نسخة مثبّتة فوقه: أزل التطبيق أولًا ثم ثبّته.
+
+| البند | القيمة |
+|---|---|
+| اسم الملف | `TahweelPro-78.6-from-source.apk` |
+| الحجم | 5,252,873 بايت (5.01 MiB) |
+| SHA-256 | `f7310b2864b22a2dc3ec027631ba72617775348dba6d4e76fe9f7c8751e6af37` |
+| الإصدار | [`v80.23`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/tag/v80.23) |
+| التوقيع | مفتاح المستودع العام — ليس مفتاح المطوّر |
+| versionName / versionCode | 78.6 / 78 (من `source/apktool.yml`) |
 
 **كل الإصدارات المنشورة:**
 
