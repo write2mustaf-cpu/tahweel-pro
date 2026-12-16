@@ -85,10 +85,19 @@
 
     move-result-object p1
 
+    :try_start_0
     invoke-static {p1}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
 
     move-result-wide v0
+    :try_end_0
+    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
 
+    goto :goto_0
+
+    :catch_0
+    const-wide/16 v0, 0x0
+
+    :goto_0
     iget-object p1, p0, Lcom/easybusiness/fadi/tahweelpro/o0$a;->b:Lcom/easybusiness/fadi/tahweelpro/o0$c;
 
     iget-object p1, p1, Lcom/easybusiness/fadi/tahweelpro/o0$c;->b:Landroid/widget/EditText;
@@ -101,10 +110,19 @@
 
     move-result-object p1
 
+    :try_start_1
     invoke-static {p1}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
 
     move-result-wide v2
+    :try_end_1
+    .catch Ljava/lang/NumberFormatException; {:try_start_1 .. :try_end_1} :catch_1
 
+    goto :goto_1
+
+    :catch_1
+    const-wide/16 v2, 0x0
+
+    :goto_1
     const-wide/16 v4, 0x0
 
     cmpl-double p1, v0, v4
