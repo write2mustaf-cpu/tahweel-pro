@@ -122,11 +122,7 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Ljava/lang/Integer;->valueOf(Ljava/lang/String;)Ljava/lang/Integer;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
+    invoke-static {v0}, Lcom/easybusiness/fadi/tahweelpro/q;->z0(Ljava/lang/String;)I
 
     move-result v0
 
@@ -278,11 +274,7 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Ljava/lang/Integer;->valueOf(Ljava/lang/String;)Ljava/lang/Integer;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
+    invoke-static {v0}, Lcom/easybusiness/fadi/tahweelpro/q;->z0(Ljava/lang/String;)I
 
     move-result v0
 

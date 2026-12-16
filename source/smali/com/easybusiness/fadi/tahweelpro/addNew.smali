@@ -135,11 +135,7 @@
 
     move-result-object v1
 
-    invoke-static {v1}, Ljava/lang/Double;->valueOf(Ljava/lang/String;)Ljava/lang/Double;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Ljava/lang/Double;->doubleValue()D
+    invoke-static {v1}, Lcom/easybusiness/fadi/tahweelpro/q;->z1(Ljava/lang/String;)D
 
     move-result-wide v1
 
@@ -155,11 +151,7 @@
 
     move-result-object v1
 
-    invoke-static {v1}, Ljava/lang/Double;->valueOf(Ljava/lang/String;)Ljava/lang/Double;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Ljava/lang/Double;->doubleValue()D
+    invoke-static {v1}, Lcom/easybusiness/fadi/tahweelpro/q;->z1(Ljava/lang/String;)D
 
     move-result-wide v1
 
