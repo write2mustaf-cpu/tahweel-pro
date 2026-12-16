@@ -346,3 +346,31 @@ def test_save_buttons_do_not_parse_bad_input(root):
                     continue
                 unguarded.append(f"{path.name}:{method}:{index + 1}")
     assert not unguarded, f"save handlers parse unguarded input: {unguarded}"
+
+
+def test_services_guard_operator_replies(root):
+    """A service parses text the operator sent, which no one controls.
+
+    A reply that keeps two dots after the digit filter, such as an amount next
+    to a date, is not a number. Parsing it without a NumberFormatException
+    region kills the service while a balance update is in flight.
+    """
+    parsers = ("Double;->parseDouble", "Double;->valueOf(Ljava/lang/String;)", "Float;->parseFloat")
+    unguarded = []
+    scanned = []
+    for path in (root / "source" / "smali" / "com" / "easybusiness" / "fadi" / "tahweelpro").rglob("*.smali"):
+        text = path.read_text(encoding="utf-8")
+        superclass = next((line for line in text.splitlines() if line.startswith(".super ")), "")
+        if not superclass.endswith("Service;"):
+            continue
+        scanned.append(path.name)
+        for method, lines in _smali_methods(text):
+            regions = _nfe_regions(lines)
+            for index, line in enumerate(lines):
+                if not any(parser in line for parser in parsers):
+                    continue
+                if any(start <= index <= end for start, end in regions):
+                    continue
+                unguarded.append(f"{path.name}:{method}:{index + 1}")
+    assert scanned, "no service classes found; the scan is not looking at anything"
+    assert not unguarded, f"services parse unguarded text: {unguarded}"

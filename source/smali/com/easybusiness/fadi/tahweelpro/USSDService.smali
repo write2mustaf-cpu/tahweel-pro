@@ -164,6 +164,7 @@
     move-result-object p1
 
     :cond_3
+    :try_start_0
     invoke-static {p1}, Ljava/lang/Double;->valueOf(Ljava/lang/String;)Ljava/lang/Double;
 
     move-result-object v2
@@ -179,6 +180,8 @@
     move-result-wide v7
 
     double-to-int p1, v7
+    :try_end_0
+    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
 
     invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -305,6 +308,7 @@
     move-result-object p1
 
     :cond_7
+    :try_start_1
     invoke-static {p1}, Ljava/lang/Double;->valueOf(Ljava/lang/String;)Ljava/lang/Double;
 
     move-result-object v2
@@ -320,6 +324,8 @@
     move-result-wide v7
 
     double-to-int p1, v7
+    :try_end_1
+    .catch Ljava/lang/NumberFormatException; {:try_start_1 .. :try_end_1} :catch_1
 
     invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -392,6 +398,12 @@
 
     :cond_9
     :goto_5
+    return-void
+
+    :catch_0
+    return-void
+
+    :catch_1
     return-void
 .end method
 
