@@ -407,3 +407,24 @@ def test_stored_numbers_are_parsed_through_the_safe_helpers(root):
     for name in ("z0", "z1"):
         body = helpers.split(f".method public static {name}(")[1].split(".end method")[0]
         assert "NumberFormatException" in body, f"q.{name} does not guard its parse"
+
+
+def test_release_signing_is_pinned_and_checked(root):
+    """A release APK must install on every version the manifest claims to support.
+
+    Android 5.0-6.0 only understands the v1 (JAR) signature. Which schemes
+    apksigner produces depends on the build-tools version it comes from and on
+    the minSdk it infers, so both have to be fixed explicitly, and the verifier
+    has to reject a v2-only APK. v80.28 shipped without v1 because the pipeline
+    trusted a floating build-tools directory.
+    """
+    build = (root / "tools" / "build_apk.sh").read_text(encoding="utf-8")
+    assert "--min-sdk-version" in build, "apksigner is left to infer minSdk"
+    assert "ANDROID_BUILD_TOOLS_VERSION" in build, "build-tools version is not pinned"
+    assert "--v1-signing-enabled true" in build
+
+    verify = (root / "tools" / "verify_apk.py").read_text(encoding="utf-8")
+    assert "v1 signature (required below API 24)" in verify, "a v2-only APK would pass"
+
+    tools_source = (root / "tools" / "apk_tools.py").read_text(encoding="utf-8")
+    assert '"v1": grab(' in tools_source, "apksigner output does not record the v1 scheme"

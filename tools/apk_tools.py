@@ -139,6 +139,7 @@ def signature(apk: Path) -> tuple[bool, dict[str, str], str]:
         "signers": grab(r"^Number of signers:\s*(\d+)"),
         "dn": grab(r"certificate DN:\s*(CN=.*?)\s*$"),
         "sha256": grab(r"certificate SHA-256 digest:\s*([0-9a-fA-F]{64})"),
+        "v1": grab(r"^Verified using v1 scheme[^:]*:\s*(\w+)"),
         "v2": grab(r"^Verified using v2 scheme[^:]*:\s*(\w+)"),
     }
     return result.returncode == 0, info, output

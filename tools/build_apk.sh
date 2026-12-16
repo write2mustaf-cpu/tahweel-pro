@@ -15,7 +15,15 @@ if [[ -z "$ANDROID_HOME" || ! -d "$ANDROID_HOME/build-tools" ]]; then
   exit 1
 fi
 
-BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+# Pin the build-tools version: apksigner's default schemes and zipalign output vary
+# between releases, and the checksums published for a tag must be reproducible.
+PREFERRED_BUILD_TOOLS="${ANDROID_BUILD_TOOLS_VERSION:-34.0.0}"
+if [[ -d "$ANDROID_HOME/build-tools/$PREFERRED_BUILD_TOOLS" ]]; then
+  BUILD_TOOLS="$ANDROID_HOME/build-tools/$PREFERRED_BUILD_TOOLS"
+else
+  BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+  echo "warning: build-tools $PREFERRED_BUILD_TOOLS not installed, using $(basename "$BUILD_TOOLS")" >&2
+fi
 ZIPALIGN="${BUILD_TOOLS}/zipalign"
 APKSIGNER="${BUILD_TOOLS}/apksigner"
 AAPT2="${BUILD_TOOLS}/aapt2"
@@ -36,6 +44,7 @@ KEYSTORE="${SIGNING_KEYSTORE:-$ROOT/signing/tahweelpro-build.keystore}"
 KS_PASS="${SIGNING_STORE_PASSWORD:-tahweelpro-build}"
 KEY_ALIAS="${SIGNING_KEY_ALIAS:-tahweelpro}"
 KEY_PASS="${SIGNING_KEY_PASSWORD:-$KS_PASS}"
+MIN_SDK="$(python3 -c "import sys; sys.path.insert(0, 'tools'); import apk_tools; print(apk_tools.apktool_config()['sdkInfo']['minSdkVersion'])")"
 
 rm -rf "$OUT_DIR"
 mkdir -p "$OUT_DIR"
@@ -52,6 +61,7 @@ echo "==> Signing with ${KEY_ALIAS}"
   --ks-pass "pass:${KS_PASS}" \
   --ks-key-alias "$KEY_ALIAS" \
   --key-pass "pass:${KEY_PASS}" \
+  --min-sdk-version "$MIN_SDK" \
   --v1-signing-enabled true \
   --v2-signing-enabled true \
   --v3-signing-enabled true \

@@ -77,6 +77,14 @@ def main() -> int:
     report.check("signature verifies", verified, cert.get("dn", output.strip().splitlines()[-1] if output else ""))
     report.check("single signer", cert.get("signers") == "1", cert.get("signers", "unknown"))
     report.check("v2 signature", cert.get("v2") == "true", cert.get("v2", "unknown"))
+    # Android 5.0-6.0 only understands the v1 (JAR) scheme and refuses to install
+    # an APK that lacks it, so a v2-only build is unusable on the stated minSdk.
+    if int(EXPECTED_MIN_SDK) < 24:
+        report.check(
+            "v1 signature (required below API 24)",
+            cert.get("v1") == "true",
+            cert.get("v1", "unknown"),
+        )
     report.check("zipalign 4-byte page aligned", tools.zipaligned(apk))
 
     info = tools.badging(apk)
