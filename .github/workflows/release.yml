@@ -68,8 +68,9 @@ jobs:
           COMMIT="$(git rev-parse --short HEAD)"
           APK="$(find build/apk -maxdepth 1 -name '*.apk' | head -1)"
           NAME="TahweelPro-${TAG#v}.apk"
-          cp "$APK" "build/apk/$NAME"
-          cd build/apk
+          mkdir -p build/release
+          cp "$APK" "build/release/$NAME"
+          cd build/release
           sha256sum "$NAME" > SHA256SUMS.txt
           SHA="$(awk '{print $1}' SHA256SUMS.txt)"
           SIZE="$(stat -c%s "$NAME")"
@@ -104,9 +105,9 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ inputs.tag || github.ref_name }}
-          body_path: build/apk/RELEASE-NOTES.md
+          body_path: build/release/RELEASE-NOTES.md
           files: |
-            build/apk/TahweelPro-*.apk
-            build/apk/SHA256SUMS.txt
-            build/apk/BUILD-INFO.txt
+            build/release/*.apk
+            build/release/SHA256SUMS.txt
+            build/release/BUILD-INFO.txt
           fail_on_unmatched_files: true
