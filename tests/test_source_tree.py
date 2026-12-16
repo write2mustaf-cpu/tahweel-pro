@@ -282,3 +282,41 @@ def test_numeric_input_is_parsed_behind_a_catch(root):
                     continue
                 unguarded.append(f"{path.name}:{method}:{index + 1}")
     assert not unguarded, f"numeric parsing without a catch: {unguarded}"
+
+
+def test_text_watchers_do_not_parse_empty_input(root):
+    """A watcher runs on every keystroke, including the first one.
+
+    Typing ``.`` into a ``numberDecimal`` field leaves the digits-only string
+    empty, and ``Double.parseDouble("")`` throws inside ``onTextChanged``. Every
+    parse in a watcher callback has to be guarded by an emptiness check, a
+    ``NumberFormatException`` region, or the ``q.q(String)`` helper.
+    """
+    parsers = ("Double;->parseDouble", "Float;->parseFloat", "Integer;->parseInt", "Long;->parseLong")
+    callbacks = {"onTextChanged", "afterTextChanged", "beforeTextChanged"}
+    guards = ("Ljava/lang/String;->isEmpty()Z", "Ljava/lang/String;->length()I", "Lcom/easybusiness/fadi/tahweelpro/q;->q(")
+    unguarded = []
+    for path in (root / "source" / "smali" / "com" / "easybusiness" / "fadi" / "tahweelpro").rglob("*.smali"):
+        text = path.read_text(encoding="utf-8")
+        if "Landroid/text/TextWatcher;" not in text:
+            continue
+        for method, lines in _smali_methods(text):
+            if method not in callbacks:
+                continue
+            starts = {line.strip()[1:]: index for index, line in enumerate(lines) if line.strip().startswith(":try_start")}
+            ends = {line.strip()[1:]: index for index, line in enumerate(lines) if line.strip().startswith(":try_end")}
+            regions = []
+            for line in lines:
+                match = re.search(r"\.catch Ljava/lang/NumberFormatException; \{:(try_start_\w+) \.\. :(try_end_\w+)\}", line)
+                if match and match.group(1) in starts and match.group(2) in ends:
+                    regions.append((starts[match.group(1)], ends[match.group(2)]))
+            for index, line in enumerate(lines):
+                if not any(parser in line for parser in parsers):
+                    continue
+                if any(start <= index <= end for start, end in regions):
+                    continue
+                window = "\n".join(lines[max(0, index - 14):index])
+                if any(guard in window for guard in guards):
+                    continue
+                unguarded.append(f"{path.name}:{method}:{index + 1}")
+    assert not unguarded, f"watcher parses unguarded input: {unguarded}"
