@@ -254,6 +254,18 @@ def _smali_methods(text):
                 name, lines = None, []
 
 
+def _nfe_regions(lines):
+    """Line ranges of try blocks whose catch handles NumberFormatException."""
+    starts = {line.strip()[1:]: index for index, line in enumerate(lines) if line.strip().startswith(":try_start")}
+    ends = {line.strip()[1:]: index for index, line in enumerate(lines) if line.strip().startswith(":try_end")}
+    regions = []
+    for line in lines:
+        match = re.search(r"\.catch Ljava/lang/NumberFormatException; \{:(try_start_\w+) \.\. :(try_end_\w+)\}", line)
+        if match and match.group(1) in starts and match.group(2) in ends:
+            regions.append((starts[match.group(1)], ends[match.group(2)]))
+    return regions
+
+
 def test_numeric_input_is_parsed_behind_a_catch(root):
     """Typing a non-number must not crash the screen that totals it.
 
@@ -266,13 +278,7 @@ def test_numeric_input_is_parsed_behind_a_catch(root):
     unguarded = []
     for path in (root / "source" / "smali" / "com" / "easybusiness" / "fadi" / "tahweelpro").rglob("*.smali"):
         for method, lines in _smali_methods(path.read_text(encoding="utf-8")):
-            starts = {line.strip()[1:]: index for index, line in enumerate(lines) if line.strip().startswith(":try_start")}
-            ends = {line.strip()[1:]: index for index, line in enumerate(lines) if line.strip().startswith(":try_end")}
-            regions = []
-            for line in lines:
-                match = re.search(r"\.catch Ljava/lang/NumberFormatException; \{:(try_start_\w+) \.\. :(try_end_\w+)\}", line)
-                if match and match.group(1) in starts and match.group(2) in ends:
-                    regions.append((starts[match.group(1)], ends[match.group(2)]))
+            regions = _nfe_regions(lines)
             for index, line in enumerate(lines):
                 if not any(parser in line for parser in parsers):
                     continue
@@ -303,13 +309,7 @@ def test_text_watchers_do_not_parse_empty_input(root):
         for method, lines in _smali_methods(text):
             if method not in callbacks:
                 continue
-            starts = {line.strip()[1:]: index for index, line in enumerate(lines) if line.strip().startswith(":try_start")}
-            ends = {line.strip()[1:]: index for index, line in enumerate(lines) if line.strip().startswith(":try_end")}
-            regions = []
-            for line in lines:
-                match = re.search(r"\.catch Ljava/lang/NumberFormatException; \{:(try_start_\w+) \.\. :(try_end_\w+)\}", line)
-                if match and match.group(1) in starts and match.group(2) in ends:
-                    regions.append((starts[match.group(1)], ends[match.group(2)]))
+            regions = _nfe_regions(lines)
             for index, line in enumerate(lines):
                 if not any(parser in line for parser in parsers):
                     continue
@@ -320,3 +320,29 @@ def test_text_watchers_do_not_parse_empty_input(root):
                     continue
                 unguarded.append(f"{path.name}:{method}:{index + 1}")
     assert not unguarded, f"watcher parses unguarded input: {unguarded}"
+
+
+def test_save_buttons_do_not_parse_bad_input(root):
+    """A save button must survive a field the user left empty.
+
+    ``onClick`` handlers read the fields, parse them and write a row. Without a
+    ``NumberFormatException`` region, an empty or comma-filled field throws while
+    the dialog is closing, so the user loses the entry and sees a crash.
+    """
+    parsers = ("Double;->parseDouble", "Float;->parseFloat", "Double;->valueOf(Ljava/lang/String;)")
+    unguarded = []
+    for path in (root / "source" / "smali" / "com" / "easybusiness" / "fadi" / "tahweelpro").rglob("*.smali"):
+        text = path.read_text(encoding="utf-8")
+        if "EditText;->getText()" not in text:
+            continue
+        for method, lines in _smali_methods(text):
+            if method != "onClick":
+                continue
+            regions = _nfe_regions(lines)
+            for index, line in enumerate(lines):
+                if not any(parser in line for parser in parsers):
+                    continue
+                if any(start <= index <= end for start, end in regions):
+                    continue
+                unguarded.append(f"{path.name}:{method}:{index + 1}")
+    assert not unguarded, f"save handlers parse unguarded input: {unguarded}"

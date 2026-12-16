@@ -94,10 +94,19 @@
 
     move-result-object v0
 
+    :try_start_0
     invoke-static {v0}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
 
     move-result-wide v0
+    :try_end_0
+    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
 
+    goto :goto_3
+
+    :catch_0
+    const-wide/16 v0, 0x0
+
+    :goto_3
     iput-wide v0, p1, Lcom/easybusiness/fadi/tahweelpro/t;->d:D
 
     iget-object v0, p0, Lcom/easybusiness/fadi/tahweelpro/gain_group$a;->b:Lcom/easybusiness/fadi/tahweelpro/gain_group;
@@ -112,10 +121,19 @@
 
     move-result-object v0
 
+    :try_start_1
     invoke-static {v0}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
 
     move-result-wide v0
+    :try_end_1
+    .catch Ljava/lang/NumberFormatException; {:try_start_1 .. :try_end_1} :catch_1
 
+    goto :goto_4
+
+    :catch_1
+    const-wide/16 v0, 0x0
+
+    :goto_4
     iput-wide v0, p1, Lcom/easybusiness/fadi/tahweelpro/t;->c:D
 
     iget-object v0, p0, Lcom/easybusiness/fadi/tahweelpro/gain_group$a;->b:Lcom/easybusiness/fadi/tahweelpro/gain_group;
