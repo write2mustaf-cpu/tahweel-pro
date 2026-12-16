@@ -240,3 +240,45 @@ def test_compare_release_tool_reports_only_changed_files(root, tmp_path):
     result = subprocess.run(command, capture_output=True, text=True)
     assert result.returncode == 0, result.stdout + result.stderr
     assert "identical" in result.stdout
+
+
+def _smali_methods(text):
+    name, lines = None, []
+    for line in text.splitlines():
+        if line.startswith(".method"):
+            name, lines = line.split("(")[0].split()[-1], [line]
+        elif name is not None:
+            lines.append(line)
+            if line.startswith(".end method"):
+                yield name, lines
+                name, lines = None, []
+
+
+def test_numeric_input_is_parsed_behind_a_catch(root):
+    """Typing a non-number must not crash the screen that totals it.
+
+    ``Integer.parseInt`` and ``Long.parseLong`` throw on anything that is not a
+    number - Arabic-Indic digits, a stray space, a pasted value above 2^31 - so
+    every call has to sit inside a ``NumberFormatException`` region, or be
+    preceded by the ``q.q(String)`` helper that already parsed the same string.
+    """
+    parsers = ("Ljava/lang/Integer;->parseInt", "Ljava/lang/Long;->parseLong")
+    unguarded = []
+    for path in (root / "source" / "smali" / "com" / "easybusiness" / "fadi" / "tahweelpro").rglob("*.smali"):
+        for method, lines in _smali_methods(path.read_text(encoding="utf-8")):
+            starts = {line.strip()[1:]: index for index, line in enumerate(lines) if line.strip().startswith(":try_start")}
+            ends = {line.strip()[1:]: index for index, line in enumerate(lines) if line.strip().startswith(":try_end")}
+            regions = []
+            for line in lines:
+                match = re.search(r"\.catch Ljava/lang/NumberFormatException; \{:(try_start_\w+) \.\. :(try_end_\w+)\}", line)
+                if match and match.group(1) in starts and match.group(2) in ends:
+                    regions.append((starts[match.group(1)], ends[match.group(2)]))
+            for index, line in enumerate(lines):
+                if not any(parser in line for parser in parsers):
+                    continue
+                if any(start <= index <= end for start, end in regions):
+                    continue
+                if "Lcom/easybusiness/fadi/tahweelpro/q;->q(" in "\n".join(lines[max(0, index - 12):index]):
+                    continue
+                unguarded.append(f"{path.name}:{method}:{index + 1}")
+    assert not unguarded, f"numeric parsing without a catch: {unguarded}"
