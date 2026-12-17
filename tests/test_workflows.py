@@ -253,14 +253,20 @@ def test_smoke_test_boots_the_released_file_not_a_rebuild(root):
 
 def test_smoke_test_checks_more_than_install_success(root):
     """An app that installs and then dies is a failure the install step cannot see."""
-    text = (root / ".github" / "workflows" / "smoke-test.yml").read_text(encoding="utf-8")
-    assert "android-emulator-runner" in text
-    assert "adb install -r" in text
-    assert "am start -W" in text
-    assert "resolve-activity" in text, "the launcher component is guessed instead of resolved"
-    assert "unitcalc" not in text, "a hardcoded component is a guess about the manifest"
-    assert "monkey" in text, "no fallback when the component cannot be resolved"
-    assert "pidof" in text, "nothing checks that the process survives the launch"
-    assert "logcat -d -b crash" in text, "the crash buffer is never read"
-    assert "mCurrentFocus" in text, "nothing checks that the app reached the screen"
-    assert "/dev/kvm" in text, "a runner without KVM would fail with a cryptic emulator error"
+    workflow = (root / ".github" / "workflows" / "smoke-test.yml").read_text(encoding="utf-8")
+    assert "android-emulator-runner" in workflow
+    assert "bash tools/smoke_test_emulator.sh" in workflow
+    assert "/dev/kvm" in workflow, "a runner without KVM fails with a cryptic emulator error"
+
+    # The emulator script is a file, not an inline block: the runner executes the
+    # script input line by line, so a multi-line construct there breaks on line 1.
+    script = (root / "tools" / "smoke_test_emulator.sh").read_text(encoding="utf-8")
+    assert "adb install -r" in script
+    assert "am start -W" in script
+    assert "resolve-activity" in script, "the launcher component is guessed instead of resolved"
+    assert "unitcalc" not in script, "a hardcoded component is a guess about the manifest"
+    assert "monkey" in script, "no fallback when the component cannot be resolved"
+    assert "pidof" in script, "nothing checks that the process survives the launch"
+    assert "logcat -d -b crash" in script, "the crash buffer is never read"
+    assert "mCurrentFocus" in script, "nothing checks that the app reached the screen"
+    assert "screencap" in script, "no screenshot is taken for a human to look at"
