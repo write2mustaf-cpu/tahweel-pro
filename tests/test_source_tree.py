@@ -428,3 +428,25 @@ def test_release_signing_is_pinned_and_checked(root):
 
     tools_source = (root / "tools" / "apk_tools.py").read_text(encoding="utf-8")
     assert '"v1": grab(' in tools_source, "apksigner output does not record the v1 scheme"
+
+
+def test_lint_gate_rejects_new_warnings(root):
+    """`lint --exitcode` fails on errors only, so warnings used to slip through.
+
+    The gate now also reads the gated report: any Error or Warning that is not in
+    config/lint-baseline.xml fails the job, while the two bookkeeping hints that
+    lint emits about the baseline itself stay out of the count.
+    """
+    script = (root / "tools" / "android_lint.sh").read_text(encoding="utf-8")
+    assert "--fail-on-new" in script, "the lint job would pass with new warnings"
+    assert "--libraries" in script, "lint would report findings inside the prebuilt jar"
+
+    report = (root / "tools" / "lint_report.py").read_text(encoding="utf-8")
+    assert "BOOKKEEPING_IDS" in report
+    assert '"LintBaselineFixed"' in report
+
+    import xml.etree.ElementTree as ET
+
+    baseline = ET.parse(root / "config" / "lint-baseline.xml").getroot()
+    accepted = {issue.get("id") for issue in baseline}
+    assert "DiscouragedApi" in accepted, "the third-party scanner orientation lock is not accepted"

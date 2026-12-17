@@ -25928,4 +25928,13 @@
             line="25"/>
     </issue>
 
+    <issue
+        id="DiscouragedApi"
+        message="Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios.">
+        <location
+            file="AndroidManifest.xml"
+            line="83"
+            column="114"/>
+    </issue>
+
 </issues>

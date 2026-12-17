@@ -60,7 +60,10 @@ mkdir -p "$STAGE"
 cp -a "$ROOT/source/." "$STAGE/"
 # --classpath/--sources/--resources are only honoured when lint analyses a
 # single project, so the staged tree is passed as the project root itself.
-PROJECT_ARGS=(--sources "$STAGE/smali" --resources "$STAGE/res" --classpath "$CLASSES")
+# --libraries resolves references without reporting findings inside the jar: the
+# jar is the app's own compiled dex, and linting it reported TrulyRandom against
+# pre-minSdk code that this app cannot even run on.
+PROJECT_ARGS=(--sources "$STAGE/smali" --resources "$STAGE/res" --libraries "$CLASSES")
 
 rewrite_paths() {
   # Reports reference the staged copy; the baseline references the repository.
@@ -94,5 +97,9 @@ set -e
 rewrite_paths build/reports/lint.txt
 rewrite_paths build/reports/lint.xml
 
-python3 tools/lint_report.py
-exit "$GATE_STATUS"
+set +e
+python3 tools/lint_report.py --fail-on-new
+REPORT_STATUS=$?
+set -e
+if [[ "$GATE_STATUS" -ne 0 ]]; then exit "$GATE_STATUS"; fi
+exit "$REPORT_STATUS"
