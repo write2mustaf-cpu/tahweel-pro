@@ -20,6 +20,9 @@ on:
 
 permissions:
   contents: read
+  # The audit reports through an issue: a scheduled gate nobody reads is half a
+  # gate. Nothing else is writable.
+  issues: write
 
 concurrency:
   group: package-audit
@@ -123,6 +126,58 @@ jobs:
           set -euo pipefail
           pip install -r requirements-dev.txt
           python3 tools/verify_apk.py extracted.apk
+
+      - name: Open or update the failure issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          set -euo pipefail
+          run_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          gh label create package-audit --color B60205 \
+            --description "Automated package audit failure" 2>/dev/null || true
+          body="$(mktemp)"
+          {
+            echo "This issue was created by an AI agent (OpenHands) on behalf of the repository owner."
+            echo
+            echo "The package audit failed for \`${TAG:-an unresolved release}\`."
+            echo
+            echo "Run: $run_url"
+            echo
+            echo "What it checks, and what a failure means:"
+            echo
+            echo "- \`sha256sum -c\` failed: the release asset no longer matches its own checksum file."
+            echo "- the pull failed: the package is missing for this version, or it is no longer public."
+            echo "- \`cmp\` failed: the image payload is not the file on the release page."
+            echo "- \`verify_apk.py\` failed: the published APK lost a check it passed at release time."
+            echo
+            echo "The audit closes this issue by itself on the next passing run."
+          } > "$body"
+          existing="$(gh issue list --repo "$GITHUB_REPOSITORY" --label package-audit \
+            --state open --limit 1 --json number --jq '.[0].number // empty')"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body-file "$body"
+            echo "updated the open issue #$existing"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --label package-audit \
+              --title "Package audit failed for ${TAG:-an unresolved release}" --body-file "$body"
+          fi
+
+      - name: Close the failure issue when the audit passes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          existing="$(gh issue list --repo "$GITHUB_REPOSITORY" --label package-audit \
+            --state open --limit 1 --json number --jq '.[0].number // empty')"
+          if [ -z "$existing" ]; then
+            echo "no open failure issue"
+            exit 0
+          fi
+          gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body \
+            "The audit passes again: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Closing."
+          gh issue close "$existing" --repo "$GITHUB_REPOSITORY"
 
       - name: Report
         env:
