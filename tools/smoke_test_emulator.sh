@@ -54,6 +54,18 @@ adb wait-for-device
 note "installing $APK"
 adb install -r "$APK"
 
+# The app asks for its runtime permissions on the first screen, and a dialog is a
+# wall between the test and the screen behind it. Granting them up front keeps the
+# walk deterministic; the dialog itself is the platform's behaviour, not the app's.
+for permission in READ_CONTACTS READ_PHONE_STATE CALL_PHONE CAMERA \
+  READ_EXTERNAL_STORAGE WRITE_EXTERNAL_STORAGE; do
+  if adb shell pm grant "$PACKAGE" "android.permission.$permission" 2>/dev/null; then
+    note "granted $permission"
+  else
+    note "could not grant $permission"
+  fi
+done
+
 # Ask the system which activity it would launch rather than naming one here: a
 # hardcoded component is a guess about the manifest, and a wrong guess fails as a
 # permission error that says nothing about the app.
@@ -117,6 +129,10 @@ sleep 5
 dump_ui after-start
 if grep -q 'text="ابدأ العمل"' "$UI_DUMP_DIR/after-start.xml" 2>/dev/null; then
   note "the welcome screen is still there after the tap, so the UI did not respond"
+  exit 1
+fi
+if grep -qE 'text="(ALLOW|DENY)"' "$UI_DUMP_DIR/after-start.xml" 2>/dev/null; then
+  note "a permission dialog is still in the way; the test grants permissions before launch"
   exit 1
 fi
 adb exec-out screencap -p > "${SCREENSHOT%.png}-after-start.png"
