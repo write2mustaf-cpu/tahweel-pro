@@ -24,7 +24,7 @@ record() {
 # so a failed dump never fails the run.
 dump_ui() {
   mkdir -p "$UI_DUMP_DIR"
-  for attempt in 1 2 3; do
+  for _ in 1 2 3; do
     if adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 &&
       adb pull /sdcard/ui.xml "$UI_DUMP_DIR/$1.xml" >/dev/null 2>&1; then
       adb shell rm -f /sdcard/ui.xml >/dev/null 2>&1 || true
