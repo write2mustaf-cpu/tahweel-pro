@@ -188,6 +188,7 @@ def main() -> int:
         return 2
 
     entries = registry()
+    meta: dict[str, object] = {}
     size, sha = digest(args.apk)
     problems, notes = compare(release, size, sha, rows, entries)
 
@@ -211,6 +212,13 @@ def main() -> int:
     print(f"  sha256 {sha}")
     for note in notes:
         print(f"  note: {note}")
+    if args.metadata and release not in entries:
+        print(
+            "  note: not in the registry; this file reports "
+            f"package={meta['package']} versionName={meta['versionName']} "
+            f"versionCode={meta['versionCode']} signer={meta['signer']} "
+            f"zipaligned={meta['zipaligned']}"
+        )
     return 0
 
 
