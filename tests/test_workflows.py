@@ -209,3 +209,32 @@ def test_package_audit_reports_through_one_issue(root):
     assert "gh issue list" in text and "--state open" in text, "the audit would open a duplicate issue"
     assert "gh issue close" in text, "a recovered audit leaves its issue open"
     assert "This issue was created by an AI agent" in text, "the issue does not disclose its author"
+
+
+def check_names_in_contributing(root) -> set[str]:
+    """Only the rows of the "checks you will see on a PR" table, not any table."""
+    import re
+
+    text = (root / "CONTRIBUTING.md").read_text(encoding="utf-8")
+    start = text.index("### الفحوصات التي ستراها على PR")
+    section = text[start:]
+    section = section.split("\n**", 1)[0]
+    return set(re.findall(r"^\| `([^`]+)` \|", section, re.MULTILINE))
+
+
+def workflow_job_names(root) -> set[str]:
+    names = set()
+    for path in sorted((root / ".github" / "workflows").glob("*.yml")):
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        for job in data["jobs"].values():
+            if job.get("name"):
+                names.add(job["name"])
+    return names
+
+
+def test_contributing_lists_the_checks_that_actually_run(root):
+    """A renamed job silently breaks the promise CONTRIBUTING.md makes to contributors."""
+    listed = check_names_in_contributing(root)
+    assert listed, "CONTRIBUTING.md no longer lists the checks"
+    missing = listed - workflow_job_names(root)
+    assert not missing, f"CONTRIBUTING.md names checks that no workflow defines: {sorted(missing)}"
