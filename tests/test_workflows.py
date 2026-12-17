@@ -270,3 +270,5 @@ def test_smoke_test_checks_more_than_install_success(root):
     assert "logcat -d -b crash" in script, "the crash buffer is never read"
     assert "mCurrentFocus" in script, "nothing checks that the app reached the screen"
     assert "screencap" in script, "no screenshot is taken for a human to look at"
+    assert "tap_node" in script, "nothing taps, so a frozen UI passes as healthy"
+    assert "did not respond" in script, "the tap result is never checked"
