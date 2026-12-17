@@ -60,7 +60,10 @@ mkdir -p "$STAGE"
 cp -a "$ROOT/source/." "$STAGE/"
 # --classpath/--sources/--resources are only honoured when lint analyses a
 # single project, so the staged tree is passed as the project root itself.
-PROJECT_ARGS=(--sources "$STAGE/smali" --resources "$STAGE/res" --classpath "$CLASSES")
+# The jar is staged with the project so its reported path is stable across
+# machines; the ignore below is resolved against the project directory.
+cp "$CLASSES" "$STAGE/classes.jar"
+PROJECT_ARGS=(--sources "$STAGE/smali" --resources "$STAGE/res" --classpath "$STAGE/classes.jar")
 
 # classes.jar is the prebuilt dex, passed only so lint can resolve app symbols.
 # --libraries would stop lint reporting on it but also makes it report that the
@@ -72,6 +75,7 @@ cat > "$STAGE/lint.xml" <<'XML'
 <lint>
     <issue id="TrulyRandom">
         <ignore path="classes.jar" />
+        <ignore path="**/classes.jar" />
     </issue>
 </lint>
 XML
