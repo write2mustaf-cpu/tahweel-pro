@@ -4,18 +4,18 @@
 
 | البند | القيمة |
 |---|---|
-| الإصدار | [`v80.29`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/tag/v80.29) |
-| الملف | `TahweelPro-80.29.apk` |
+| الإصدار | [`v80.30`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/tag/v80.30) |
+| الملف | `TahweelPro-80.30.apk` |
 | تاريخ النشر | 2026-12-16 |
 | الحجم | 5,252,873 بايت (5.01 MiB) |
-| SHA-256 | `afb5e4a90916b9f91f5b80a238088ab9406aa08b41159ca3b686b46929fc84b6` |
+| SHA-256 | `329b1f8cf0ff699eb67243378fdf9bd0f31bc0501f6736169f478acafc113ed3` |
 | versionName / versionCode | 78.6 / 78 |
 | المعمارية | Universal (بدون مكتبات أصلية) |
 | متطلبات أندرويد | Android 5.0 (API 21) وأحدث — targetSdk 29 |
 | التوقيع | v1 + v2 + v3، ويُتحقق منه في `./gradlew verifyRelease` |
 
 **رابط مباشر:**
-<https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.29/TahweelPro-80.29.apk>
+<https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.30/TahweelPro-80.30.apk>
 
 **قبل التثبيت:** إن كانت لديك نسخة مثبّتة فأزلها أولًا واحفظ نسخة احتياطية من بياناتك، لأن أندرويد لا
 يقبل تحديث ملف يختلف توقيعه عن توقيع النسخة المثبّتة.
@@ -27,6 +27,7 @@
 
 | الإصدار | التاريخ | الحجم | SHA-256 | التنزيل |
 |---|---|---|---|---|
+| `v80.30` | 2026-12-16 | 5,252,873 بايت (5.01 MiB) | `329b1f8cf0ff699eb67243378fdf9bd0f31bc0501f6736169f478acafc113ed3` | [APK](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.30/TahweelPro-80.30.apk) |
 | `v80.29` | 2026-12-16 | 5,252,873 بايت (5.01 MiB) | `afb5e4a90916b9f91f5b80a238088ab9406aa08b41159ca3b686b46929fc84b6` | [APK](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.29/TahweelPro-80.29.apk) |
 | `v80.27` | 2026-12-16 | 5,252,873 بايت (5.01 MiB) | `7a66fa9c61f38ae2cb8ebed45bf18f849558b057a121ef414dd9f75196807b6b` | [APK](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.27/TahweelPro-80.27.apk) |
 | `v80.26` | 2026-12-16 | 5,252,873 بايت (5.01 MiB) | `e22334010c60d3dfc7c0c1199fc141e9cb003a64ad3ca8e32af1a4da0b64f99d` | [APK](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.26/TahweelPro-80.26.apk) |
