@@ -171,7 +171,8 @@ def test_package_audit_runs_on_a_schedule_without_write_access(root):
     data = load(root, "package-audit.yml")
     triggers = data.get("on") or data.get(True) or {}
     assert "schedule" in triggers and "workflow_dispatch" in triggers
-    assert data["permissions"] == {"contents": "read"}, "an audit must not be able to write"
+    # issues: write is what lets the audit report; anything else would be too much.
+    assert data["permissions"] == {"contents": "read", "issues": "write"}
     for step in data["jobs"]["audit"]["steps"]:
         uses = step.get("uses", "")
         assert "login-action" not in uses, "the audit must pull anonymously"
@@ -197,3 +198,14 @@ def test_publish_follows_the_release_run_and_fails_fast(root):
     fail_at = text.index('!= "success"')
     download_at = text.index("gh release download")
     assert fail_at < download_at, "the failure check runs after the asset wait"
+
+
+def test_package_audit_reports_through_one_issue(root):
+    """A scheduled gate nobody reads is half a gate, and one issue per run is noise."""
+    text = (root / ".github" / "workflows" / "package-audit.yml").read_text(encoding="utf-8")
+    assert "if: failure()" in text, "a failed audit reports nothing"
+    assert "gh issue create" in text and "gh issue comment" in text
+    assert "--label package-audit" in text
+    assert "gh issue list" in text and "--state open" in text, "the audit would open a duplicate issue"
+    assert "gh issue close" in text, "a recovered audit leaves its issue open"
+    assert "This issue was created by an AI agent" in text, "the issue does not disclose its author"
