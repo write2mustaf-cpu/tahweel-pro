@@ -43,6 +43,7 @@ REQUIRED_FILES = [
     "config/lint-baseline.xml",
     "docker/Dockerfile",
     "tools/stage_image_context.sh",
+    "tools/smoke_test_emulator.sh",
 ]
 
 DOC_SECTIONS = [

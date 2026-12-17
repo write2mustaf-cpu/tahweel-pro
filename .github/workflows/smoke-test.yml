@@ -87,58 +87,7 @@ jobs:
           arch: x86_64
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: |
-            set -e
-            adb wait-for-device
-            adb install -r "${{ github.workspace }}/release-asset/TahweelPro-${{ steps.release.outputs.version }}.apk"
-
-            # Ask the system which activity it would launch rather than naming one
-            # here: a hardcoded component is a guess about the manifest, and a wrong
-            # guess fails as a permission error that has nothing to do with the app.
-            launcher="$(adb shell cmd package resolve-activity --brief \
-              -a android.intent.action.MAIN -c android.intent.category.LAUNCHER \
-              "$PACKAGE" | tail -1 | tr -d '\r')"
-            if printf '%s' "$launcher" | grep -q '/'; then
-              echo "launcher=$launcher"
-              echo "launcher=$launcher" >> "$GITHUB_OUTPUT"
-              start_output="$(adb shell am start -W -n "$launcher")"
-              echo "$start_output"
-              if printf '%s' "$start_output" | grep -qiE '^(Error|Exception)|Permission Denial'; then
-                echo "the launcher activity refused to start" >&2
-                exit 1
-              fi
-            else
-              # Resolution is a convenience; monkey asks the package manager to fire the
-              # launcher intent, which is what a user tapping the icon does.
-              echo "::notice::no component resolved for $PACKAGE; launching through monkey"
-              adb shell monkey -p "$PACKAGE" -c android.intent.category.LAUNCHER 1
-            fi
-
-            sleep 20
-
-            pid="$(adb shell pidof "$PACKAGE" | tr -d '\r')"
-            if [ -z "$pid" ]; then
-              echo "the app process is gone 20 seconds after launch" >&2
-              adb logcat -d -b crash | tail -100
-              exit 1
-            fi
-            echo "pid=$pid" >> "$GITHUB_OUTPUT"
-
-            if adb logcat -d -b crash | grep -q "$PACKAGE"; then
-              echo "the crash buffer names the app" >&2
-              adb logcat -d -b crash | tail -100
-              exit 1
-            fi
-
-            focus="$(adb shell dumpsys window | grep -m1 mCurrentFocus || true)"
-            echo "focus: $focus"
-            if ! printf '%s' "$focus" | grep -q "$PACKAGE"; then
-              echo "no window of the app holds focus, so it is not on screen" >&2
-              exit 1
-            fi
-
-            adb exec-out screencap -p > "${{ github.workspace }}/boot.png"
-            ls -l "${{ github.workspace }}/boot.png"
+          script: bash tools/smoke_test_emulator.sh "${{ github.workspace }}/release-asset/TahweelPro-${{ steps.release.outputs.version }}.apk"
 
       - name: Upload the screenshot
         if: always()

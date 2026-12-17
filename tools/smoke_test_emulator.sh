@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# Install a released APK on a running emulator and prove it reached the screen.
+#
+# Called by .github/workflows/smoke-test.yml with the APK path. Every other check
+# in this repository reads the file; this one runs it.
+
+set -euo pipefail
+
+PACKAGE="${PACKAGE:-com.easybusiness.fadi.tahweelpro}"
+SETTLE_SECONDS="${SETTLE_SECONDS:-20}"
+SCREENSHOT="${SCREENSHOT:-boot.png}"
+APK="${1:?usage: smoke_test_emulator.sh <path-to-apk>}"
+
+note() { printf '%s\n' "$*" >&2; }
+record() {
+  if [ -n "${GITHUB_OUTPUT:-}" ]; then
+    printf '%s=%s\n' "$1" "$2" >> "$GITHUB_OUTPUT"
+  fi
+}
+
+adb wait-for-device
+
+note "installing $APK"
+adb install -r "$APK"
+
+# Ask the system which activity it would launch rather than naming one here: a
+# hardcoded component is a guess about the manifest, and a wrong guess fails as a
+# permission error that says nothing about the app.
+launcher="$(adb shell cmd package resolve-activity --brief \
+  -a android.intent.action.MAIN -c android.intent.category.LAUNCHER "$PACKAGE" \
+  | tail -1 | tr -d '\r')"
+
+if printf '%s' "$launcher" | grep -q '/'; then
+  note "launcher: $launcher"
+  record launcher "$launcher"
+  start_output="$(adb shell am start -W -n "$launcher")"
+  printf '%s\n' "$start_output"
+  if printf '%s' "$start_output" | grep -qiE '^(Error|Exception)|Permission Denial'; then
+    note "the launcher activity refused to start"
+    exit 1
+  fi
+else
+  # Resolution is a convenience; monkey asks the package manager to fire the
+  # launcher intent, which is what a tap on the icon does.
+  note "no component resolved for $PACKAGE; launching through monkey"
+  adb shell monkey -p "$PACKAGE" -c android.intent.category.LAUNCHER 1
+fi
+
+sleep "$SETTLE_SECONDS"
+
+pid="$(adb shell pidof "$PACKAGE" | tr -d '\r')"
+if [ -z "$pid" ]; then
+  note "the app process is gone ${SETTLE_SECONDS}s after launch"
+  adb logcat -d -b crash | tail -100 || true
+  exit 1
+fi
+note "pid: $pid"
+record pid "$pid"
+
+if adb logcat -d -b crash | grep -q "$PACKAGE"; then
+  note "the crash buffer names the app"
+  adb logcat -d -b crash | tail -100
+  exit 1
+fi
+
+# A process can survive while its window is blank or behind a crash dialog, so the
+# focus check is what says the app actually reached the screen.
+focus="$(adb shell dumpsys window | grep -m1 mCurrentFocus || true)"
+note "focus: $focus"
+if ! printf '%s' "$focus" | grep -q "$PACKAGE"; then
+  note "no window of the app holds focus, so it is not on screen"
+  exit 1
+fi
+
+adb exec-out screencap -p > "$SCREENSHOT"
+note "screenshot: $SCREENSHOT"
