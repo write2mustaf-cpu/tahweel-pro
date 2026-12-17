@@ -30,7 +30,6 @@ jobs:
     timeout-minutes: 45
     env:
       PACKAGE: com.easybusiness.fadi.tahweelpro
-      LAUNCHER: com.easybusiness.fadi.tahweelpro/.unitcalc
       API_LEVEL: "29"
     steps:
       - name: Resolve the release tag
@@ -93,11 +92,26 @@ jobs:
             adb wait-for-device
             adb install -r "${{ github.workspace }}/release-asset/TahweelPro-${{ steps.release.outputs.version }}.apk"
 
-            start_output="$(adb shell am start -W -n "$LAUNCHER")"
-            echo "$start_output"
-            if printf '%s' "$start_output" | grep -qiE '^(Error|Exception)'; then
-              echo "the launcher activity refused to start" >&2
-              exit 1
+            # Ask the system which activity it would launch rather than naming one
+            # here: a hardcoded component is a guess about the manifest, and a wrong
+            # guess fails as a permission error that has nothing to do with the app.
+            launcher="$(adb shell cmd package resolve-activity --brief \
+              -a android.intent.action.MAIN -c android.intent.category.LAUNCHER \
+              "$PACKAGE" | tail -1 | tr -d '\r')"
+            if printf '%s' "$launcher" | grep -q '/'; then
+              echo "launcher=$launcher"
+              echo "launcher=$launcher" >> "$GITHUB_OUTPUT"
+              start_output="$(adb shell am start -W -n "$launcher")"
+              echo "$start_output"
+              if printf '%s' "$start_output" | grep -qiE '^(Error|Exception)|Permission Denial'; then
+                echo "the launcher activity refused to start" >&2
+                exit 1
+              fi
+            else
+              # Resolution is a convenience; monkey asks the package manager to fire the
+              # launcher intent, which is what a user tapping the icon does.
+              echo "::notice::no component resolved for $PACKAGE; launching through monkey"
+              adb shell monkey -p "$PACKAGE" -c android.intent.category.LAUNCHER 1
             fi
 
             sleep 20
@@ -140,6 +154,7 @@ jobs:
         env:
           TAG: ${{ steps.release.outputs.tag }}
           PID: ${{ steps.boot.outputs.pid }}
+          LAUNCHER: ${{ steps.boot.outputs.launcher }}
         run: |
           set -euo pipefail
           {
@@ -175,8 +190,9 @@ jobs:
             echo "Run: $run_url"
             echo
             echo "The smoke test installs the release asset on an Android $API_LEVEL emulator and"
-            echo "starts \`$LAUNCHER\`. A failure means one of: the file does not install, the"
-            echo "launcher activity does not start, the process dies within 20 seconds, the crash"
+            echo "starts the launcher activity the system resolves. A failure means one of: the"
+            echo "file does not install, the launcher activity does not start, the process dies"
+            echo "within 20 seconds, the crash"
             echo "buffer names the package, or no window of the app holds focus."
             echo
             echo "The workflow closes this issue by itself on the next passing run."
