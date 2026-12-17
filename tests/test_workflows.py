@@ -185,3 +185,15 @@ def test_package_audit_compares_the_payload_with_the_release(root):
     assert "sha256sum -c SHA256SUMS.txt" in text
     assert "tools/verify_apk.py" in text
     assert "grep -q ghcr.io" in text, "the audit does not prove the pull was anonymous"
+
+
+def test_publish_follows_the_release_run_and_fails_fast(root):
+    """A failed release must not leave the publish job polling for ten minutes."""
+    text = (root / ".github" / "workflows" / "publish-package.yml").read_text(encoding="utf-8")
+    assert "--workflow release.yml" in text, "the publish job does not follow the release run"
+    assert '--commit "$commit"' in text
+    assert "git rev-list -n 1" in text
+    assert '!= "success"' in text and "exit 1" in text, "a failed release does not stop the job"
+    fail_at = text.index('!= "success"')
+    download_at = text.index("gh release download")
+    assert fail_at < download_at, "the failure check runs after the asset wait"
