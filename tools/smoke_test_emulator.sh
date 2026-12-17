@@ -54,17 +54,6 @@ adb wait-for-device
 note "installing $APK"
 adb install -r "$APK"
 
-# The app asks for its runtime permissions on the first screen, and a dialog is a
-# wall between the test and the screen behind it. Granting them up front keeps the
-# walk deterministic; the dialog itself is the platform's behaviour, not the app's.
-for permission in READ_CONTACTS READ_PHONE_STATE CALL_PHONE CAMERA \
-  READ_EXTERNAL_STORAGE WRITE_EXTERNAL_STORAGE; do
-  if adb shell pm grant "$PACKAGE" "android.permission.$permission" 2>/dev/null; then
-    note "granted $permission"
-  else
-    note "could not grant $permission"
-  fi
-done
 
 # Ask the system which activity it would launch rather than naming one here: a
 # hardcoded component is a guess about the manifest, and a wrong guess fails as a
@@ -172,8 +161,35 @@ else
   note "no welcome screen on this launch; the app started past it"
 fi
 
-if grep -qE 'text="(ALLOW|DENY)"' "$UI_DUMP_DIR/$current.xml" 2>/dev/null; then
-  note "a permission dialog is in the way on $current; the script grants permissions before launch"
+# A fresh install asks for its permissions, and answering the prompt is part of the
+# first run a user actually sees. Each ALLOW is followed by another dump, because the
+# app may ask for the next permission immediately.
+dismiss_permission_dialogs() {
+  local attempt=1
+  while [ "$attempt" -le 6 ]; do
+    if ! grep -qE 'text="(ALLOW|DENY|Allow|Deny|السماح|رفض)"' "$UI_DUMP_DIR/$current.xml" 2>/dev/null; then
+      return 0
+    fi
+    if tap_node "$current" --text ALLOW || tap_node "$current" --text Allow; then
+      note "allowed a permission dialog ($attempt)"
+    else
+      note "a permission dialog is on screen but offers no ALLOW button"
+      return 1
+    fi
+    sleep 2
+    dump_ui "after-dialog-$attempt"
+    current="after-dialog-$attempt"
+    attempt=$((attempt + 1))
+  done
+  if grep -qE 'text="(ALLOW|DENY|Allow|Deny)"' "$UI_DUMP_DIR/$current.xml" 2>/dev/null; then
+    note "permission dialogs kept coming after six ALLOW taps"
+    return 1
+  fi
+  return 0
+}
+
+if ! dismiss_permission_dialogs; then
+  note "the app did not get past its permission prompts"
   exit 1
 fi
 
