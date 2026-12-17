@@ -95,7 +95,7 @@ jobs:
         with:
           name: boot-evidence
           path: |
-            boot.png
+            boot*.png
             ui/
           if-no-files-found: warn
           retention-days: 14

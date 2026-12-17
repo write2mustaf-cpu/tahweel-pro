@@ -37,6 +37,17 @@ dump_ui() {
   return 0
 }
 
+tap_node() {
+  local dump_name="$1"
+  shift
+  local coords
+  if ! coords="$(python3 tools/ui_tap.py "$UI_DUMP_DIR/$dump_name.xml" "$@")"; then
+    return 1
+  fi
+  note "tapping $dump_name ($*) at $coords"
+  adb shell input tap $coords
+}
+
 adb wait-for-device
 
 note "installing $APK"
@@ -94,3 +105,18 @@ fi
 
 adb exec-out screencap -p > "$SCREENSHOT"
 note "screenshot: $SCREENSHOT"
+
+# A window in focus is also what a frozen app looks like. Tapping the one button on
+# the welcome screen is the cheapest proof that the UI answers input at all.
+if ! tap_node after-launch --id id/contunie; then
+  note "the welcome screen offers no start button"
+  exit 1
+fi
+sleep 5
+dump_ui after-start
+if grep -q 'text="ابدأ العمل"' "$UI_DUMP_DIR/after-start.xml" 2>/dev/null; then
+  note "the welcome screen is still there after the tap, so the UI did not respond"
+  exit 1
+fi
+adb exec-out screencap -p > "${SCREENSHOT%.png}-after-start.png"
+note "the tap changed the screen; evidence in ${SCREENSHOT%.png}-after-start.png"
