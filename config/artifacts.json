@@ -6,6 +6,61 @@
   "architecture": "universal",
   "artifacts": [
     {
+      "file": "TahweelPro-80.17.apk",
+      "release": "v80.17",
+      "sha256": "e16514fa3d80e56e3c62e1f4b343161fad4ab958905f2587c2e9b4de380a659b",
+      "size": 5224269,
+      "versionName": "78.6",
+      "versionCode": "78",
+      "signed": true,
+      "signer": "7c1b310d3627a72cc598f3f857a97471a26264c1c708c42466816269c475f055",
+      "zipaligned": true
+    },
+    {
+      "file": "TahweelPro-80.18.apk",
+      "release": "v80.18",
+      "sha256": "6a52ce3a64548aa9cc5e25a8132f9460cc8547506d1a0c95215443e39a809098",
+      "size": 5224269,
+      "versionName": "78.6",
+      "versionCode": "78",
+      "signed": true,
+      "signer": "7c1b310d3627a72cc598f3f857a97471a26264c1c708c42466816269c475f055",
+      "zipaligned": true
+    },
+    {
+      "file": "TahweelPro-80.19.apk",
+      "release": "v80.19",
+      "sha256": "306af99335f3c9c66822a86e9cec8c754a7e30aa1a1dcf21db3d83436180df54",
+      "size": 5224269,
+      "versionName": "78.6",
+      "versionCode": "78",
+      "signed": true,
+      "signer": "7c1b310d3627a72cc598f3f857a97471a26264c1c708c42466816269c475f055",
+      "zipaligned": true
+    },
+    {
+      "file": "TahweelPro-80.20.apk",
+      "release": "v80.20",
+      "sha256": "daa7b7c9ebf3d59e1a792af6876a77cd2274185ef658b1eed9c57d7e04e842bb",
+      "size": 5212602,
+      "versionName": "78.6",
+      "versionCode": "78",
+      "signed": true,
+      "signer": "7c1b310d3627a72cc598f3f857a97471a26264c1c708c42466816269c475f055",
+      "zipaligned": true
+    },
+    {
+      "file": "TahweelPro-80.21.apk",
+      "release": "v80.21",
+      "sha256": "4db83681f44bd2ea2b0b0aefb9993893722ece3c8983c09dab7ec5dc9dcdf388",
+      "size": 5212602,
+      "versionName": "78.6",
+      "versionCode": "78",
+      "signed": true,
+      "signer": "7c1b310d3627a72cc598f3f857a97471a26264c1c708c42466816269c475f055",
+      "zipaligned": true
+    },
+    {
       "file": "TahweelPro-80.32.apk",
       "release": "v80.32",
       "sha256": "e17476f9c7ff30b25362a3ac2aa3c2acb92fbf418512e88f2e846da59407a5c3",
