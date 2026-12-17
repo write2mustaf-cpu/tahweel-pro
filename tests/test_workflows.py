@@ -257,6 +257,9 @@ def test_smoke_test_checks_more_than_install_success(root):
     assert "android-emulator-runner" in text
     assert "adb install -r" in text
     assert "am start -W" in text
+    assert "resolve-activity" in text, "the launcher component is guessed instead of resolved"
+    assert "unitcalc" not in text, "a hardcoded component is a guess about the manifest"
+    assert "monkey" in text, "no fallback when the component cannot be resolved"
     assert "pidof" in text, "nothing checks that the process survives the launch"
     assert "logcat -d -b crash" in text, "the crash buffer is never read"
     assert "mCurrentFocus" in text, "nothing checks that the app reached the screen"
