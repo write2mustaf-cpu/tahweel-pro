@@ -151,3 +151,17 @@ def test_image_carries_the_apk_and_its_provenance(root):
     assert 'org.opencontainers.image.licenses="LicenseRef-Proprietary"' in dockerfile
     assert 'org.opencontainers.image.source="${SOURCE}"' in dockerfile
     assert "USER 65534:65534" in dockerfile, "the image runs as root"
+
+
+def test_package_image_carries_the_released_binary(root):
+    """Two builds of the same tag are not byte-identical.
+
+    The image has to hold the file from the release page, or its checksum
+    disagrees with the SHA256SUMS.txt users compare against.
+    """
+    text = (root / ".github" / "workflows" / "publish-package.yml").read_text(encoding="utf-8")
+    assert 'gh release download "$TAG"' in text, "the workflow builds its own copy instead"
+    assert "sha256sum -c SHA256SUMS.txt" in text, "the downloaded asset is not checked"
+    fetch = text.index("gh release download")
+    stage = text.index("stage_image_context.sh build/image") if "stage_image_context.sh build/image" in text else text.index("bash tools/stage_image_context.sh")
+    assert fetch < stage, "the image is staged before the released asset is fetched"
