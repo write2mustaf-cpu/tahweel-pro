@@ -261,9 +261,18 @@ if [ "$before_back" = "$after_back" ]; then
 fi
 note "input reaches the app: BACK changed the focused window"
 record input "reaches the app"
+record main_screen "$(grep -o 'text="[^"]*"' "$UI_DUMP_DIR/after-main.xml" 2>/dev/null | sed 's/text="//;s/"$//' | sort -u | tr '\n' ' ' || true)"
 
 if adb logcat -d -b crash | grep -q "$PACKAGE"; then
   note "the app crashed during the walk"
   adb logcat -d -b crash | tail -50
+  exit 1
+fi
+
+# An app can stop answering without dying: a window that ignores the main thread is
+# still focused, still alive, and still failing the user.
+if adb logcat -d | grep -q "ANR in $PACKAGE"; then
+  note "the app stopped responding during the walk"
+  adb logcat -d | grep -A20 "ANR in $PACKAGE" | tail -40
   exit 1
 fi
