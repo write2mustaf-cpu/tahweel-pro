@@ -3,7 +3,8 @@ name: Release audit
 # The smoke test checks the newest release, because that is the file people download
 # today. Every older release in the download table is a claim too, and nothing was
 # checking those. Once a month this walks the whole table, downloads each published
-# file, and compares it with the size and hash the documentation states.
+# file, and compares it with the size and hash the documentation states, then asks the
+# Android SDK for the package, version and signing key the file itself reports.
 
 on:
   schedule:
@@ -34,7 +35,7 @@ jobs:
             gh release download "$release" --repo "$GITHUB_REPOSITORY" \
               --pattern "TahweelPro-${version}.apk" --dir "$dir" --clobber
             python3 tools/check_release_claims.py \
-              --apk "${dir}/TahweelPro-${version}.apk" --release "$release"
+              --apk "${dir}/TahweelPro-${version}.apk" --release "$release" --metadata
             checked=$((checked + 1))
             rm -rf "$dir"
           done < rows.txt

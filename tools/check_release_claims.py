@@ -8,6 +8,7 @@ checksum file together keeps that check green while the size and hash in
 
 Usage:
     tools/check_release_claims.py --apk path/to/TahweelPro-80.33.apk [--release v80.33]
+    tools/check_release_claims.py --apk ... --metadata      # needs the Android SDK
     tools/check_release_claims.py --list
 
 Without --release the newest row of the download table is used. `--list` prints every
@@ -68,6 +69,50 @@ def digest(path: Path) -> tuple[int, str]:
     return size, sha.hexdigest()
 
 
+def compare_metadata(
+    release: str,
+    meta: dict[str, object],
+    entries: dict[str, dict[str, object]],
+    package: str,
+) -> list[str]:
+    """Compare what the APK says about itself with what the registry records."""
+    entry = entries.get(release)
+    if entry is None:
+        return []
+
+    problems: list[str] = []
+    if meta["package"] != package:
+        problems.append(f"package: file says {meta['package']}, config/artifacts.json says {package}")
+    if meta["versionName"] != entry.get("versionName"):
+        problems.append(f"versionName: file says {meta['versionName']}, registry says {entry.get('versionName')}")
+    if meta["versionCode"] != entry.get("versionCode"):
+        problems.append(f"versionCode: file says {meta['versionCode']}, registry says {entry.get('versionCode')}")
+    if not meta["signed"]:
+        problems.append("the file does not verify: no valid signature")
+    elif meta["signer"] != entry.get("signer"):
+        problems.append(f"signer: file says {meta['signer']}, registry says {entry.get('signer')}")
+    if entry.get("zipaligned") and not meta["zipaligned"]:
+        problems.append("zipalign: the registry records an aligned file, this one is not")
+    return problems
+
+
+def read_metadata(apk: Path) -> dict[str, object]:
+    """Ask the Android SDK what the file says about itself."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import apk_tools  # imported here so the plain checks need no SDK
+
+    info = apk_tools.badging(apk)
+    verified, signature, _ = apk_tools.signature(apk)
+    return {
+        "package": info.package,
+        "versionName": info.version_name,
+        "versionCode": info.version_code,
+        "signer": signature.get("sha256", ""),
+        "signed": verified,
+        "zipaligned": apk_tools.zipaligned(apk),
+    }
+
+
 def registry() -> dict[str, dict[str, object]]:
     artifacts = json.loads(ARTIFACTS.read_text(encoding="utf-8"))
     return {entry["release"]: entry for entry in artifacts.get("artifacts", [])}
@@ -114,6 +159,11 @@ def main() -> int:
     parser.add_argument("--apk", type=Path)
     parser.add_argument("--release", help="release tag to check; defaults to the newest documented one")
     parser.add_argument("--list", action="store_true", help="print every documented release")
+    parser.add_argument(
+        "--metadata",
+        action="store_true",
+        help="also compare package, version, signature and alignment with the registry (needs the SDK)",
+    )
     args = parser.parse_args()
 
     rows = documented_rows()
@@ -137,8 +187,18 @@ def main() -> int:
         print(f"error: {release} is not in the download table", file=sys.stderr)
         return 2
 
+    entries = registry()
     size, sha = digest(args.apk)
-    problems, notes = compare(release, size, sha, rows, registry())
+    problems, notes = compare(release, size, sha, rows, entries)
+
+    if args.metadata:
+        try:
+            meta = read_metadata(args.apk)
+        except Exception as error:  # the SDK is optional for the plain checks
+            print(f"error: cannot read the APK metadata: {error}", file=sys.stderr)
+            return 2
+        package = json.loads(ARTIFACTS.read_text(encoding="utf-8"))["package"]
+        problems += compare_metadata(release, meta, entries, package)
 
     if problems:
         print(f"{release}: {args.apk.name} does not match what is published about it", file=sys.stderr)
