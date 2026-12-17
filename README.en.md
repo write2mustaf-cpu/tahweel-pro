@@ -50,6 +50,7 @@
 | 4 | [Installation](#install) | Installing on a phone |
 | 5 | [Requirements](#requirements) | Android version, permissions, storage |
 | 6 | [Download](#download) | Latest APK, every release and its checksum |
+| 6.1 | [Package on GitHub Packages](#package) | Pull the APK as a container image and verify it |
 | 7 | [Source code](#source) | What is inside the repository and how it builds |
 | 8 | [Build](#build) | Gradle commands and automated checks |
 | 9 | [FAQ](#faq) | Answers to common questions |
@@ -242,6 +243,60 @@ Get-FileHash .\TahweelPro-80.22.apk -Algorithm SHA256
 
 Full checksums for every release are in [docs/06-download.md](docs/06-download.md). Nothing is published
 before `./gradlew verifyRelease` passes on the build.
+
+<a id="package"></a>
+
+## 6.1 Package on GitHub Packages
+
+Alongside the APK on the releases page, the application is published as a container image on
+GitHub Packages (GHCR). An Android application is not a library: there is no jar, aar or npm
+module to consume, and container images are the only package type on GitHub Packages that
+carries the file users actually install. The image holds the signed APK with its checksum and
+provenance, and it is rebuilt from source on every release tag.
+
+**Run it** — writes the APK to stdout so you can save it:
+
+```bash
+docker run --rm ghcr.io/write2mustaf-cpu/tahweel-pro:latest > TahweelPro.apk
+sha256sum TahweelPro.apk
+```
+
+**Pin a version** — use the version instead of `latest` so the download never changes:
+
+```bash
+docker run --rm ghcr.io/write2mustaf-cpu/tahweel-pro:80.32 > TahweelPro.apk
+```
+
+**Without running a container** — copy the files out:
+
+```bash
+docker create --name tahweel ghcr.io/write2mustaf-cpu/tahweel-pro:80.32
+docker cp tahweel:/app/TahweelPro.apk .
+docker cp tahweel:/app/SHA256SUMS.txt .
+docker rm tahweel
+sha256sum -c SHA256SUMS.txt
+```
+
+**Verify the image** — it checks its own payload at build time, and you can re-check it:
+
+```bash
+docker run --rm --entrypoint sha256sum \
+  ghcr.io/write2mustaf-cpu/tahweel-pro:80.32 -c SHA256SUMS.txt
+```
+
+**Two architectures** — the image is published for `linux/amd64` and `linux/arm64`, so the same
+command works on Intel, Apple Silicon and ARM servers. The APK itself is architecture
+independent.
+
+**What is inside:** `/app/TahweelPro.apk`, `/app/SHA256SUMS.txt`, `/app/BUILD-INFO.txt` and
+`/app/LICENSE`. The image is based on `alpine` and runs as a non-root user (`65534`).
+
+**Licence:** the application is proprietary, all rights reserved. The image carries
+`org.opencontainers.image.licenses=LicenseRef-Proprietary`; publishing it grants no right
+beyond what [LICENSE](LICENSE) allows.
+
+**Tags:** `latest`, the version (`80.32`, `80.31`…) and `sha-<short commit>`. A published tag
+is never overwritten: the workflow checks for it and stops when it already exists.
 
 <a id="source"></a>
 

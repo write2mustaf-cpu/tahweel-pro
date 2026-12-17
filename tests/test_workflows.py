@@ -97,3 +97,57 @@ def test_no_workflow_checks_out_fork_code_in_target_context(root):
         text = (root / ".github" / "workflows" / name).read_text(encoding="utf-8")
         if "pull_request_target" in text:
             assert "github.event.pull_request.head.sha" not in text, f"{name} runs fork code with write tokens"
+
+
+def test_package_workflow_publishes_on_release_tags(root):
+    data = load(root, "publish-package.yml")
+    triggers = data.get("on") or data.get(True) or {}
+    assert "workflow_dispatch" in triggers, "the package workflow cannot be run by hand"
+    tags = triggers["push"]["tags"]
+    assert "v*" in tags, f"release tags are not published: {tags}"
+
+
+def test_package_workflow_asks_only_for_packages_write(root):
+    data = load(root, "publish-package.yml")
+    assert data["permissions"] == {"contents": "read", "packages": "write"}, (
+        "the workflow must not hold more than contents:read and packages:write"
+    )
+
+
+def test_package_workflow_never_hardcodes_a_credential(root):
+    text = (root / ".github" / "workflows" / "publish-package.yml").read_text(encoding="utf-8")
+    for line in text.splitlines():
+        if "password:" in line:
+            assert "${{ secrets.GITHUB_TOKEN }}" in line or "${{ github.token }}" in line, line
+    assert "ghp_" not in text and "ghcr.io/.*:.*@" not in text
+
+
+def test_package_workflow_pushes_only_after_the_checks(root):
+    """A failing build or test run must not reach the registry."""
+    text = (root / ".github" / "workflows" / "publish-package.yml").read_text(encoding="utf-8")
+    order = [
+        "tools/gradle_retry.sh check",
+        "tools/gradle_retry.sh assembleRelease verifyRelease",
+        "stage_image_context.sh",
+        "docker/build-push-action",
+    ]
+    positions = [text.index(needle) for needle in order]
+    assert positions == sorted(positions), "the push step runs before the checks"
+
+
+def test_package_workflow_keeps_published_versions_and_builds_two_arches(root):
+    text = (root / ".github" / "workflows" / "publish-package.yml").read_text(encoding="utf-8")
+    assert "imagetools inspect" in text, "a published version could be overwritten"
+    assert "present != 'true'" in text, "the push step is not gated on the existence check"
+    assert "linux/amd64,linux/arm64" in text, "multi-arch platforms are missing"
+    assert "cache-from: type=gha" in text and "cache-to: type=gha" in text
+
+
+def test_image_carries_the_apk_and_its_provenance(root):
+    dockerfile = (root / "docker" / "Dockerfile").read_text(encoding="utf-8")
+    assert "COPY TahweelPro.apk SHA256SUMS.txt BUILD-INFO.txt LICENSE /app/" in dockerfile
+    assert "sha256sum -c SHA256SUMS.txt" in dockerfile, "the image does not verify its payload"
+    assert 'ENTRYPOINT ["cat", "/app/TahweelPro.apk"]' in dockerfile
+    assert 'org.opencontainers.image.licenses="LicenseRef-Proprietary"' in dockerfile
+    assert 'org.opencontainers.image.source="${SOURCE}"' in dockerfile
+    assert "USER 65534:65534" in dockerfile, "the image runs as root"
