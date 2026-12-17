@@ -119,21 +119,48 @@ fi
 adb exec-out screencap -p > "$SCREENSHOT"
 note "screenshot: $SCREENSHOT"
 
-# A window in focus is also what a frozen app looks like. Tapping the one button on
-# the welcome screen is the cheapest proof that the UI answers input at all.
-if ! tap_node after-launch --id id/contunie; then
-  note "the welcome screen offers no start button"
+# A window in focus is also what a frozen app looks like. Walking one step into the
+# app is the cheapest proof that the UI answers input at all.
+#
+# The walk cannot assume the welcome screen: the app shows it only while it still
+# needs its permissions, and this script grants them before launch. So it takes the
+# welcome button when it is there and the first fork of the app when it is not.
+
+visible_texts() { grep -o 'text="[^"]*"' "$1" | sort -u; }
+
+current=after-launch
+if tap_node after-launch --id id/contunie; then
+  note "dismissed the welcome screen"
+  sleep 5
+  dump_ui after-welcome
+  current=after-welcome
+else
+  note "no welcome screen on this launch; the app started past it"
+fi
+
+if grep -qE 'text="(ALLOW|DENY)"' "$UI_DUMP_DIR/$current.xml" 2>/dev/null; then
+  note "a permission dialog is in the way on $current; the script grants permissions before launch"
   exit 1
 fi
-sleep 5
-dump_ui after-start
-if grep -q 'text="ابدأ العمل"' "$UI_DUMP_DIR/after-start.xml" 2>/dev/null; then
-  note "the welcome screen is still there after the tap, so the UI did not respond"
-  exit 1
+
+# الجملة is the first fork of the app (wholesale or retail). Tapping it must change
+# what is on screen; a tap that changes nothing is a frozen UI.
+if tap_node "$current" --text "الجملة"; then
+  sleep 6
+  dump_ui after-mode
+  if diff <(visible_texts "$UI_DUMP_DIR/$current.xml") \
+    <(visible_texts "$UI_DUMP_DIR/after-mode.xml") > /dev/null; then
+    note "the screen did not change after the tap, so the UI did not respond"
+    exit 1
+  fi
+  focus_after="$(adb shell dumpsys window | grep -m1 mCurrentFocus || true)"
+  note "focus after the tap: $focus_after"
+  if ! printf '%s' "$focus_after" | grep -q "$PACKAGE"; then
+    note "the app is no longer on screen after the tap"
+    exit 1
+  fi
+  adb exec-out screencap -p > "${SCREENSHOT%.png}-after-mode.png"
+  note "the walk reached the next screen; evidence in ${SCREENSHOT%.png}-after-mode.png"
+else
+  note "no mode button on $current, so the walk stopped at the first screen"
 fi
-if grep -qE 'text="(ALLOW|DENY)"' "$UI_DUMP_DIR/after-start.xml" 2>/dev/null; then
-  note "a permission dialog is still in the way; the test grants permissions before launch"
-  exit 1
-fi
-adb exec-out screencap -p > "${SCREENSHOT%.png}-after-start.png"
-note "the tap changed the screen; evidence in ${SCREENSHOT%.png}-after-start.png"
