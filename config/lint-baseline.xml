@@ -10487,21 +10487,6 @@
     </issue>
 
     <issue
-        id="TrulyRandom"
-        message="Potentially insecure random numbers on Android 4.3 and older. Read https://android-developers.blogspot.com/2013/08/some-securerandom-thoughts.html for more info.">
-        <location
-            file="../../workspace/project/tahweel-pro/.cache/toolchain/classes.jar"/>
-    </issue>
-
-    <issue
-        id="ExportedService"
-        message="Exported service does not require permission">
-        <location
-            file="AndroidManifest.xml"
-            line="73"/>
-    </issue>
-
-    <issue
         id="ObsoleteLayoutParam"
         message="Invalid layout param in a `ScrollView`: `layout_weight`">
         <location
@@ -25926,6 +25911,15 @@
         <location
             file="AndroidManifest.xml"
             line="25"/>
+    </issue>
+
+    <issue
+        id="DiscouragedApi"
+        message="Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios.">
+        <location
+            file="AndroidManifest.xml"
+            line="83"
+            column="114"/>
     </issue>
 
 </issues>

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import sys
 import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
@@ -29,10 +30,13 @@ def by_id(issues: list[ET.Element]) -> Counter:
     return Counter(issue.get("id", "Unknown") for issue in issues)
 
 
+BOOKKEEPING_IDS = {"LintBaseline", "LintBaselineFixed"}
+
+
 def render() -> str:
     full = read(FULL)
-    gated = [issue for issue in read(GATED) if issue.get("id") != "LintBaseline"]
-    bookkeeping = [issue for issue in read(GATED) if issue.get("id") == "LintBaseline"]
+    bookkeeping = [issue for issue in read(GATED) if issue.get("id") in BOOKKEEPING_IDS]
+    gated = [issue for issue in read(GATED) if issue.get("id") not in BOOKKEEPING_IDS]
     full_counts = counts(full)
     gated_counts = counts(gated)
 
@@ -80,6 +84,22 @@ def main() -> int:
     if summary:
         with open(summary, "a", encoding="utf-8") as handle:
             handle.write(text + "\n")
+
+    if "--fail-on-new" not in sys.argv:
+        return 0
+    blocking = [
+        issue
+        for issue in read(GATED)
+        if issue.get("id") not in BOOKKEEPING_IDS
+        and issue.get("severity", "Warning") in ("Error", "Warning", "Fatal")
+    ]
+    if blocking:
+        print(f"\n{len(blocking)} finding(s) are not in the baseline:", file=sys.stderr)
+        for issue in blocking:
+            location = issue.find("location")
+            where = f"{location.get('file', '')}:{location.get('line', '')}" if location is not None else ""
+            print(f"  {issue.get('severity')} {issue.get('id')} at {where}", file=sys.stderr)
+        return 1
     return 0
 
 

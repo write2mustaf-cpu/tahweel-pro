@@ -60,7 +60,25 @@ mkdir -p "$STAGE"
 cp -a "$ROOT/source/." "$STAGE/"
 # --classpath/--sources/--resources are only honoured when lint analyses a
 # single project, so the staged tree is passed as the project root itself.
-PROJECT_ARGS=(--sources "$STAGE/smali" --resources "$STAGE/res" --classpath "$CLASSES")
+# The jar is staged with the project so its reported path is stable across
+# machines; the ignore below is resolved against the project directory.
+cp "$CLASSES" "$STAGE/classes.jar"
+PROJECT_ARGS=(--sources "$STAGE/smali" --resources "$STAGE/res" --classpath "$STAGE/classes.jar")
+
+# classes.jar is the prebuilt dex, passed only so lint can resolve app symbols.
+# --libraries would stop lint reporting on it but also makes it report that the
+# project has no class files, so the jar stays on --classpath and the one check
+# it triggers is scoped to the jar instead. TrulyRandom describes java.util.Random
+# on Android 4.3 and older, which minSdk 21 cannot run.
+cat > "$STAGE/lint.xml" <<'XML'
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <issue id="TrulyRandom">
+        <ignore path="classes.jar" />
+        <ignore path="**/classes.jar" />
+    </issue>
+</lint>
+XML
 
 rewrite_paths() {
   # Reports reference the staged copy; the baseline references the repository.
@@ -94,5 +112,9 @@ set -e
 rewrite_paths build/reports/lint.txt
 rewrite_paths build/reports/lint.xml
 
-python3 tools/lint_report.py
-exit "$GATE_STATUS"
+set +e
+python3 tools/lint_report.py --fail-on-new
+REPORT_STATUS=$?
+set -e
+if [[ "$GATE_STATUS" -ne 0 ]]; then exit "$GATE_STATUS"; fi
+exit "$REPORT_STATUS"
