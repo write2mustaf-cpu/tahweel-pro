@@ -1,0 +1,208 @@
+name: Smoke test
+
+# Installs the released APK on a real Android runtime and starts it. Every other
+# check in this repository reads the file; this one runs it. It is not wired to
+# pull requests because it costs minutes and the source changes rarely, but it
+# runs weekly and on demand against the file users download.
+
+on:
+  schedule:
+    - cron: "43 3 * * 2"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to boot (for example v80.33). Leave empty to use the latest release."
+        required: false
+
+permissions:
+  contents: read
+  # Failures are reported as an issue, the same way the package audit reports.
+  issues: write
+
+concurrency:
+  group: smoke-test
+  cancel-in-progress: false
+
+jobs:
+  boot:
+    name: Boot the released APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PACKAGE: com.easybusiness.fadi.tahweelpro
+      LAUNCHER: com.easybusiness.fadi.tahweelpro/.unitcalc
+      API_LEVEL: "29"
+    steps:
+      - name: Resolve the release tag
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ -n "${INPUT_TAG:-}" ]; then
+            TAG="$INPUT_TAG"
+          else
+            TAG="$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)"
+          fi
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+$ ]]; then
+            echo "unexpected release tag: $TAG" >&2
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Download the release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p release-asset
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern "TahweelPro-${VERSION}.apk" --pattern "SHA256SUMS.txt" \
+            --dir release-asset --clobber
+          cd release-asset
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Enable KVM
+        run: |
+          set -euo pipefail
+          if [ ! -e /dev/kvm ]; then
+            echo "this runner exposes no /dev/kvm, so an x86_64 emulator cannot boot here" >&2
+            exit 1
+          fi
+          sudo chmod 666 /dev/kvm
+          ls -l /dev/kvm
+
+      - name: Boot, install and launch
+        id: boot
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 29
+          target: default
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            set -e
+            adb wait-for-device
+            adb install -r "${{ github.workspace }}/release-asset/TahweelPro-${{ steps.release.outputs.version }}.apk"
+
+            start_output="$(adb shell am start -W -n "$LAUNCHER")"
+            echo "$start_output"
+            if printf '%s' "$start_output" | grep -qiE '^(Error|Exception)'; then
+              echo "the launcher activity refused to start" >&2
+              exit 1
+            fi
+
+            sleep 20
+
+            pid="$(adb shell pidof "$PACKAGE" | tr -d '\r')"
+            if [ -z "$pid" ]; then
+              echo "the app process is gone 20 seconds after launch" >&2
+              adb logcat -d -b crash | tail -100
+              exit 1
+            fi
+            echo "pid=$pid" >> "$GITHUB_OUTPUT"
+
+            if adb logcat -d -b crash | grep -q "$PACKAGE"; then
+              echo "the crash buffer names the app" >&2
+              adb logcat -d -b crash | tail -100
+              exit 1
+            fi
+
+            focus="$(adb shell dumpsys window | grep -m1 mCurrentFocus || true)"
+            echo "focus: $focus"
+            if ! printf '%s' "$focus" | grep -q "$PACKAGE"; then
+              echo "no window of the app holds focus, so it is not on screen" >&2
+              exit 1
+            fi
+
+            adb exec-out screencap -p > "${{ github.workspace }}/boot.png"
+            ls -l "${{ github.workspace }}/boot.png"
+
+      - name: Upload the screenshot
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: boot-screenshot
+          path: boot.png
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Report
+        if: success()
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+          PID: ${{ steps.boot.outputs.pid }}
+        run: |
+          set -euo pipefail
+          {
+            echo "## Smoke test"
+            echo ""
+            echo "| Field | Value |"
+            echo "|---|---|"
+            echo "| Release | \`$TAG\` |"
+            echo "| Emulator | Android API $API_LEVEL, x86_64 |"
+            echo "| Installed | yes, signature accepted |"
+            echo "| Launched | \`$LAUNCHER\` |"
+            echo "| Process after 20s | running, pid ${PID:-unknown} |"
+            echo "| Crash buffer | clean |"
+            echo "| Window focus | the app holds it |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update the failure issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          set -euo pipefail
+          run_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          gh label create smoke-test --color D93F0B \
+            --description "Automated smoke test failure" 2>/dev/null || true
+          body="$(mktemp)"
+          {
+            echo "This issue was created by an AI agent (OpenHands) on behalf of the repository owner."
+            echo
+            echo "The released APK failed the smoke test for \`${TAG:-an unresolved release}\`."
+            echo
+            echo "Run: $run_url"
+            echo
+            echo "The smoke test installs the release asset on an Android $API_LEVEL emulator and"
+            echo "starts \`$LAUNCHER\`. A failure means one of: the file does not install, the"
+            echo "launcher activity does not start, the process dies within 20 seconds, the crash"
+            echo "buffer names the package, or no window of the app holds focus."
+            echo
+            echo "The workflow closes this issue by itself on the next passing run."
+          } > "$body"
+          existing="$(gh issue list --repo "$GITHUB_REPOSITORY" --label smoke-test \
+            --state open --limit 1 --json number --jq '.[0].number // empty')"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body-file "$body"
+            echo "updated the open issue #$existing"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --label smoke-test \
+              --title "Smoke test failed for ${TAG:-an unresolved release}" --body-file "$body"
+          fi
+
+      - name: Close the failure issue when the test passes
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          existing="$(gh issue list --repo "$GITHUB_REPOSITORY" --label smoke-test \
+            --state open --limit 1 --json number --jq '.[0].number // empty')"
+          if [ -z "$existing" ]; then
+            echo "no open failure issue"
+            exit 0
+          fi
+          gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body \
+            "The smoke test passes again: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Closing."
+          gh issue close "$existing" --repo "$GITHUB_REPOSITORY"

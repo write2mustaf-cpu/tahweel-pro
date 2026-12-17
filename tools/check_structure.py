@@ -75,6 +75,7 @@ WORKFLOWS = [
     "release.yml",
     "publish-package.yml",
     "package-audit.yml",
+    "smoke-test.yml",
 ]
 
 BADGES = {
