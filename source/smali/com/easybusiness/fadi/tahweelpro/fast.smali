@@ -416,8 +416,7 @@
 
     move-result-object v1
 
-    invoke-static {v1}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
-
+    invoke-static {v1}, Lcom/easybusiness/fadi/tahweelpro/q;->z1(Ljava/lang/String;)D
     move-result-wide v1
 
     double-to-int v1, v1
@@ -5373,8 +5372,7 @@
 
     if-eqz v3, :cond_5
 
-    invoke-static {v1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
-
+    invoke-static {v1}, Lcom/easybusiness/fadi/tahweelpro/q;->z0(Ljava/lang/String;)I
     move-result v2
 
     goto :goto_3
@@ -5386,8 +5384,7 @@
 
     if-eqz v1, :cond_5
 
-    invoke-static {v3}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
-
+    invoke-static {v3}, Lcom/easybusiness/fadi/tahweelpro/q;->z0(Ljava/lang/String;)I
     move-result v2
 
     :cond_5
@@ -5696,8 +5693,7 @@
 
     if-eqz v1, :cond_3
 
-    invoke-static {v0}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
-
+    invoke-static {v0}, Lcom/easybusiness/fadi/tahweelpro/q;->z1(Ljava/lang/String;)D
     move-result-wide v0
 
     goto :goto_0
@@ -5732,8 +5728,7 @@
 
     move-result-object v4
 
-    invoke-static {v4}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
-
+    invoke-static {v4}, Lcom/easybusiness/fadi/tahweelpro/q;->z1(Ljava/lang/String;)D
     move-result-wide v4
 
     goto :goto_1
@@ -5939,8 +5934,7 @@
 
     move-result-object p2
 
-    invoke-static {p2}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
-
+    invoke-static {p2}, Lcom/easybusiness/fadi/tahweelpro/q;->z1(Ljava/lang/String;)D
     move-result-wide v0
 
     double-to-int p2, v0
@@ -6748,8 +6742,7 @@
 
     move-result-object p1
 
-    invoke-static {p1}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
-
+    invoke-static {p1}, Lcom/easybusiness/fadi/tahweelpro/q;->z1(Ljava/lang/String;)D
     move-result-wide v1
 
     iput-wide v1, v0, Lcom/easybusiness/fadi/tahweelpro/f;->j:D
@@ -6844,8 +6837,7 @@
 
     move-result-object v1
 
-    invoke-static {v1}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
-
+    invoke-static {v1}, Lcom/easybusiness/fadi/tahweelpro/q;->z1(Ljava/lang/String;)D
     move-result-wide v1
 
     double-to-int v1, v1

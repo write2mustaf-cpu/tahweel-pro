@@ -232,8 +232,7 @@
 
     iget-object v2, v1, Lcom/easybusiness/fadi/tahweelpro/s;->m:Ljava/lang/String;
 
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(Ljava/lang/String;)Ljava/lang/Integer;
-
+    invoke-static {v2}, Lcom/easybusiness/fadi/tahweelpro/q;->z3(Ljava/lang/String;)Ljava/lang/Integer;
     move-result-object v2
 
     iput-object v2, p0, Lcom/easybusiness/fadi/tahweelpro/f0;->h:Ljava/lang/Integer;
@@ -373,8 +372,7 @@
 
     iget-object v2, v1, Lcom/easybusiness/fadi/tahweelpro/s;->m:Ljava/lang/String;
 
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(Ljava/lang/String;)Ljava/lang/Integer;
-
+    invoke-static {v2}, Lcom/easybusiness/fadi/tahweelpro/q;->z3(Ljava/lang/String;)Ljava/lang/Integer;
     move-result-object v2
 
     iput-object v2, p0, Lcom/easybusiness/fadi/tahweelpro/f0;->h:Ljava/lang/Integer;

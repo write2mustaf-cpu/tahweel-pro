@@ -376,37 +376,80 @@ def test_services_guard_operator_replies(root):
     assert not unguarded, f"services parse unguarded text: {unguarded}"
 
 
+def _unguarded_parses(package: Path) -> list[str]:
+    """Numeric parses of a String that no try block covers.
+
+    A `.catch` directive may appear before or after the instructions it covers,
+    and labels are only unique inside a method, so each method is analysed as a
+    unit: labels first, then try ranges, then the calls.
+    """
+    call = re.compile(
+        r"invoke-(?:static|virtual) \{[^}]*\}, "
+        r"Ljava/lang/(?:Integer|Double|Long|Float);->"
+        r"(?:parseInt|parseDouble|parseLong|parseFloat|valueOf)\(Ljava/lang/String;\)"
+    )
+    catch = re.compile(r"\.catch\s+(L[\w/$]+;)\s+\{(:\w+) \.\. (:\w+)\}")
+    guards = {
+        "Ljava/lang/NumberFormatException;",
+        "Ljava/lang/IllegalArgumentException;",
+        "Ljava/lang/RuntimeException;",
+        "Ljava/lang/Exception;",
+        "Ljava/lang/Throwable;",
+    }
+
+    unguarded: list[str] = []
+    for path in sorted(package.rglob("*.smali")):
+        if path.name in ("q.smali", "USSDService.smali"):
+            continue
+        lines = path.read_text(encoding="utf-8").splitlines()
+        start = None
+        for end, line in enumerate(lines):
+            if line.strip().startswith(".method"):
+                start = end
+            elif line.strip().startswith(".end method") and start is not None:
+                chunk = lines[start:end]
+                labels: dict[str, int] = {}
+                for offset, body in enumerate(chunk):
+                    stripped = body.strip()
+                    if stripped.startswith(":") and not stripped.startswith(":.catch"):
+                        labels.setdefault(stripped, start + offset)
+                ranges = [
+                    (labels[m.group(2)], labels[m.group(3)], m.group(1))
+                    for m in (catch.search(body.strip()) for body in chunk)
+                    if m and m.group(2) in labels and m.group(3) in labels
+                ]
+                for offset, body in enumerate(chunk):
+                    if not call.search(body):
+                        continue
+                    index = start + offset
+                    if any(low <= index <= high and kind in guards for low, high, kind in ranges):
+                        continue
+                    unguarded.append(f"{path.relative_to(package)}:{index + 1}")
+                start = None
+    return unguarded
+
+
 def test_stored_numbers_are_parsed_through_the_safe_helpers(root):
     """Records carry numbers as strings, and a stored string can be empty.
 
-    ``Integer.valueOf(text).intValue()`` and ``Double.valueOf(text).doubleValue()``
-    throw on an empty or malformed value, so a record with no amount crashes the
-    screen that reads it. Both shapes must go through q.z0(String) and q.z1(String),
-    which return 0 instead. USSDService is the exception: its guard returns early
-    so the balance update is skipped, and test_services_guard_operator_replies
-    covers it.
-    """
-    int_shape = re.compile(
-        r"Ljava/lang/Integer;->valueOf\(Ljava/lang/String;\)Ljava/lang/Integer;\n"
-        r"\n    move-result-object (\w+)\n"
-        r"\n    invoke-virtual \{\1\}, Ljava/lang/Integer;->intValue\(\)I")
-    double_shape = re.compile(
-        r"Ljava/lang/Double;->valueOf\(Ljava/lang/String;\)Ljava/lang/Double;\n"
-        r"\n    move-result-object (\w+)\n"
-        r"\n    invoke-virtual \{\1\}, Ljava/lang/Double;->doubleValue\(\)D")
-    leftovers = []
-    for path in (root / "source" / "smali" / "com" / "easybusiness" / "fadi" / "tahweelpro").rglob("*.smali"):
-        if path.name == "USSDService.smali":
-            continue
-        text = path.read_text(encoding="utf-8")
-        for match in list(int_shape.finditer(text)) + list(double_shape.finditer(text)):
-            leftovers.append(f"{path.name}:{text[:match.start()].count(chr(10)) + 1}")
-    assert not leftovers, f"parses bypass q.z0/q.z1: {leftovers}"
+    Every parseInt/parseDouble/parseLong/valueOf on a String that no try block
+    covers now goes through q.z0..q.z4, which return 0 instead of throwing. A
+    parse that is already guarded keeps its handler: the handler decides what to
+    do, so rewriting it would change behaviour rather than protect it.
 
-    helpers = (root / "source" / "smali" / "com" / "easybusiness" / "fadi" / "tahweelpro" / "q.smali").read_text(encoding="utf-8")
-    for name in ("z0", "z1"):
+    USSDService is excluded because its guard returns early so the balance update
+    is skipped; test_services_guard_operator_replies covers it. q.smali holds the
+    helpers themselves.
+    """
+    package = root / "source" / "smali" / "com" / "easybusiness" / "fadi" / "tahweelpro"
+    unguarded = _unguarded_parses(package)
+    assert not unguarded, f"parses bypass q.z0..q.z4: {unguarded}"
+
+    helpers = (package / "q.smali").read_text(encoding="utf-8")
+    for name in ("z0", "z1", "z2", "z3", "z4"):
         body = helpers.split(f".method public static {name}(")[1].split(".end method")[0]
         assert "NumberFormatException" in body, f"q.{name} does not guard its parse"
+        assert "NullPointerException" in body, f"q.{name} does not guard a null argument"
 
 
 def test_release_signing_is_pinned_and_checked(root):

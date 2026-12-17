@@ -684,8 +684,7 @@
 
     move-result-object v1
 
-    invoke-static {v1}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
-
+    invoke-static {v1}, Lcom/easybusiness/fadi/tahweelpro/q;->z1(Ljava/lang/String;)D
     move-result-wide v1
 
     iput-wide v1, v0, Lcom/easybusiness/fadi/tahweelpro/f;->j:D
@@ -779,8 +778,7 @@
 
     move-result-object v2
 
-    invoke-static {v2}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
-
+    invoke-static {v2}, Lcom/easybusiness/fadi/tahweelpro/q;->z1(Ljava/lang/String;)D
     move-result-wide v2
 
     double-to-int v2, v2
@@ -2425,8 +2423,7 @@
 
     move-result-object p3
 
-    invoke-static {p3}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
-
+    invoke-static {p3}, Lcom/easybusiness/fadi/tahweelpro/q;->z1(Ljava/lang/String;)D
     move-result-wide v3
 
     double-to-int p3, v3
