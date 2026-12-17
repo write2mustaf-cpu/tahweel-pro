@@ -73,7 +73,7 @@ refreshing prices and fetching reseller lists. Every screen is Arabic and laid o
 | Package | `com.easybusiness.fadi.tahweelpro` |
 | versionName | **78.6** |
 | versionCode | **78** |
-| Latest published release | [`v80.31`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest) |
+| Latest published release | [`v80.33`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest) |
 | Minimum Android | 5.0 (API 21) |
 | Target Android | 10 (API 29) |
 | Size | 4.97 MiB |
@@ -199,13 +199,13 @@ Full technical detail in [docs/05-requirements.md](docs/05-requirements.md).
   </a>
 </p>
 
-**Latest: `v80.31`**
+**Latest: `v80.33`**
 
 | Item | Value |
 |---|---|
-| File | `TahweelPro-80.31.apk` |
+| File | `TahweelPro-80.33.apk` |
 | Size | 5,252,873 bytes (5.01 MiB) |
-| SHA-256 | `f15b0585d190fa8c88f36d2439dfd40b2f0232da4212ebd55ca0549f9cd225fe` |
+| SHA-256 | `4cc37702ce2b67867796a864989779adc311620125c3bf35c664dc0aa4e9f1d0` |
 | Signature | Verified (APK Signature Scheme v1 + v2 + v3) |
 | Architecture | Universal — no native libraries |
 | versionName / versionCode | 78.6 / 78 |
@@ -217,6 +217,8 @@ Full technical detail in [docs/05-requirements.md](docs/05-requirements.md).
 
 | Release | Date | Size | SHA-256 (first 16) | Download |
 |---|---|---|---|---|
+| `v80.33` | 2026-12-17 | 5,252,873 | `4cc37702ce2b6786` | [download](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.33/TahweelPro-80.33.apk) |
+| `v80.32` | 2026-12-16 | 5,252,873 | `e17476f9c7ff30b2` | [download](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.32/TahweelPro-80.32.apk) |
 | `v80.31` | 2026-12-16 | 5,252,873 | `f15b0585d190fa8c` | [download](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.31/TahweelPro-80.31.apk) |
 | `v80.30` | 2026-12-16 | 5,252,873 | `329b1f8cf0ff699e` | [download](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.30/TahweelPro-80.30.apk) |
 | `v80.29` | 2026-12-16 | 5,252,873 | `afb5e4a90916b9f9` | [download](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.29/TahweelPro-80.29.apk) |
@@ -264,13 +266,13 @@ sha256sum TahweelPro.apk
 **Pin a version** — use the version instead of `latest` so the download never changes:
 
 ```bash
-docker run --rm ghcr.io/write2mustaf-cpu/tahweel-pro:80.32 > TahweelPro.apk
+docker run --rm ghcr.io/write2mustaf-cpu/tahweel-pro:80.33 > TahweelPro.apk
 ```
 
 **Without running a container** — copy the files out:
 
 ```bash
-docker create --name tahweel ghcr.io/write2mustaf-cpu/tahweel-pro:80.32
+docker create --name tahweel ghcr.io/write2mustaf-cpu/tahweel-pro:80.33
 docker cp tahweel:/app/TahweelPro.apk .
 docker cp tahweel:/app/SHA256SUMS.txt .
 docker rm tahweel
@@ -281,7 +283,7 @@ sha256sum -c SHA256SUMS.txt
 
 ```bash
 docker run --rm --entrypoint sha256sum \
-  ghcr.io/write2mustaf-cpu/tahweel-pro:80.32 -c SHA256SUMS.txt
+  ghcr.io/write2mustaf-cpu/tahweel-pro:80.33 -c SHA256SUMS.txt
 ```
 
 **Two architectures** — the image is published for `linux/amd64` and `linux/arm64`, so the same
@@ -295,7 +297,19 @@ independent.
 `org.opencontainers.image.licenses=LicenseRef-Proprietary`; publishing it grants no right
 beyond what [LICENSE](LICENSE) allows.
 
-**Tags:** `latest`, the version (`80.32`, `80.31`…) and `sha-<short commit>`. A published tag
+**Making it public:** a package pushed by the workflow is private by default, so an anonymous
+`docker pull` is refused. Open the package page and use
+**Package settings → Danger Zone → Change visibility → Public**, or run this with a classic
+personal access token that holds `write:packages`:
+
+```bash
+gh api --method PATCH /user/packages/container/tahweel-pro -f visibility=public
+```
+
+After that `docker pull` works without logging in, and the package is listed in the
+repository sidebar.
+
+**Tags:** `latest`, the version (`80.33`, `80.32`…) and `sha-<short commit>`. A published tag
 is never overwritten: the workflow checks for it and stops when it already exists.
 
 <a id="source"></a>
