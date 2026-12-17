@@ -165,3 +165,23 @@ def test_package_image_carries_the_released_binary(root):
     fetch = text.index("gh release download")
     stage = text.index("stage_image_context.sh build/image") if "stage_image_context.sh build/image" in text else text.index("bash tools/stage_image_context.sh")
     assert fetch < stage, "the image is staged before the released asset is fetched"
+
+
+def test_package_audit_runs_on_a_schedule_without_write_access(root):
+    data = load(root, "package-audit.yml")
+    triggers = data.get("on") or data.get(True) or {}
+    assert "schedule" in triggers and "workflow_dispatch" in triggers
+    assert data["permissions"] == {"contents": "read"}, "an audit must not be able to write"
+    for step in data["jobs"]["audit"]["steps"]:
+        uses = step.get("uses", "")
+        assert "login-action" not in uses, "the audit must pull anonymously"
+        assert "build-push-action" not in uses, "the audit must not publish"
+
+
+def test_package_audit_compares_the_payload_with_the_release(root):
+    text = (root / ".github" / "workflows" / "package-audit.yml").read_text(encoding="utf-8")
+    assert "gh release download" in text
+    assert "cmp -s extracted.apk" in text, "the audit does not compare bytes"
+    assert "sha256sum -c SHA256SUMS.txt" in text
+    assert "tools/verify_apk.py" in text
+    assert "grep -q ghcr.io" in text, "the audit does not prove the pull was anonymous"
