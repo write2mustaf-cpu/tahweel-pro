@@ -278,5 +278,6 @@ def test_smoke_test_checks_more_than_install_success(root):
     assert "START u0" in script, "a tap that navigates away and back looks like no response"
     assert "logcat -c" in script, "the transitions cannot be attributed to the tap without a clear"
     assert "input keyevent 4" in script, "nothing separates a dead screen from a dead emulator"
-    assert "pm grant" in script, "a permission dialog would stop the walk at the first screen"
-    assert "ALLOW|DENY" in script, "a dialog left in the way is not reported"
+    assert "dismiss_permission_dialogs" in script, "a permission dialog would stop the walk"
+    assert "--text ALLOW" in script, "the prompt is checked but never answered"
+    assert "kept coming after six" in script, "a dialog loop has no way out"
