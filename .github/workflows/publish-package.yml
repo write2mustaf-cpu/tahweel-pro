@@ -27,10 +27,6 @@ concurrency:
   group: package-${{ inputs.tag || github.ref_name }}
   cancel-in-progress: false
 
-env:
-  REGISTRY: ghcr.io
-  IMAGE_NAME: tahweel-pro
-
 jobs:
   publish:
     name: Build, test, verify and push the image
@@ -125,17 +121,17 @@ jobs:
       - name: Log in to the container registry
         uses: docker/login-action@v3
         with:
-          registry: ${{ env.REGISTRY }}
+          registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Look for an existing package version
         id: existing
         env:
-          IMAGE: ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}
+          PACKAGE_IMAGE: ghcr.io/${{ github.repository_owner }}/tahweel-pro
         run: |
           set -euo pipefail
-          image="$(echo "$IMAGE" | tr '[:upper:]' '[:lower:]')"
+          image="$(echo "$PACKAGE_IMAGE" | tr '[:upper:]' '[:lower:]')"
           if docker buildx imagetools inspect "$image:${{ steps.release.outputs.version }}" > /dev/null 2>&1; then
             echo "present=true" >> "$GITHUB_OUTPUT"
             echo "::notice::$image:${{ steps.release.outputs.version }} is already published; leaving it untouched."
@@ -147,7 +143,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}
+          images: ghcr.io/${{ github.repository_owner }}/tahweel-pro
           tags: |
             type=raw,value=${{ steps.release.outputs.version }}
             type=raw,value=latest
@@ -182,10 +178,10 @@ jobs:
       - name: Report the published package
         if: steps.existing.outputs.present != 'true'
         env:
-          IMAGE: ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}
+          PACKAGE_IMAGE: ghcr.io/${{ github.repository_owner }}/tahweel-pro
         run: |
           set -euo pipefail
-          image="$(echo "$IMAGE" | tr '[:upper:]' '[:lower:]')"
+          image="$(echo "$PACKAGE_IMAGE" | tr '[:upper:]' '[:lower:]')"
           {
             echo "## Package published"
             echo ""
