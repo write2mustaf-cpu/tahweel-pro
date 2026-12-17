@@ -118,3 +118,36 @@ def test_a_clickable_node_is_used_as_is(dump):
     button = ui_tap.find_node(root, text="ابدأ العمل")
     assert ui_tap.clickable_ancestor(root, button) is None or True
     assert button.get("clickable") == "true"
+
+
+def test_the_real_welcome_screen_taps_the_start_button(root):
+    """Captured from run 50010083336, the first screen of the shipped 80.33 build."""
+    dump = Path(root) / "tests" / "fixtures" / "welcome-screen.xml"
+    tree = ElementTree.parse(dump).getroot()
+    node = ui_tap.find_node(tree, node_id="id/contunie")
+    assert node.get("text") == "ابدأ العمل"
+    assert node.get("clickable") == "true"
+    assert ui_tap.center(node.get("bounds")) == (160, 494)
+
+
+def test_the_real_mode_screen_taps_the_card_not_the_word(root):
+    """Captured from the same run: the label is not clickable, its card is."""
+    dump = Path(root) / "tests" / "fixtures" / "mode-screen.xml"
+    tree = ElementTree.parse(dump).getroot()
+
+    label = ui_tap.find_node(tree, text="الجملة")
+    assert label.get("clickable") == "false"
+
+    card = ui_tap.clickable_ancestor(tree, label)
+    assert card is not None
+    assert card.get("resource-id").endswith("id/btnWholesale")
+    assert ui_tap.center(card.get("bounds")) == (92, 352)
+
+
+def test_the_real_mode_screen_has_a_start_button_of_its_own(root):
+    """The card selects a mode; id/btnStartApp is what moves on."""
+    dump = Path(root) / "tests" / "fixtures" / "mode-screen.xml"
+    tree = ElementTree.parse(dump).getroot()
+    node = ui_tap.find_node(tree, node_id="id/btnStartApp")
+    assert node.get("text") == "البدء في التطبيق"
+    assert node.get("clickable") == "true"
