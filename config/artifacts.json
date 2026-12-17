@@ -6,6 +6,17 @@
   "architecture": "universal",
   "artifacts": [
     {
+      "file": "TahweelPro-80.30.apk",
+      "release": "v80.30",
+      "sha256": "329b1f8cf0ff699eb67243378fdf9bd0f31bc0501f6736169f478acafc113ed3",
+      "size": 5252873,
+      "versionName": "78.6",
+      "versionCode": "78",
+      "signed": true,
+      "signer": "2170388c94bf6c0d1a9281ea7d0713fd1ef3d88c2f492f82d89495a6c2687ef1",
+      "zipaligned": true
+    },
+    {
       "file": "TahweelPro-80.29.apk",
       "release": "v80.29",
       "sha256": "afb5e4a90916b9f91f5b80a238088ab9406aa08b41159ca3b686b46929fc84b6",
