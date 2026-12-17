@@ -272,6 +272,8 @@ def test_smoke_test_checks_more_than_install_success(root):
     assert "screencap" in script, "no screenshot is taken for a human to look at"
     assert "tap_node" in script, "nothing taps, so a frozen UI passes as healthy"
     assert "produced no response" in script, "the tap result is never checked"
+    assert "mode card:" in script, "the fork outcome is not reported"
+    assert "input is not reaching the app" in script, "input delivery is never proven"
     assert "after-welcome" in script, "the walk assumes a welcome screen that only first-run sees"
     assert "START u0" in script, "a tap that navigates away and back looks like no response"
     assert "logcat -c" in script, "the transitions cannot be attributed to the tap without a clear"
