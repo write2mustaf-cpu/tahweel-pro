@@ -106,6 +106,8 @@ jobs:
           TAG: ${{ steps.release.outputs.tag }}
           PID: ${{ steps.boot.outputs.pid }}
           LAUNCHER: ${{ steps.boot.outputs.launcher }}
+          MODE: ${{ steps.boot.outputs.mode_outcome }}
+          INPUT: ${{ steps.boot.outputs.input }}
         run: |
           set -euo pipefail
           {
@@ -120,6 +122,8 @@ jobs:
             echo "| Process after 20s | running, pid ${PID:-unknown} |"
             echo "| Crash buffer | clean |"
             echo "| Window focus | the app holds it |"
+            echo "| Mode card | ${MODE:-not walked} |"
+            echo "| Input | ${INPUT:-unknown} |"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Open or update the failure issue

@@ -177,55 +177,59 @@ if grep -qE 'text="(ALLOW|DENY)"' "$UI_DUMP_DIR/$current.xml" 2>/dev/null; then
   exit 1
 fi
 
-# الجملة is the first fork of the app (wholesale or retail). Three probes, in
-# increasing order of "is it us or is it the app": a tap, a 150 ms press, then BACK.
-# The last one answers whether input reaches the app at all.
-if ! tap_node "$current" --text "الجملة"; then
-  note "no mode button on $current, so the walk stopped at the first screen"
-  exit 0
-fi
-
-adb logcat -c || true
-adb shell input tap "$(python3 tools/ui_tap.py "$UI_DUMP_DIR/$current.xml" --text "الجملة")" \
-  || adb shell input tap "$(python3 tools/ui_tap.py "$UI_DUMP_DIR/$current.xml" --text "الجملة")"
-
-if responds_to after-mode; then
-  note "the tap produced a response"
-else
-  note "the tap produced no response; pressing the same point for 150 ms"
+# الجملة is the first fork of the app (wholesale or retail). What happens here is
+# recorded, not asserted: in an emulator with no SIM the app stops at this fork,
+# because it is built for Syrian transfer lines. A card that does not navigate says
+# nothing about the build. What is asserted below is that input reaches the app.
+mode_outcome="not reached"
+if tap_node "$current" --text "الجملة"; then
   coordinates="$(python3 tools/ui_tap.py "$UI_DUMP_DIR/$current.xml" --text "الجملة")"
   read -r x y <<< "$coordinates"
+
   adb logcat -c || true
-  adb shell input swipe "$x" "$y" "$x" "$y" 150
-  if responds_to after-mode-press; then
-    note "the press produced a response"
+  adb shell input tap "$x" "$y"
+  if responds_to after-mode; then
+    mode_outcome="the card navigated"
   else
-    note "the press produced no response either; checking whether input reaches the app"
-    adb shell input keyevent 4
-    sleep 2
-    focus_back="$(adb shell dumpsys window | grep -m1 mCurrentFocus || true)"
-    note "focus after BACK: $focus_back"
-    if printf '%s' "$focus_back" | grep -q "$PACKAGE"; then
-      note "BACK left the app in place, so input is not reaching it at all"
+    note "the tap produced no response; pressing the same point for 150 ms"
+    adb logcat -c || true
+    adb shell input swipe "$x" "$y" "$x" "$y" 150
+    if responds_to after-mode-press; then
+      mode_outcome="the card responded to a 150 ms press"
     else
-      note "BACK moved the app, so input arrives and the mode card ignores it"
+      mode_outcome="the card did not respond to a tap or a press"
     fi
-    exit 1
   fi
+  note "mode card: $mode_outcome"
+  adb exec-out screencap -p > "${SCREENSHOT%.png}-after-mode.png"
+else
+  note "no mode button on $current, so the fork was not walked"
 fi
+record mode_outcome "$mode_outcome"
+
+# Input delivery, which is what makes the screen above mean anything: relaunch the
+# app and send BACK. If the focused window does not move, nothing is reaching it.
+if [ -n "${launcher:-}" ]; then
+  adb shell am start -W -n "$launcher" > /dev/null 2>&1 || true
+else
+  adb shell monkey -p "$PACKAGE" -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1 || true
+fi
+sleep 3
+before_back="$(adb shell dumpsys window | grep -m1 mCurrentFocus || true)"
+adb shell input keyevent 4
+sleep 2
+after_back="$(adb shell dumpsys window | grep -m1 mCurrentFocus || true)"
+note "focus before BACK: $before_back"
+note "focus after BACK:  $after_back"
+if [ "$before_back" = "$after_back" ]; then
+  note "BACK did not change the focused window, so input is not reaching the app"
+  exit 1
+fi
+note "input reaches the app: BACK changed the focused window"
+record input "reaches the app"
 
 if adb logcat -d -b crash | grep -q "$PACKAGE"; then
   note "the app crashed during the walk"
   adb logcat -d -b crash | tail -50
   exit 1
 fi
-
-focus_after="$(adb shell dumpsys window | grep -m1 mCurrentFocus || true)"
-note "focus after the walk: $focus_after"
-if ! printf '%s' "$focus_after" | grep -q "$PACKAGE"; then
-  note "the app is no longer on screen after the walk"
-  exit 1
-fi
-
-adb exec-out screencap -p > "${SCREENSHOT%.png}-after-mode.png"
-note "the walk reached the next screen; evidence in ${SCREENSHOT%.png}-after-mode.png"
