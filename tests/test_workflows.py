@@ -273,5 +273,7 @@ def test_smoke_test_checks_more_than_install_success(root):
     assert "tap_node" in script, "nothing taps, so a frozen UI passes as healthy"
     assert "did not respond" in script, "the tap result is never checked"
     assert "after-welcome" in script, "the walk assumes a welcome screen that only first-run sees"
+    assert "START u0" in script, "a tap that navigates away and back looks like no response"
+    assert "logcat -c" in script, "the transitions cannot be attributed to the tap without a clear"
     assert "pm grant" in script, "a permission dialog would stop the walk at the first screen"
     assert "ALLOW|DENY" in script, "a dialog left in the way is not reported"

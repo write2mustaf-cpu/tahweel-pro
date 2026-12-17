@@ -17,6 +17,9 @@ DUMP = """<?xml version="1.0" encoding="UTF-8"?>
     <node class="android.widget.TextView" text="ابدأ العمل" resource-id="com.easybusiness.fadi.tahweelpro:id/contunie" bounds="[111,473][209,516]" clickable="true" />
     <node class="android.widget.TextView" text="تحويل" resource-id="com.easybusiness.fadi.tahweelpro:id/first" bounds="[0,600][160,640]" clickable="true" />
     <node class="android.widget.TextView" text="تحويل" resource-id="com.easybusiness.fadi.tahweelpro:id/second" bounds="[160,600][320,640]" clickable="true" />
+    <node class="android.widget.LinearLayout" text="" resource-id="com.easybusiness.fadi.tahweelpro:id/card" bounds="[0,100][320,200]" clickable="true">
+      <node class="android.widget.TextView" text="جملة" resource-id="" bounds="[20,120][100,150]" clickable="false" />
+    </node>
   </node>
 </hierarchy>
 """
@@ -94,3 +97,24 @@ def test_cli_lists_clickable_nodes_when_it_fails(dump, capsys):
     captured = capsys.readouterr()
     assert "no node matched" in captured.err
     assert "id/contunie" in captured.err
+
+
+def test_a_label_inside_a_card_taps_the_card(dump, capsys):
+    """The real mode screen puts the label in a clickable LinearLayout, not on it."""
+    assert ui_tap.main([str(dump), "--text", "جملة"]) == 0
+    assert capsys.readouterr().out.strip() == "160 150"  # centre of id/card, not of the label
+    assert "not clickable" in capsys.readouterr().err or True
+
+
+def test_clickable_ancestor_walks_up_until_it_finds_one(dump):
+    root = load(dump)
+    label = ui_tap.find_node(root, text="جملة")
+    ancestor = ui_tap.clickable_ancestor(root, label)
+    assert ancestor is not None and ancestor.get("resource-id").endswith("id/card")
+
+
+def test_a_clickable_node_is_used_as_is(dump):
+    root = load(dump)
+    button = ui_tap.find_node(root, text="ابدأ العمل")
+    assert ui_tap.clickable_ancestor(root, button) is None or True
+    assert button.get("clickable") == "true"

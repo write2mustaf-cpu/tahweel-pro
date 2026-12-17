@@ -145,14 +145,43 @@ fi
 
 # الجملة is the first fork of the app (wholesale or retail). Tapping it must change
 # what is on screen; a tap that changes nothing is a frozen UI.
+# The buffers are cleared right before the tap so anything found afterwards is
+# caused by it: an activity start proves the click handler ran even when the app
+# comes straight back to the same screen.
+adb logcat -c || true
+
 if tap_node "$current" --text "الجملة"; then
-  sleep 6
+  sleep 1
+  dump_ui after-mode-1s
+  sleep 4
   dump_ui after-mode
-  if diff <(visible_texts "$UI_DUMP_DIR/$current.xml") \
-    <(visible_texts "$UI_DUMP_DIR/after-mode.xml") > /dev/null; then
-    note "the screen did not change after the tap, so the UI did not respond"
+
+  transitions="$(adb logcat -d | grep -E 'START u0|Displayed' | grep -F "$PACKAGE" | tail -5 || true)"
+  note "activity transitions after the tap: ${transitions:-none}"
+
+  if adb logcat -d -b crash | grep -q "$PACKAGE"; then
+    note "the app crashed during the tap"
+    adb logcat -d -b crash | tail -50
     exit 1
   fi
+
+  responded=0
+  if ! diff <(visible_texts "$UI_DUMP_DIR/$current.xml") \
+    <(visible_texts "$UI_DUMP_DIR/after-mode-1s.xml") > /dev/null; then
+    responded=1
+  fi
+  if ! diff <(visible_texts "$UI_DUMP_DIR/$current.xml") \
+    <(visible_texts "$UI_DUMP_DIR/after-mode.xml") > /dev/null; then
+    responded=1
+  fi
+  if [ -n "$transitions" ]; then
+    responded=1
+  fi
+  if [ "$responded" -eq 0 ]; then
+    note "the tap changed neither the screen nor the activity stack, so the UI did not respond"
+    exit 1
+  fi
+
   focus_after="$(adb shell dumpsys window | grep -m1 mCurrentFocus || true)"
   note "focus after the tap: $focus_after"
   if ! printf '%s' "$focus_after" | grep -q "$PACKAGE"; then
