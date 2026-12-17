@@ -74,6 +74,7 @@
 
     move-result-object v1
 
+    :try_start_0
     iget-object v2, p0, Lcom/easybusiness/fadi/tahweelpro/premium/transfer_scheduled/TransferNumberManager;->gson:Lcom/google/gson/d;
 
     invoke-virtual {v2, v0, v1}, Lcom/google/gson/d;->i(Ljava/lang/String;Ljava/lang/reflect/Type;)Ljava/lang/Object;
@@ -81,10 +82,15 @@
     move-result-object v0
 
     check-cast v0, Ljava/util/List;
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
     if-eqz v0, :cond_0
 
     goto :goto_0
+
+    :catch_0
+    const/4 v0, 0x0
 
     :cond_0
     new-instance v0, Ljava/util/ArrayList;
@@ -186,7 +192,7 @@
 
     move-result-object v2
 
-    invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-static {v2, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v2
 
@@ -266,7 +272,7 @@
 
     move-result-object v3
 
-    invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-static {v2, v3}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v2
 
