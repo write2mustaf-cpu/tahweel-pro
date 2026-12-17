@@ -91,8 +91,7 @@
 
     if-nez p2, :cond_0
 
-    invoke-static {p1}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
-
+    invoke-static {p1}, Lcom/easybusiness/fadi/tahweelpro/q;->z1(Ljava/lang/String;)D
     move-result-wide p1
 
     sget-object p3, Ljava/util/Locale;->US:Ljava/util/Locale;

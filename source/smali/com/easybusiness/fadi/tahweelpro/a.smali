@@ -443,8 +443,7 @@
 
     move-result-object p0
 
-    invoke-static {p0}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
-
+    invoke-static {p0}, Lcom/easybusiness/fadi/tahweelpro/q;->z1(Ljava/lang/String;)D
     move-result-wide v0
 
     const-wide v2, 0x406f400000000000L    # 250.0

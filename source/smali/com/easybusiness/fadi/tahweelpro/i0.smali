@@ -222,8 +222,7 @@
 
     move-result-object v1
 
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(Ljava/lang/String;)Ljava/lang/Integer;
-
+    invoke-static {v1}, Lcom/easybusiness/fadi/tahweelpro/q;->z3(Ljava/lang/String;)Ljava/lang/Integer;
     move-result-object v1
 
     iput-object v1, v0, Lcom/easybusiness/fadi/tahweelpro/f;->d:Ljava/lang/Integer;

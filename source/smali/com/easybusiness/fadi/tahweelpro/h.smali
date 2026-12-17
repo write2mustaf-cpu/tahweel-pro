@@ -162,8 +162,7 @@
 
     move-result-object v1
 
-    invoke-static {v1}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
-
+    invoke-static {v1}, Lcom/easybusiness/fadi/tahweelpro/q;->z1(Ljava/lang/String;)D
     move-result-wide v1
 
     double-to-int v1, v1
