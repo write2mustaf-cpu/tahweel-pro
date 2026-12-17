@@ -297,17 +297,27 @@ independent.
 `org.opencontainers.image.licenses=LicenseRef-Proprietary`; publishing it grants no right
 beyond what [LICENSE](LICENSE) allows.
 
-**Making it public:** a package pushed by the workflow is private by default, so an anonymous
-`docker pull` is refused. Open the package page and use
+**It is public:** pulling needs no login and no GitHub account:
+
+```bash
+docker pull ghcr.io/write2mustaf-cpu/tahweel-pro:80.33   # no authentication
+```
+
+**Pin the digest:** a tag can move, a digest cannot. Use it when the bytes you get must be the
+same every time:
+
+```bash
+docker pull ghcr.io/write2mustaf-cpu/tahweel-pro@sha256:cd67cc5f6ead6cfc38b00cd3fb844cb4e573f9a5cb8091f11368346b30078618
+```
+
+**If you fork the repository:** a package pushed by the workflow starts private, so an
+anonymous `docker pull` is refused. Open the package page and use
 **Package settings → Danger Zone → Change visibility → Public**, or run this with a classic
 personal access token that holds `write:packages`:
 
 ```bash
 gh api --method PATCH /user/packages/container/tahweel-pro -f visibility=public
 ```
-
-After that `docker pull` works without logging in, and the package is listed in the
-repository sidebar.
 
 **Tags:** `latest`, the version (`80.33`, `80.32`…) and `sha-<short commit>`. A published tag
 is never overwritten: the workflow checks for it and stops when it already exists.

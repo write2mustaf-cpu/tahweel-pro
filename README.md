@@ -303,16 +303,27 @@ docker run --rm --entrypoint sha256sum \
 `org.opencontainers.image.licenses=LicenseRef-Proprietary`، والنشر هنا لا يمنح أي حق
 استخدام خارج ما يسمح به [LICENSE](LICENSE).
 
-**جعل الحزمة عامة:** الحزمة المنشورة من سير العمل خاصة افتراضيًا، فيرفض `docker pull`
-المجهول الوصول إليها. لتصبح عامة افتح صفحة الحزمة ثم
-**Package settings → Danger Zone → Change visibility → Public**، أو نفّذ الأمر التالي بمفتاح
-شخصي (classic) يحمل الصلاحية `write:packages`:
+**الحزمة عامة:** السحب يعمل بلا تسجيل دخول، ولا يحتاج القارئ إلى حساب GitHub:
+
+```bash
+docker pull ghcr.io/write2mustaf-cpu/tahweel-pro:80.33   # بلا أي مصادقة
+```
+
+**تثبيت بالبصمة:** الوسم يمكن أن ينتقل، أما البصمة فلا. استخدمها حين تحتاج أن يكون الملف
+الذي تنزّله هو نفسه في كل مرة:
+
+```bash
+docker pull ghcr.io/write2mustaf-cpu/tahweel-pro@sha256:cd67cc5f6ead6cfc38b00cd3fb844cb4e573f9a5cb8091f11368346b30078618
+```
+
+**إن نسخت المستودع:** الحزمة التي ينشرها سير العمل تبدأ خاصة، فيرفض `docker pull` المجهول
+الوصول إليها. لتصبح عامة افتح صفحة الحزمة ثم
+**Package settings → Danger Zone → Change visibility → Public**، أو نفّذ بمفتاح شخصي
+(classic) يحمل `write:packages`:
 
 ```bash
 gh api --method PATCH /user/packages/container/tahweel-pro -f visibility=public
 ```
-
-بعد ذلك يعمل `docker pull` بلا تسجيل دخول، ويظهر رابط الحزمة في الشريط الجانبي للمستودع.
 
 **الوسوم المتاحة:** `latest` ورقم الإصدار (`80.33`، `80.32`…) و`sha-<اختصار الالتزام>`.
 لا يُستبدل وسم سبق نشره: السير يفحص وجوده ويتوقف إن وُجد.
