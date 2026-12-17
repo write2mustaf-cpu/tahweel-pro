@@ -1,0 +1,201 @@
+name: Publish package
+
+# Publishes the release APK as a container image on GitHub Packages (GHCR).
+#
+# An Android application has no jar, aar or npm module to publish, and GitHub
+# Packages has no APK registry, so the image is the package: it carries the
+# signed APK with its checksum and provenance, and the tag names the release.
+#
+# Nothing is pushed unless the structure checks, the test suite, the lint gate,
+# the build and the APK verification all pass first.
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish (for example v80.31). Leave empty to use the latest release."
+        required: false
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: package-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: tahweel-pro
+
+jobs:
+  publish:
+    name: Build, test, verify and push the image
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Resolve the release tag
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [ -n "${INPUT_TAG:-}" ]; then
+            TAG="$INPUT_TAG"
+          elif [[ "$REF_NAME" == v* ]]; then
+            TAG="$REF_NAME"
+          else
+            TAG="$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)"
+          fi
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+$ ]]; then
+            echo "unexpected release tag: $TAG (expected v<major>.<minor>)" >&2
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.release.outputs.tag }}
+          fetch-depth: 0
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android SDK packages
+        run: |
+          set -euo pipefail
+          export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -maxdepth 3 -type f -name sdkmanager | sort -V | tail -1)"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --install "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Install Python dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Structure, tests and lint
+        run: tools/gradle_retry.sh check --no-daemon --stacktrace
+
+      - name: Build and verify the APK from source
+        run: tools/gradle_retry.sh assembleRelease verifyRelease --no-daemon --stacktrace
+
+      - name: Stage the image context
+        id: stage
+        run: |
+          set -euo pipefail
+          bash tools/stage_image_context.sh build/apk/TahweelPro-78.6.apk
+          echo "sha256=$(awk '{print $1}' build/image/SHA256SUMS.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Smoke-test the image on this runner
+        run: |
+          set -euo pipefail
+          docker build \
+            --build-arg VERSION="${{ steps.release.outputs.version }}" \
+            --build-arg REVISION="$(git rev-parse HEAD)" \
+            --build-arg SOURCE="${{ github.server_url }}/${{ github.repository }}" \
+            --tag package-smoke-test \
+            --file docker/Dockerfile build/image
+          docker run --rm package-smoke-test > /tmp/extracted.apk
+          echo "${{ steps.stage.outputs.sha256 }}  /tmp/extracted.apk" | sha256sum -c -
+          docker run --rm --entrypoint sha256sum package-smoke-test -c SHA256SUMS.txt
+
+      - name: Log in to the container registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Look for an existing package version
+        id: existing
+        env:
+          IMAGE: ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}
+        run: |
+          set -euo pipefail
+          image="$(echo "$IMAGE" | tr '[:upper:]' '[:lower:]')"
+          if docker buildx imagetools inspect "$image:${{ steps.release.outputs.version }}" > /dev/null 2>&1; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::$image:${{ steps.release.outputs.version }} is already published; leaving it untouched."
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Image metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=raw,value=${{ steps.release.outputs.version }}
+            type=raw,value=latest
+            type=sha,prefix=sha-,format=short
+          labels: |
+            org.opencontainers.image.title=Tahweel Pro
+            org.opencontainers.image.version=${{ steps.release.outputs.version }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.licenses=LicenseRef-Proprietary
+
+      - name: Push the image for amd64 and arm64
+        if: steps.existing.outputs.present != 'true'
+        uses: docker/build-push-action@v6
+        with:
+          context: build/image
+          file: docker/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            VERSION=${{ steps.release.outputs.version }}
+            REVISION=${{ github.sha }}
+            SOURCE=${{ github.server_url }}/${{ github.repository }}
+            CREATED=${{ fromJSON(steps.meta.outputs.json).labels['org.opencontainers.image.created'] }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          provenance: true
+          sbom: true
+
+      - name: Report the published package
+        if: steps.existing.outputs.present != 'true'
+        env:
+          IMAGE: ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}
+        run: |
+          set -euo pipefail
+          image="$(echo "$IMAGE" | tr '[:upper:]' '[:lower:]')"
+          {
+            echo "## Package published"
+            echo ""
+            echo "| Field | Value |"
+            echo "|---|---|"
+            echo "| Image | \`$image:${{ steps.release.outputs.version }}\` |"
+            echo "| Platforms | linux/amd64, linux/arm64 |"
+            echo "| APK sha256 | \`${{ steps.stage.outputs.sha256 }}\` |"
+            echo "| Revision | \`${{ github.sha }}\` |"
+            echo ""
+            echo "Packages page: ${{ github.server_url }}/${{ github.repository_owner }}?tab=packages"
+          } >> "$GITHUB_STEP_SUMMARY"
+          docker buildx imagetools inspect "$image:${{ steps.release.outputs.version }}" >> "$GITHUB_STEP_SUMMARY"

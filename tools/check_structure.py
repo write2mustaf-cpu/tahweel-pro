@@ -41,6 +41,8 @@ REQUIRED_FILES = [
     "assets/branding/logo.png",
     "assets/branding/social-preview.png",
     "config/lint-baseline.xml",
+    "docker/Dockerfile",
+    "tools/stage_image_context.sh",
 ]
 
 DOC_SECTIONS = [
@@ -71,6 +73,7 @@ WORKFLOWS = [
     "android-lint.yml",
     "code-quality.yml",
     "release.yml",
+    "publish-package.yml",
 ]
 
 BADGES = {

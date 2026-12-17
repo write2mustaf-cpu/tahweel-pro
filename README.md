@@ -54,6 +54,7 @@
 | 4 | [التثبيت](#install) | خطوات التثبيت على الهاتف |
 | 5 | [المتطلبات](#requirements) | إصدار أندرويد والأذونات والمساحة |
 | 6 | [التنزيل](#download) | أحدث APK وجدول كل الإصدارات والبصمات |
+| 6.1 | [الحزمة على GitHub Packages](#package) | تنزيل APK عبر صورة حاوية والتحقق منها |
 | 7 | [الشيفرة المصدرية](#source) | ماذا يوجد داخل المستودع وكيف يُبنى التطبيق |
 | 8 | [البناء](#build) | أوامر Gradle والتحقق الآلي |
 | 9 | [الأسئلة الشائعة](#faq) | أجوبة الأسئلة المتكررة |
@@ -250,6 +251,58 @@ Get-FileHash .\TahweelPro-80.31.apk -Algorithm SHA256
 
 يجب أن تطابق الناتج البصمة أعلاه. البصمات الكاملة لكل إصدار في [docs/06-download.md](docs/06-download.md).
 لا يُنشر أي ملف قبل أن ينجح `./gradlew verifyRelease` على البناء.
+
+<a id="package"></a>
+
+## 6.1 الحزمة على GitHub Packages
+
+إلى جانب ملف APK في صفحة الإصدارات، يُنشر التطبيق كصورة حاوية على GitHub Packages (GHCR).
+التطبيق ليس مكتبة، فلا يوجد jar أو aar أو وحدة npm يمكن استهلاكها، وصور الحاويات هي نوع
+الحزمة الوحيد في GitHub Packages الذي يحمل الملف الذي يثبّته المستخدم فعلًا. الصورة تحتوي على
+APK الموقّع مع بصمته وبيانات مصدره، وتُبنى من نفس الشيفرة عند كل وسم إصدار.
+
+**التشغيل المباشر** — يكتب APK إلى الخرج القياسي، فيُحفظ على الجهاز:
+
+```bash
+docker run --rm ghcr.io/write2mustaf-cpu/tahweel-pro:latest > TahweelPro.apk
+sha256sum TahweelPro.apk
+```
+
+**نسخة محددة** — استخدم رقم الإصدار بدل `latest` كي لا يتغيّر ما تنزّله لاحقًا:
+
+```bash
+docker run --rm ghcr.io/write2mustaf-cpu/tahweel-pro:80.32 > TahweelPro.apk
+```
+
+**بلا تشغيل حاوية** — استخرج الملفات من الصورة:
+
+```bash
+docker create --name tahweel ghcr.io/write2mustaf-cpu/tahweel-pro:80.32
+docker cp tahweel:/app/TahweelPro.apk .
+docker cp tahweel:/app/SHA256SUMS.txt .
+docker rm tahweel
+sha256sum -c SHA256SUMS.txt
+```
+
+**التحقق من الحزمة نفسها** — الصورة تتحقق من بصمة محتواها عند بنائها، ويمكنك إعادة التحقق:
+
+```bash
+docker run --rm --entrypoint sha256sum \
+  ghcr.io/write2mustaf-cpu/tahweel-pro:80.32 -c SHA256SUMS.txt
+```
+
+**على معماريتين** — الصورة منشورة لـ`linux/amd64` و`linux/arm64`، فيعمل الأمر نفسه على
+حاسوب Intel أو Apple Silicon أو خادم ARM. ملف APK نفسه لا يعتمد على معمارية الحاسوب.
+
+**ما داخل الصورة:** `/app/TahweelPro.apk` و`/app/SHA256SUMS.txt` و`/app/BUILD-INFO.txt`
+و`/app/LICENSE`. الصورة مبنية على `alpine` وتعمل بمستخدم غير جذري (`65534`).
+
+**الترخيص:** التطبيق ترخيص خاص، وجميع الحقوق محفوظة. الحزمة تحمل الترخيص في
+`org.opencontainers.image.licenses=LicenseRef-Proprietary`، والنشر هنا لا يمنح أي حق
+استخدام خارج ما يسمح به [LICENSE](LICENSE).
+
+**الوسوم المتاحة:** `latest` ورقم الإصدار (`80.32`، `80.31`…) و`sha-<اختصار الالتزام>`.
+لا يُستبدل وسم سبق نشره: السير يفحص وجوده ويتوقف إن وُجد.
 
 <a id="source"></a>
 
