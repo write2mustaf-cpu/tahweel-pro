@@ -77,7 +77,7 @@
 | اسم الحزمة | `com.easybusiness.fadi.tahweelpro` |
 | إصدار الشيفرة (versionName) | **78.6** |
 | رقم البناء (versionCode) | **78** |
-| أحدث إصدار منشور | [`v80.31`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest) |
+| أحدث إصدار منشور | [`v80.33`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest) |
 | أقل إصدار أندرويد | Android 5.0 (API 21) |
 | إصدار الهدف | Android 10 (API 29) |
 | الحجم | 4.97 MiB |
@@ -157,7 +157,7 @@
 
 ## 4. التثبيت
 
-1. نزّل ملف `TahweelPro-80.31.apk` من [أحدث إصدار](https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest).
+1. نزّل ملف `TahweelPro-80.33.apk` من [أحدث إصدار](https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest).
 2. تحقّق من البصمة `SHA-256` المذكورة في [قسم التنزيل](#download) أو في `SHA256SUMS` المرفق بالإصدار.
 3. افتح الملف على الهاتف، وإذا ظهر تحذير فاسمح بـ«تثبيت التطبيقات من مصادر غير معروفة» لهذا المصدر فقط.
 4. ثبّت التطبيق ثم افتحه، وامنح الأذونات التي يطلبها عند أول استخدام لكل قسم.
@@ -200,17 +200,17 @@
 
 <p align="center">
   <a href="https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest">
-    <img src="https://img.shields.io/badge/%D8%A3%D8%AD%D8%AF%D8%AB%20%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-v80.31-0A9DC0?style=for-the-badge&logo=android&logoColor=white" alt="أحدث إصدار v80.31">
+    <img src="https://img.shields.io/badge/%D8%A3%D8%AD%D8%AF%D8%AB%20%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-v80.33-0A9DC0?style=for-the-badge&logo=android&logoColor=white" alt="أحدث إصدار v80.33">
   </a>
 </p>
 
-**أحدث إصدار: `v80.31`**
+**أحدث إصدار: `v80.33`**
 
 | البند | القيمة |
 |---|---|
-| اسم الملف | `TahweelPro-80.31.apk` |
+| اسم الملف | `TahweelPro-80.33.apk` |
 | الحجم | 5,252,873 بايت (5.01 MiB) |
-| SHA-256 | `f15b0585d190fa8c88f36d2439dfd40b2f0232da4212ebd55ca0549f9cd225fe` |
+| SHA-256 | `4cc37702ce2b67867796a864989779adc311620125c3bf35c664dc0aa4e9f1d0` |
 | التوقيع | مُوقّع ومُتحقّق منه (APK Signature Scheme v1 + v2 + v3) |
 | المعمارية | Universal — لا توجد مكتبات أصلية |
 | versionName / versionCode | 78.6 / 78 |
@@ -222,6 +222,8 @@
 
 | الإصدار | التاريخ | الحجم | SHA-256 (أول 16 حرفًا) | التنزيل |
 |---|---|---|---|---|
+| `v80.33` | 2026-12-17 | 5,252,873 | `4cc37702ce2b6786` | [تنزيل](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.33/TahweelPro-80.33.apk) |
+| `v80.32` | 2026-12-16 | 5,252,873 | `e17476f9c7ff30b2` | [تنزيل](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.32/TahweelPro-80.32.apk) |
 | `v80.31` | 2026-12-16 | 5,252,873 | `f15b0585d190fa8c` | [تنزيل](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.31/TahweelPro-80.31.apk) |
 | `v80.30` | 2026-12-16 | 5,252,873 | `329b1f8cf0ff699e` | [تنزيل](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.30/TahweelPro-80.30.apk) |
 | `v80.29` | 2026-12-16 | 5,252,873 | `afb5e4a90916b9f9` | [تنزيل](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.29/TahweelPro-80.29.apk) |
@@ -244,9 +246,9 @@
 
 ```bash
 # Linux / macOS
-sha256sum TahweelPro-80.31.apk
+sha256sum TahweelPro-80.33.apk
 # Windows PowerShell
-Get-FileHash .\TahweelPro-80.31.apk -Algorithm SHA256
+Get-FileHash .\TahweelPro-80.33.apk -Algorithm SHA256
 ```
 
 يجب أن تطابق الناتج البصمة أعلاه. البصمات الكاملة لكل إصدار في [docs/06-download.md](docs/06-download.md).
@@ -271,13 +273,13 @@ sha256sum TahweelPro.apk
 **نسخة محددة** — استخدم رقم الإصدار بدل `latest` كي لا يتغيّر ما تنزّله لاحقًا:
 
 ```bash
-docker run --rm ghcr.io/write2mustaf-cpu/tahweel-pro:80.32 > TahweelPro.apk
+docker run --rm ghcr.io/write2mustaf-cpu/tahweel-pro:80.33 > TahweelPro.apk
 ```
 
 **بلا تشغيل حاوية** — استخرج الملفات من الصورة:
 
 ```bash
-docker create --name tahweel ghcr.io/write2mustaf-cpu/tahweel-pro:80.32
+docker create --name tahweel ghcr.io/write2mustaf-cpu/tahweel-pro:80.33
 docker cp tahweel:/app/TahweelPro.apk .
 docker cp tahweel:/app/SHA256SUMS.txt .
 docker rm tahweel
@@ -288,7 +290,7 @@ sha256sum -c SHA256SUMS.txt
 
 ```bash
 docker run --rm --entrypoint sha256sum \
-  ghcr.io/write2mustaf-cpu/tahweel-pro:80.32 -c SHA256SUMS.txt
+  ghcr.io/write2mustaf-cpu/tahweel-pro:80.33 -c SHA256SUMS.txt
 ```
 
 **على معماريتين** — الصورة منشورة لـ`linux/amd64` و`linux/arm64`، فيعمل الأمر نفسه على
@@ -301,7 +303,7 @@ docker run --rm --entrypoint sha256sum \
 `org.opencontainers.image.licenses=LicenseRef-Proprietary`، والنشر هنا لا يمنح أي حق
 استخدام خارج ما يسمح به [LICENSE](LICENSE).
 
-**الوسوم المتاحة:** `latest` ورقم الإصدار (`80.32`، `80.31`…) و`sha-<اختصار الالتزام>`.
+**الوسوم المتاحة:** `latest` ورقم الإصدار (`80.33`، `80.32`…) و`sha-<اختصار الالتزام>`.
 لا يُستبدل وسم سبق نشره: السير يفحص وجوده ويتوقف إن وُجد.
 
 <a id="source"></a>
