@@ -273,6 +273,8 @@ def test_smoke_test_checks_more_than_install_success(root):
     assert "tap_node" in script, "nothing taps, so a frozen UI passes as healthy"
     assert "produced no response" in script, "the tap result is never checked"
     assert "mode card:" in script, "the fork outcome is not reported"
+    assert "is not rendering" in script, "a blank window would pass every other check"
+    assert "id/btnStartApp" in script, "the walk stops at the fork without saying so"
     assert "input is not reaching the app" in script, "input delivery is never proven"
     assert "after-welcome" in script, "the walk assumes a welcome screen that only first-run sees"
     assert "START u0" in script, "a tap that navigates away and back looks like no response"

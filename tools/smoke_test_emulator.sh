@@ -81,6 +81,13 @@ fi
 sleep "$SETTLE_SECONDS"
 dump_ui after-launch
 
+# A blank window and a focused window look the same to every check above, so the
+# first screen has to show one of the app's own labels.
+if ! grep -qE 'text="(ابدأ العمل|الجملة|المفرق)"' "$UI_DUMP_DIR/after-launch.xml" 2>/dev/null; then
+  note "the first screen shows none of the app's labels, so the app is not rendering"
+  exit 1
+fi
+
 pid="$(adb shell pidof "$PACKAGE" | tr -d '\r')"
 if [ -z "$pid" ]; then
   note "the app process is gone ${SETTLE_SECONDS}s after launch"
@@ -193,33 +200,36 @@ if ! dismiss_permission_dialogs; then
   exit 1
 fi
 
-# الجملة is the first fork of the app (wholesale or retail). What happens here is
-# recorded, not asserted: in an emulator with no SIM the app stops at this fork,
-# because it is built for Syrian transfer lines. A card that does not navigate says
-# nothing about the build. What is asserted below is that input reaches the app.
-mode_outcome="not reached"
-if tap_node "$current" --text "الجملة"; then
-  coordinates="$(python3 tools/ui_tap.py "$UI_DUMP_DIR/$current.xml" --text "الجملة")"
-  read -r x y <<< "$coordinates"
+# The fork screen offers a mode card and a separate start button. Both are recorded
+# rather than asserted: the app is built for Syrian transfer lines and an emulator has
+# no SIM, so a screen that refuses to advance says nothing about the build. What is
+# asserted is that the fork was reached at all.
+if ! grep -q 'id/btnStartApp' "$UI_DUMP_DIR/$current.xml" 2>/dev/null; then
+  note "the screen after the prompts is not the fork (no id/btnStartApp), so the walk stops here"
+  exit 1
+fi
 
-  adb logcat -c || true
-  adb shell input tap "$x" "$y"
-  if responds_to after-mode; then
-    mode_outcome="the card navigated"
+mode_outcome="the fork screen was reached"
+if tap_node "$current" --text "الجملة"; then
+  sleep 1
+  dump_ui after-select
+  if changed_since "$current" after-select; then
+    mode_outcome="selecting a mode changed the screen"
   else
-    note "the tap produced no response; pressing the same point for 150 ms"
-    adb logcat -c || true
-    adb shell input swipe "$x" "$y" "$x" "$y" 150
-    if responds_to after-mode-press; then
-      mode_outcome="the card responded to a 150 ms press"
-    else
-      mode_outcome="the card did not respond to a tap or a press"
-    fi
+    mode_outcome="selecting a mode changed nothing visible"
   fi
   note "mode card: $mode_outcome"
-  adb exec-out screencap -p > "${SCREENSHOT%.png}-after-mode.png"
-else
-  note "no mode button on $current, so the fork was not walked"
+fi
+adb exec-out screencap -p > "${SCREENSHOT%.png}-after-mode.png"
+
+adb logcat -c || true
+if tap_node after-select --id id/btnStartApp; then
+  if responds_to after-start-app; then
+    note "the start button moved the app past the fork"
+    adb exec-out screencap -p > "${SCREENSHOT%.png}-after-start.png"
+  else
+    note "the start button produced no response; recorded, not asserted"
+  fi
 fi
 record mode_outcome "$mode_outcome"
 
