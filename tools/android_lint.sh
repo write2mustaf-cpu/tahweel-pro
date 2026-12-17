@@ -60,10 +60,21 @@ mkdir -p "$STAGE"
 cp -a "$ROOT/source/." "$STAGE/"
 # --classpath/--sources/--resources are only honoured when lint analyses a
 # single project, so the staged tree is passed as the project root itself.
-# --libraries resolves references without reporting findings inside the jar: the
-# jar is the app's own compiled dex, and linting it reported TrulyRandom against
-# pre-minSdk code that this app cannot even run on.
-PROJECT_ARGS=(--sources "$STAGE/smali" --resources "$STAGE/res" --libraries "$CLASSES")
+PROJECT_ARGS=(--sources "$STAGE/smali" --resources "$STAGE/res" --classpath "$CLASSES")
+
+# classes.jar is the prebuilt dex, passed only so lint can resolve app symbols.
+# --libraries would stop lint reporting on it but also makes it report that the
+# project has no class files, so the jar stays on --classpath and the one check
+# it triggers is scoped to the jar instead. TrulyRandom describes java.util.Random
+# on Android 4.3 and older, which minSdk 21 cannot run.
+cat > "$STAGE/lint.xml" <<'XML'
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <issue id="TrulyRandom">
+        <ignore path="classes.jar" />
+    </issue>
+</lint>
+XML
 
 rewrite_paths() {
   # Reports reference the staged copy; the baseline references the repository.

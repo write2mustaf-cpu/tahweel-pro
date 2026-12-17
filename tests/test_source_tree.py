@@ -439,7 +439,7 @@ def test_lint_gate_rejects_new_warnings(root):
     """
     script = (root / "tools" / "android_lint.sh").read_text(encoding="utf-8")
     assert "--fail-on-new" in script, "the lint job would pass with new warnings"
-    assert "--libraries" in script, "lint would report findings inside the prebuilt jar"
+    assert '"classes.jar"' in script, "the jar finding is not scoped to the jar"
 
     report = (root / "tools" / "lint_report.py").read_text(encoding="utf-8")
     assert "BOOKKEEPING_IDS" in report
