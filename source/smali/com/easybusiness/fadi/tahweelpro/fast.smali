@@ -1045,11 +1045,14 @@
 
     if-nez v1, :cond_1
 
+    :try_start_0
     iget-object v1, p0, Lcom/easybusiness/fadi/tahweelpro/fast;->T0:Landroid/bluetooth/BluetoothAdapter;
 
     invoke-virtual {v1, v0}, Landroid/bluetooth/BluetoothAdapter;->getRemoteDevice(Ljava/lang/String;)Landroid/bluetooth/BluetoothDevice;
 
     move-result-object v0
+    :try_end_0
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_0 .. :try_end_0} :catch_0
 
     iget-object v1, p0, Lcom/easybusiness/fadi/tahweelpro/fast;->f1:Lm0/a;
 
@@ -1057,6 +1060,7 @@
 
     invoke-virtual {v1, v0, v2}, Lm0/a;->j(Landroid/bluetooth/BluetoothDevice;Z)V
 
+    :catch_0
     :cond_1
     return-void
 .end method
@@ -3435,22 +3439,31 @@
 
     move-result-object p1
 
+    if-nez p1, :cond_1
+
+    return-void
+
+    :cond_1
     sget-object v0, Lm0/b;->b:Ljava/lang/String;
 
     invoke-virtual {p1, v0}, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 
+    :try_start_0
     iget-object v0, p0, Lcom/easybusiness/fadi/tahweelpro/fast;->T0:Landroid/bluetooth/BluetoothAdapter;
 
     invoke-virtual {v0, p1}, Landroid/bluetooth/BluetoothAdapter;->getRemoteDevice(Ljava/lang/String;)Landroid/bluetooth/BluetoothDevice;
 
     move-result-object p1
+    :try_end_0
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_0 .. :try_end_0} :catch_0
 
     iget-object v0, p0, Lcom/easybusiness/fadi/tahweelpro/fast;->f1:Lm0/a;
 
     invoke-virtual {v0, p1, p2}, Lm0/a;->j(Landroid/bluetooth/BluetoothDevice;Z)V
 
+    :catch_0
     return-void
 .end method
 

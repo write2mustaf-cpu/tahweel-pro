@@ -376,19 +376,56 @@ def test_services_guard_operator_replies(root):
     assert not unguarded, f"services parse unguarded text: {unguarded}"
 
 
-def _unguarded_parses(package: Path) -> list[str]:
-    """Numeric parses of a String that no try block covers.
+CATCH_DIRECTIVE = re.compile(r"\.catch\s+(L[\w/$]+;)\s+\{(:\w+) \.\. (:\w+)\}")
+
+
+def _try_ranges(lines: list[str]) -> list[tuple[int, int, str]]:
+    """Every `.catch` range in a file as (first line, last line, caught type).
 
     A `.catch` directive may appear before or after the instructions it covers,
     and labels are only unique inside a method, so each method is analysed as a
-    unit: labels first, then try ranges, then the calls.
+    unit: labels first, then the ranges it declares.
     """
+    ranges: list[tuple[int, int, str]] = []
+    start = None
+    for end, line in enumerate(lines):
+        if line.strip().startswith(".method"):
+            start = end
+        elif line.strip().startswith(".end method") and start is not None:
+            chunk = lines[start:end]
+            labels: dict[str, int] = {}
+            for offset, body in enumerate(chunk):
+                stripped = body.strip()
+                if stripped.startswith(":") and not stripped.startswith(":.catch"):
+                    labels.setdefault(stripped, start + offset)
+            ranges.extend(
+                (labels[m.group(2)], labels[m.group(3)], m.group(1))
+                for m in (CATCH_DIRECTIVE.search(body.strip()) for body in chunk)
+                if m and m.group(2) in labels and m.group(3) in labels
+            )
+            start = None
+    return ranges
+
+
+def _guarded_by(lines: list[str], needle: str, caught: set[str]) -> bool:
+    """True when every line holding `needle` sits inside a try block for `caught`."""
+    ranges = _try_ranges(lines)
+    hits = [index for index, line in enumerate(lines) if needle in line]
+    if not hits:
+        return False
+    return all(
+        any(low <= index <= high and kind in caught for low, high, kind in ranges)
+        for index in hits
+    )
+
+
+def _unguarded_parses(package: Path) -> list[str]:
+    """Numeric parses of a String that no try block covers."""
     call = re.compile(
         r"invoke-(?:static|virtual) \{[^}]*\}, "
         r"Ljava/lang/(?:Integer|Double|Long|Float);->"
         r"(?:parseInt|parseDouble|parseLong|parseFloat|valueOf)\(Ljava/lang/String;\)"
     )
-    catch = re.compile(r"\.catch\s+(L[\w/$]+;)\s+\{(:\w+) \.\. (:\w+)\}")
     guards = {
         "Ljava/lang/NumberFormatException;",
         "Ljava/lang/IllegalArgumentException;",
@@ -402,30 +439,13 @@ def _unguarded_parses(package: Path) -> list[str]:
         if path.name in ("q.smali", "USSDService.smali"):
             continue
         lines = path.read_text(encoding="utf-8").splitlines()
-        start = None
-        for end, line in enumerate(lines):
-            if line.strip().startswith(".method"):
-                start = end
-            elif line.strip().startswith(".end method") and start is not None:
-                chunk = lines[start:end]
-                labels: dict[str, int] = {}
-                for offset, body in enumerate(chunk):
-                    stripped = body.strip()
-                    if stripped.startswith(":") and not stripped.startswith(":.catch"):
-                        labels.setdefault(stripped, start + offset)
-                ranges = [
-                    (labels[m.group(2)], labels[m.group(3)], m.group(1))
-                    for m in (catch.search(body.strip()) for body in chunk)
-                    if m and m.group(2) in labels and m.group(3) in labels
-                ]
-                for offset, body in enumerate(chunk):
-                    if not call.search(body):
-                        continue
-                    index = start + offset
-                    if any(low <= index <= high and kind in guards for low, high, kind in ranges):
-                        continue
-                    unguarded.append(f"{path.relative_to(package)}:{index + 1}")
-                start = None
+        ranges = _try_ranges(lines)
+        for index, line in enumerate(lines):
+            if not call.search(line):
+                continue
+            if any(low <= index <= high and kind in guards for low, high, kind in ranges):
+                continue
+            unguarded.append(f"{path.relative_to(package)}:{index + 1}")
     return unguarded
 
 
@@ -450,6 +470,45 @@ def test_stored_numbers_are_parsed_through_the_safe_helpers(root):
         body = helpers.split(f".method public static {name}(")[1].split(".end method")[0]
         assert "NumberFormatException" in body, f"q.{name} does not guard its parse"
         assert "NullPointerException" in body, f"q.{name} does not guard a null argument"
+
+
+def test_persisted_transfer_numbers_are_read_defensively(root):
+    """The scheduled-transfer list is one JSON blob in SharedPreferences.
+
+    Gson throws on a malformed blob, and the cast to List throws when the blob is
+    a JSON object rather than an array, so a single corrupt entry crashed every
+    screen that listed the numbers: getCount, getNumbersSorted, addNumber,
+    deleteNumber and updateNumber all start from getAllNumbers.
+
+    Stored ids come back from the same blob, where a field can be absent, so the
+    id comparisons are null-safe rather than calling String.equals on the stored
+    value. The stored Bluetooth address is the same kind of persisted string:
+    getRemoteDevice throws unless it is a full aa:bb:cc:dd:ee:ff address.
+    """
+    package = root / "source" / "smali" / "com" / "easybusiness" / "fadi" / "tahweelpro"
+    manager = (
+        package / "premium" / "transfer_scheduled" / "TransferNumberManager.smali"
+    ).read_text(encoding="utf-8").splitlines()
+
+    assert _guarded_by(
+        manager,
+        "Lcom/google/gson/d;->i(Ljava/lang/String;Ljava/lang/reflect/Type;)Ljava/lang/Object;",
+        {"Ljava/lang/Exception;"},
+    ), "a malformed stored blob escapes getAllNumbers"
+    assert not any(
+        "Ljava/lang/String;->equals(Ljava/lang/Object;)Z" in line for line in manager
+    ), "an id comparison dereferences a stored id that may be null"
+    assert sum(
+        "Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z" in line
+        for line in manager
+    ) == 2, "both id comparisons must be null-safe"
+
+    activity = (package / "fast.smali").read_text(encoding="utf-8").splitlines()
+    assert _guarded_by(
+        activity,
+        "Landroid/bluetooth/BluetoothAdapter;->getRemoteDevice(Ljava/lang/String;)",
+        {"Ljava/lang/IllegalArgumentException;"},
+    ), "an unusable stored address reaches getRemoteDevice"
 
 
 def test_release_signing_is_pinned_and_checked(root):
