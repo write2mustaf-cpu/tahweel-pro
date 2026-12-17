@@ -369,11 +369,23 @@ pip install -r requirements-dev.txt
 
 Output: `build/apk/TahweelPro-78.6.apk` next to its `SHA256SUMS`.
 
-**CI:** every push to `main` runs four independent workflows — build, tests, lint and code quality. Tagging
-`v*` makes `release.yml` run every check, then publish `TahweelPro-<version>.apk` with
-`SHA256SUMS.txt` and `BUILD-INFO.txt`, and writes
-the release notes itself (size, hash, commit, verification steps). The
-developer-signed APK already on the release is never replaced.
+**CI:** every push to `main` runs four independent workflows; three more run on a schedule because they
+need time or network:
+
+| Workflow | When | What it proves |
+|---|---|---|
+| `build.yml` | every push | the source builds, signs, and the output matches the source |
+| `tests.yml` | every push | source, shipped file, documentation and template tests |
+| `android-lint.yml` | every push | zero lint errors and zero warnings |
+| `code-quality.yml` | every push | repository layout, YAML, ShellCheck, actionlint |
+| `smoke-test.yml` | weekly and on demand | the released app boots on an emulator, walks the first run, and answers input |
+| `release-audit.yml` | monthly and on demand | every published file matches the size and hash the documentation states |
+| `package-audit.yml` | weekly | the GHCR image carries the same file, same hash |
+
+Tagging `v*` makes `release.yml` run every check, then publish `TahweelPro-<version>.apk` with
+`SHA256SUMS.txt` and `BUILD-INFO.txt`, and writes the release notes itself (size, hash, commit,
+verification steps). The developer-signed APK already on the release is never replaced.
+`publish-package.yml` builds the GHCR image from that same published file.
 
 Every step and environment variable: [docs/08-build.md](docs/08-build.md).
 

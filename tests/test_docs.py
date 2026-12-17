@@ -191,3 +191,13 @@ def test_faq_backup_claim_matches_the_decoded_callback(root):
 
     finishes = callback.count("Landroid/app/Activity;->finish()V")
     assert finishes == 1, f"the callback calls finish() {finishes} times; the FAQ says only on success"
+
+
+def test_both_readmes_name_every_workflow(root):
+    """The CI paragraph went stale once; naming every workflow keeps it honest."""
+    workflows = sorted(path.name for path in (root / ".github" / "workflows").glob("*.yml"))
+    assert len(workflows) >= 7, "workflow files disappeared"
+    for readme in ("README.md", "README.en.md"):
+        text = (root / readme).read_text(encoding="utf-8")
+        missing = [name for name in workflows if name not in text]
+        assert not missing, f"{readme} does not mention: {missing}"

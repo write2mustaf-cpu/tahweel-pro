@@ -62,9 +62,24 @@ pip install -r requirements-dev.txt
 إن أعدت تسمية أي وظيفة (job) في سير عمل، غيّر اسمها هنا أيضًا: يوجد اختبار يقرأ أسماء الوظائف
 من ملفات السير ويقارنها بهذا الجدول، حتى لا يتحدث الاسم في مكان ويبقى قديمًا في مكان آخر.
 
-سيران آخران لا يعملان على كل Pull Request لأن وقتهما أطول: `Package audit` يتحقق أسبوعيًا من
-مطابقة الحزمة المنشورة لملف الإصدار، و`Smoke test` يثبّت الملف المنشور على محاكي أندرويد ويشغّله.
-كلاهما يقيس ما نُشر لا الشيفرة، ويُبلّغ عن فشله بـIssue موسوم ثم يغلقه عند أول نجاح.
+### فحوصات دورية لا تعمل على كل Pull Request
+
+وقتها أطول أو أنها تحتاج شبكة، لكنها تقيس ما نُشر لا الشيفرة:
+
+| السير | الملف | متى | ما يقيسه |
+|---|---|---|---|
+| Package audit | `.github/workflows/package-audit.yml` | أسبوعيًا | الحزمة على GHCR تحمل ملف الإصدار نفسه |
+| Smoke test | `.github/workflows/smoke-test.yml` | أسبوعيًا | الملف المنشور يفتح على محاكي ويمر بأول تجربة |
+| Release audit | `.github/workflows/release-audit.yml` | شهريًا | كل ملف في جدول التنزيل يطابق حجمه وبصمته |
+
+الثلاثة تقيس ما نُشر لا الشيفرة، ويُبلّغ `Package audit` و`Smoke test` عن فشلهما بـIssue موسوم
+ثم يغلقانه عند أول نجاح. ويمكن تشغيلها يدويًا قبل إصدار:
+
+```bash
+gh workflow run smoke-test.yml --ref main
+gh workflow run release-audit.yml --ref main
+gh workflow run package-audit.yml --ref main
+```
 
 **للمشرف:** يُستحسن تفعيل حماية الفرع `main` باشتراط هذه الفحوصات الأربعة ومنع الدفع المباشر.
 الإعداد من واجهة GitHub: **Settings → Branches → Add branch protection rule**، أو بالأمر:
