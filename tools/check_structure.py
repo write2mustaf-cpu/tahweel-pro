@@ -155,6 +155,60 @@ def check_markdown_links() -> None:
             check(target.exists(), f"{document.relative_to(ROOT)}: broken link -> {link}")
 
 
+HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*$", re.MULTILINE)
+EXPLICIT_ANCHOR = re.compile(r'<a\s+(?:id|name)="([^"]+)"', re.IGNORECASE)
+FRAGMENT_LINK = re.compile(r"\]\(([^)\s]*)#([^)\s]+)\)")
+
+
+def github_slug(heading: str) -> str:
+    """The id GitHub gives a heading: punctuation dropped, spaces to dashes."""
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", heading)
+    text = text.replace("`", "").replace("*", "")
+    text = text.strip().lower()
+    text = re.sub(r"[^\w\s-]", "", text, flags=re.UNICODE)
+    return text.replace(" ", "-")
+
+
+def anchors_in(document: Path) -> set[str]:
+    text = document.read_text(encoding="utf-8")
+    anchors = set(EXPLICIT_ANCHOR.findall(text))
+    for heading in HEADING.findall(text):
+        anchors.add(github_slug(heading))
+    return anchors
+
+
+def documents() -> list[Path]:
+    return [
+        ROOT / "README.md",
+        ROOT / "README.en.md",
+        ROOT / "CONTRIBUTING.md",
+        ROOT / "SECURITY.md",
+        *sorted((ROOT / "docs").glob("*.md")),
+    ]
+
+
+def broken_anchors(docs: list[Path]) -> list[str]:
+    """A quick index that scrolls nowhere is a broken link with extra steps."""
+    messages: list[str] = []
+    cache: dict[Path, set[str]] = {}
+    for document in docs:
+        text = document.read_text(encoding="utf-8")
+        for path, fragment in FRAGMENT_LINK.findall(text):
+            target = document if not path else local_target(document, path)
+            if target is None or target.suffix != ".md" or not target.exists():
+                continue
+            if target not in cache:
+                cache[target] = anchors_in(target)
+            if fragment not in cache[target]:
+                messages.append(f"{document}: link to a missing anchor -> {path}#{fragment}")
+    return messages
+
+
+def check_anchors() -> None:
+    for message in broken_anchors(documents()):
+        check(False, message.replace(f"{ROOT}/", ""))
+
+
 def check_badges() -> None:
     for readme in (ROOT / "README.md", ROOT / "README.en.md"):
         text = readme.read_text(encoding="utf-8")
@@ -245,6 +299,7 @@ def check_versions() -> None:
 def main() -> int:
     check_required_files()
     check_markdown_links()
+    check_anchors()
     check_badges()
     check_no_placeholders()
     check_docs_index()
