@@ -45,7 +45,8 @@ tap_node() {
     return 1
   fi
   note "tapping $dump_name ($*) at $coords"
-  adb shell input tap $coords
+  read -r x y <<< "$coords"
+  adb shell input tap "$x" "$y"
 }
 
 adb wait-for-device
