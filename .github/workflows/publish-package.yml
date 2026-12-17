@@ -92,12 +92,50 @@ jobs:
       - name: Build and verify the APK from source
         run: tools/gradle_retry.sh assembleRelease verifyRelease --no-daemon --stacktrace
 
-      - name: Stage the image context
-        id: stage
+      - name: Fetch the released APK
+        id: asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+          VERSION: ${{ steps.release.outputs.version }}
         run: |
           set -euo pipefail
-          bash tools/stage_image_context.sh build/apk/TahweelPro-78.6.apk
+          # The image must carry the binary users download from the release, not a
+          # second build of the same source: the two are not byte-identical, and a
+          # checksum that disagrees with SHA256SUMS.txt on the release looks like
+          # tampering. The release is built by the Release workflow for the same
+          # tag, so wait for its assets instead of racing it.
+          mkdir -p build/release-asset
+          downloaded=false
+          for attempt in $(seq 1 40); do
+            if gh release download "$TAG" --repo "$GITHUB_REPOSITORY" \
+                 --pattern "TahweelPro-${VERSION}.apk" --pattern "SHA256SUMS.txt" \
+                 --dir build/release-asset --clobber; then
+              downloaded=true
+              break
+            fi
+            echo "assets for $TAG are not published yet (attempt $attempt of 40)"
+            sleep 15
+          done
+          if [ "$downloaded" != true ]; then
+            echo "no release assets for $TAG after 10 minutes" >&2
+            exit 1
+          fi
+          cd build/release-asset
+          sha256sum -c SHA256SUMS.txt
+          python3 "$GITHUB_WORKSPACE/tools/verify_apk.py" "TahweelPro-${VERSION}.apk"
+          echo "sha256=$(awk '{print $1}' SHA256SUMS.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Stage the image context
+        id: stage
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          set -euo pipefail
+          bash tools/stage_image_context.sh \
+            "build/release-asset/TahweelPro-${{ steps.release.outputs.version }}.apk"
           echo "sha256=$(awk '{print $1}' build/image/SHA256SUMS.txt)" >> "$GITHUB_OUTPUT"
+          test "$(awk '{print $1}' build/image/SHA256SUMS.txt)" = "${{ steps.asset.outputs.sha256 }}"
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
