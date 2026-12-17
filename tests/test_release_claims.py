@@ -98,3 +98,58 @@ def test_the_audit_workflow_covers_the_whole_table(root):
     assert "--list" in workflow, "the audit does not read the table"
     assert "gh release download" in workflow, "the audit does not download the assets"
     assert "--release" in workflow, "the audit does not name the release it checks"
+
+
+def test_metadata_mismatches_are_named():
+    entries = {
+        "v80.33": {
+            "versionName": "78.6",
+            "versionCode": "78",
+            "signer": "a" * 64,
+            "zipaligned": True,
+        }
+    }
+    good = {
+        "package": "com.easybusiness.fadi.tahweelpro",
+        "versionName": "78.6",
+        "versionCode": "78",
+        "signer": "a" * 64,
+        "signed": True,
+        "zipaligned": True,
+    }
+    assert claims.compare_metadata("v80.33", good, entries, good["package"]) == []
+
+    wrong = dict(good, signer="b" * 64, versionCode="79", zipaligned=False)
+    problems = claims.compare_metadata("v80.33", wrong, entries, good["package"])
+    joined = " | ".join(problems)
+    assert "signer" in joined and "versionCode" in joined and "zipalign" in joined
+
+
+def test_metadata_is_skipped_for_releases_outside_the_registry():
+    good = {
+        "package": "com.easybusiness.fadi.tahweelpro",
+        "versionName": "78.6",
+        "versionCode": "78",
+        "signer": "a" * 64,
+        "signed": True,
+        "zipaligned": True,
+    }
+    assert claims.compare_metadata("v80.17", good, {}, good["package"]) == []
+
+
+def test_the_registry_has_one_signing_key_after_v80_22(root):
+    """Two keys in one history means an update that Android refuses to install."""
+    artifacts = json.loads((root / "config" / "artifacts.json").read_text(encoding="utf-8"))
+    entries = {entry["release"]: entry for entry in artifacts["artifacts"]}
+    later = {
+        entry["signer"]
+        for release, entry in entries.items()
+        if claims.version_key(release) > claims.version_key("v80.22")
+    }
+    assert len(later) == 1, f"releases after v80.22 use more than one signing key: {later}"
+    original = entries["v80.22"]["signer"]
+    assert original not in later, "v80.22 is expected to be the developer-signed exception"
+
+    doc = (root / "docs" / "06-download.md").read_text(encoding="utf-8")
+    assert original[:12] in doc, "docs/06 does not warn that v80.22 uses a different key"
+    assert next(iter(later))[:12] in doc, "docs/06 does not name the key used from v80.23 on"
