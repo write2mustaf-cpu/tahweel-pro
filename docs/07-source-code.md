@@ -5,10 +5,12 @@
 | المسار | المحتوى |
 |---|---|
 | `source/` | مشروع التطبيق الكامل بصيغة apktool: `smali/`، `res/`، `assets/`، `AndroidManifest.xml`، `apktool.yml` |
-| `tools/` | سكربتات البناء والتحقق: `build_apk.sh`، `android_lint.sh`، `verify_apk.py`، `check_structure.py` |
+| `tools/` | سكربتات البناء والتحقق: `build_apk.sh`، `android_lint.sh`، `verify_apk.py`، `check_structure.py`، `stage_image_context.sh` |
 | `tests/` | اختبارات pytest تتحقق من المصادر والملف المنشور والتوثيق والقوالب |
 | `config/` | `artifacts.json` (سجل الأصول) و`lint-baseline.xml` (بصمة Lint الأساسية) |
 | `signing/` | مفتاح البناء العام المستخدم في CI |
+| `docker/` | `Dockerfile` يبني صورة الحزمة على GHCR من ملف APK مبني |
+| `.github/workflows/` | البناء والاختبارات وLint وجودة الشيفرة والإصدار ونشر الحزمة |
 | `assets/branding/` | البانر والشعار والأيقونة وصورة المعاينة |
 | `docs/` | هذا التوثيق |
 | `TahweelPro-80.22.apk` | الإصدار المنشور، مرجع التحقق |

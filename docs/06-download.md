@@ -6,7 +6,7 @@
 |---|---|
 | الإصدار | [`v80.33`](https://github.com/write2mustaf-cpu/tahweel-pro/releases/tag/v80.33) |
 | الملف | `TahweelPro-80.33.apk` |
-| تاريخ النشر | 2026-12-16 |
+| تاريخ النشر | 2026-12-17 |
 | الحجم | 5,252,873 بايت (5.01 MiB) |
 | SHA-256 | `4cc37702ce2b67867796a864989779adc311620125c3bf35c664dc0aa4e9f1d0` |
 | versionName / versionCode | 78.6 / 78 |
@@ -28,9 +28,9 @@
 | الإصدار | التاريخ | الحجم | SHA-256 | التنزيل |
 |---|---|---|---|---|
 | `v80.33` | 2026-12-17 | 5,252,873 بايت (5.01 MiB) | `4cc37702ce2b67867796a864989779adc311620125c3bf35c664dc0aa4e9f1d0` | [APK](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.33/TahweelPro-80.33.apk) |
-| `v80.32` | 2026-12-16 | 5,252,873 بايت (5.01 MiB) | `e17476f9c7ff30b25362a3ac2aa3c2acb92fbf418512e88f2e846da59407a5c3` | [APK](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.32/TahweelPro-80.32.apk) |
-| `v80.31` | 2026-12-16 | 5,252,873 بايت (5.01 MiB) | `f15b0585d190fa8c88f36d2439dfd40b2f0232da4212ebd55ca0549f9cd225fe` | [APK](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.31/TahweelPro-80.31.apk) |
-| `v80.30` | 2026-12-16 | 5,252,873 بايت (5.01 MiB) | `329b1f8cf0ff699eb67243378fdf9bd0f31bc0501f6736169f478acafc113ed3` | [APK](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.30/TahweelPro-80.30.apk) |
+| `v80.32` | 2026-12-17 | 5,252,873 بايت (5.01 MiB) | `e17476f9c7ff30b25362a3ac2aa3c2acb92fbf418512e88f2e846da59407a5c3` | [APK](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.32/TahweelPro-80.32.apk) |
+| `v80.31` | 2026-12-17 | 5,252,873 بايت (5.01 MiB) | `f15b0585d190fa8c88f36d2439dfd40b2f0232da4212ebd55ca0549f9cd225fe` | [APK](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.31/TahweelPro-80.31.apk) |
+| `v80.30` | 2026-12-17 | 5,252,873 بايت (5.01 MiB) | `329b1f8cf0ff699eb67243378fdf9bd0f31bc0501f6736169f478acafc113ed3` | [APK](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.30/TahweelPro-80.30.apk) |
 | `v80.29` | 2026-12-16 | 5,252,873 بايت (5.01 MiB) | `afb5e4a90916b9f91f5b80a238088ab9406aa08b41159ca3b686b46929fc84b6` | [APK](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.29/TahweelPro-80.29.apk) |
 | `v80.27` | 2026-12-16 | 5,252,873 بايت (5.01 MiB) | `7a66fa9c61f38ae2cb8ebed45bf18f849558b057a121ef414dd9f75196807b6b` | [APK](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.27/TahweelPro-80.27.apk) |
 | `v80.26` | 2026-12-16 | 5,252,873 بايت (5.01 MiB) | `e22334010c60d3dfc7c0c1199fc141e9cb003a64ad3ca8e32af1a4da0b64f99d` | [APK](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.26/TahweelPro-80.26.apk) |
@@ -54,6 +54,32 @@
 
 الملف `TahweelPro-80.22.apk` في جذر المستودع مطابق تمامًا للملف المرفق بالإصدار `v80.22` (نفس البصمة)،
 ويُستخدم كمرجع في اختبارات التحقق.
+
+## الحزمة على GitHub Packages
+
+الإصدار متاح أيضًا كصورة حاوية على GHCR، وهي تحمل ملف APK نفسه المرفق بالإصدار — نفس البصمة
+بالضبط — مع ملف البصمات وبيانات البناء والترخيص:
+
+```bash
+docker pull ghcr.io/write2mustaf-cpu/tahweel-pro:80.33
+docker run --rm ghcr.io/write2mustaf-cpu/tahweel-pro:80.33 > TahweelPro-80.33.apk
+sha256sum TahweelPro-80.33.apk
+```
+
+البصمة المتوقعة: `4cc37702ce2b67867796a864989779adc311620125c3bf35c664dc0aa4e9f1d0`.
+السحب لا يحتاج حسابًا. للحصول على الملفات نفسها في كل مرة استخدم البصمة بدل الوسم:
+
+```bash
+docker pull ghcr.io/write2mustaf-cpu/tahweel-pro@sha256:cd67cc5f6ead6cfc38b00cd3fb844cb4e573f9a5cb8091f11368346b30078618
+```
+
+الصورة لمعماريتي `linux/amd64` و`linux/arm64`، وتحتوي `/app/TahweelPro.apk` و`/app/SHA256SUMS.txt`
+و`/app/BUILD-INFO.txt` و`/app/LICENSE`، وتتحقق من بصمة محتواها عند البناء وعند إعادة التحقق:
+
+```bash
+docker run --rm --entrypoint sha256sum \
+  ghcr.io/write2mustaf-cpu/tahweel-pro:80.33 -c SHA256SUMS.txt
+```
 
 ## كيف تتحقق من الملف؟
 
