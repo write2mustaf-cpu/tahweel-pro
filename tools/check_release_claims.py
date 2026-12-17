@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Compare a published APK with what the documentation claims about it.
+
+`sha256sum -c SHA256SUMS.txt` proves the download is intact. It does not prove the
+release is the file the documentation describes: re-uploading an asset and updating the
+checksum file together keeps that check green while the size and hash in
+`docs/06-download.md` and `config/artifacts.json` drift away from reality.
+
+Usage:
+    tools/check_release_claims.py --apk path/to/TahweelPro-80.33.apk [--release v80.33]
+
+Without --release the newest row of the download table is used.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DOC = ROOT / "docs" / "06-download.md"
+ARTIFACTS = ROOT / "config" / "artifacts.json"
+
+ROW = re.compile(
+    r"^\|\s*`(?P<release>v\d+(?:\.\d+)*)`\s*\|"
+    r"\s*(?P<date>\d{4}-\d{2}-\d{2})\s*\|"
+    r"\s*(?P<size>[\d,]+)\s*بايت"
+    r".*?\|\s*`(?P<sha>[0-9a-f]{64})`\s*\|",
+    re.MULTILINE,
+)
+TOP_RELEASE = re.compile(r"^\|\s*الإصدار\s*\|\s*\[`(?P<release>v[\d.]+)`\]", re.MULTILINE)
+TOP_FILE = re.compile(r"^\|\s*الملف\s*\|\s*`(?P<file>[^`]+\.apk)`", re.MULTILINE)
+TOP_SIZE = re.compile(r"^\|\s*الحجم\s*\|\s*(?P<size>[\d,]+)\s*بايت", re.MULTILINE)
+TOP_SHA = re.compile(r"^\|\s*SHA-256\s*\|\s*`(?P<sha>[0-9a-f]{64})`", re.MULTILINE)
+
+
+def version_key(release: str) -> tuple[int, ...]:
+    return tuple(int(part) for part in release.lstrip("v").split("."))
+
+
+def documented_rows() -> dict[str, dict[str, object]]:
+    rows: dict[str, dict[str, object]] = {}
+    for match in ROW.finditer(DOC.read_text(encoding="utf-8")):
+        rows[match.group("release")] = {
+            "size": int(match.group("size").replace(",", "")),
+            "sha256": match.group("sha"),
+        }
+    return rows
+
+
+def newest(rows: dict[str, dict[str, object]]) -> str:
+    return max(rows, key=version_key)
+
+
+def digest(path: Path) -> tuple[int, str]:
+    sha = hashlib.sha256()
+    size = 0
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1 << 20), b""):
+            sha.update(block)
+            size += len(block)
+    return size, sha.hexdigest()
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--apk", required=True, type=Path)
+    parser.add_argument("--release", help="release tag to check; defaults to the newest documented one")
+    args = parser.parse_args()
+
+    if not args.apk.is_file():
+        print(f"error: {args.apk} does not exist", file=sys.stderr)
+        return 2
+
+    rows = documented_rows()
+    if not rows:
+        print("error: no release rows found in docs/06-download.md", file=sys.stderr)
+        return 2
+
+    release = args.release or newest(rows)
+    if release not in rows:
+        print(f"error: {release} is not in the download table", file=sys.stderr)
+        return 2
+
+    problems: list[str] = []
+    size, sha = digest(args.apk)
+    row = rows[release]
+
+    if size != row["size"]:
+        problems.append(f"size: file {size:,} bytes, docs/06 says {row['size']:,}")
+    if sha != row["sha256"]:
+        problems.append(f"sha256: file {sha}, docs/06 says {row['sha256']}")
+
+    artifacts = json.loads(ARTIFACTS.read_text(encoding="utf-8"))
+    entries = {entry["release"]: entry for entry in artifacts.get("artifacts", [])}
+    if release in entries:
+        entry = entries[release]
+        if entry.get("sha256") != sha:
+            problems.append(f"sha256: file {sha}, config/artifacts.json says {entry.get('sha256')}")
+        if entry.get("size") != size:
+            problems.append(f"size: file {size:,} bytes, config/artifacts.json says {entry.get('size')}")
+    else:
+        problems.append(f"config/artifacts.json has no entry for {release}")
+
+    if problems:
+        print(f"{release}: {args.apk.name} does not match what is published about it", file=sys.stderr)
+        for problem in problems:
+            print(f"  - {problem}", file=sys.stderr)
+        return 1
+
+    print(f"{release}: {args.apk.name} matches docs/06-download.md and config/artifacts.json")
+    print(f"  size   {size:,} bytes")
+    print(f"  sha256 {sha}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
