@@ -303,6 +303,17 @@ docker run --rm --entrypoint sha256sum \
 `org.opencontainers.image.licenses=LicenseRef-Proprietary`، والنشر هنا لا يمنح أي حق
 استخدام خارج ما يسمح به [LICENSE](LICENSE).
 
+**جعل الحزمة عامة:** الحزمة المنشورة من سير العمل خاصة افتراضيًا، فيرفض `docker pull`
+المجهول الوصول إليها. لتصبح عامة افتح صفحة الحزمة ثم
+**Package settings → Danger Zone → Change visibility → Public**، أو نفّذ الأمر التالي بمفتاح
+شخصي (classic) يحمل الصلاحية `write:packages`:
+
+```bash
+gh api --method PATCH /user/packages/container/tahweel-pro -f visibility=public
+```
+
+بعد ذلك يعمل `docker pull` بلا تسجيل دخول، ويظهر رابط الحزمة في الشريط الجانبي للمستودع.
+
 **الوسوم المتاحة:** `latest` ورقم الإصدار (`80.33`، `80.32`…) و`sha-<اختصار الالتزام>`.
 لا يُستبدل وسم سبق نشره: السير يفحص وجوده ويتوقف إن وُجد.
 

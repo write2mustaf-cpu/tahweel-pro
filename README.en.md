@@ -297,6 +297,18 @@ independent.
 `org.opencontainers.image.licenses=LicenseRef-Proprietary`; publishing it grants no right
 beyond what [LICENSE](LICENSE) allows.
 
+**Making it public:** a package pushed by the workflow is private by default, so an anonymous
+`docker pull` is refused. Open the package page and use
+**Package settings → Danger Zone → Change visibility → Public**, or run this with a classic
+personal access token that holds `write:packages`:
+
+```bash
+gh api --method PATCH /user/packages/container/tahweel-pro -f visibility=public
+```
+
+After that `docker pull` works without logging in, and the package is listed in the
+repository sidebar.
+
 **Tags:** `latest`, the version (`80.33`, `80.32`…) and `sha-<short commit>`. A published tag
 is never overwritten: the workflow checks for it and stops when it already exists.
 
