@@ -48,6 +48,34 @@ pip install -r requirements-dev.txt
 - لا ملفات ثنائية جديدة (`.apk`, `.jar`, `.zip`) إلا بموافقة صريحة.
 - وصف PR يشرح **ماذا** تغيّر و**لماذا**، مع خطوات إعادة الإنتاج إن كان إصلاحًا.
 
+### الفحوصات التي ستراها على PR
+
+أربعة فحوصات تعمل على كل Pull Request، وكلها إلزامية للدمج:
+
+| الفحص | ماذا يفشل عنده | السير |
+|---|---|---|
+| `Verification suite` | أي اختبار في `tests/` يفشل | `.github/workflows/tests.yml` |
+| `Lint source/` | Lint يجد خطأ أو تحذيرًا في `source/` | `.github/workflows/android-lint.yml` |
+| `Assemble and verify APK` | البناء يفشل أو `verify_apk.py` يرفض الملف | `.github/workflows/build.yml` |
+| `Docs, YAML and scripts` | YAML غير صالح، سكربت لا يمر `bash -n`، أو بنية المستودع ناقصة | `.github/workflows/code-quality.yml` |
+
+إن أعدت تسمية أي وظيفة (job) في سير عمل، غيّر اسمها هنا أيضًا: يوجد اختبار يقرأ أسماء الوظائف
+من ملفات السير ويقارنها بهذا الجدول، حتى لا يتحدث الاسم في مكان ويبقى قديمًا في مكان آخر.
+
+**للمشرف:** يُستحسن تفعيل حماية الفرع `main` باشتراط هذه الفحوصات الأربعة ومنع الدفع المباشر.
+الإعداد من واجهة GitHub: **Settings → Branches → Add branch protection rule**، أو بالأمر:
+
+```bash
+gh api -X PUT repos/write2mustaf-cpu/tahweel-pro/branches/main/protection \
+  -F 'required_status_checks[strict]=false' \
+  -F 'required_status_checks[contexts][]=Verification suite' \
+  -F 'required_status_checks[contexts][]=Lint source/' \
+  -F 'required_status_checks[contexts][]=Assemble and verify APK' \
+  -F 'required_status_checks[contexts][]=Docs, YAML and scripts' \
+  -F 'required_pull_request_reviews[required_approving_review_count]=0' \
+  -F 'enforce_admins=false' -F 'allow_force_pushes=false' -F 'allow_deletions=false'
+```
+
 ## أسلوب الالتزامات
 
 ```
