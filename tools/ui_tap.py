@@ -48,6 +48,24 @@ def candidates(root: ElementTree.Element) -> list[tuple[ElementTree.Element, str
     return found
 
 
+def clickable_ancestor(
+    root: ElementTree.Element, node: ElementTree.Element
+) -> ElementTree.Element | None:
+    """The nearest ancestor that can receive a click, when the node itself cannot.
+
+    A label inside a card is rarely clickable; the card is. Tapping the label's centre
+    usually reaches the card, but only because the label is inside its bounds — being
+    explicit is cheaper than depending on that.
+    """
+    parents = {child: parent for parent in root.iter() for child in parent}
+    current = parents.get(node)
+    while current is not None:
+        if current.get("clickable") == "true":
+            return current
+        current = parents.get(current)
+    return None
+
+
 def find_node(
     root: ElementTree.Element,
     text: str | None = None,
@@ -106,6 +124,16 @@ def main(argv: list[str] | None = None) -> int:
         print("clickable nodes were:", file=sys.stderr)
         print(describe(root), file=sys.stderr)
         return 1
+
+    if node.get("clickable") != "true":
+        ancestor = clickable_ancestor(root, node)
+        if ancestor is not None:
+            print(
+                f"ui_tap: {node.get('text')!r} is not clickable; tapping its ancestor "
+                f"{ancestor.get('resource-id') or ancestor.get('class')}",
+                file=sys.stderr,
+            )
+            node = ancestor
 
     x, y = center(node.get("bounds", ""))
     print(f"{x} {y}")
