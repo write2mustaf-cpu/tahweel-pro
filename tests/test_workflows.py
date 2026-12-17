@@ -276,6 +276,7 @@ def test_smoke_test_checks_more_than_install_success(root):
     assert "is not rendering" in script, "a blank window would pass every other check"
     assert "id/btnStartApp" in script, "the walk stops at the fork without saying so"
     assert "input is not reaching the app" in script, "input delivery is never proven"
+    assert "ANR in $PACKAGE" in script, "an app that stops answering passes as healthy"
     assert "after-welcome" in script, "the walk assumes a welcome screen that only first-run sees"
     assert "START u0" in script, "a tap that navigates away and back looks like no response"
     assert "logcat -c" in script, "the transitions cannot be attributed to the tap without a clear"

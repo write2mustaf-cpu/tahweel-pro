@@ -108,6 +108,7 @@ jobs:
           LAUNCHER: ${{ steps.boot.outputs.launcher }}
           MODE: ${{ steps.boot.outputs.mode_outcome }}
           INPUT: ${{ steps.boot.outputs.input }}
+          MAIN: ${{ steps.boot.outputs.main_screen }}
         run: |
           set -euo pipefail
           {
@@ -124,6 +125,7 @@ jobs:
             echo "| Window focus | the app holds it |"
             echo "| Mode card | ${MODE:-not walked} |"
             echo "| Input | ${INPUT:-unknown} |"
+            echo "| Main screen | ${MAIN:-not captured} |"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Open or update the failure issue
