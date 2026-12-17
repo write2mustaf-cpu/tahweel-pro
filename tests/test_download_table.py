@@ -67,3 +67,22 @@ def test_download_links_name_their_own_release(root):
     assert links, "no download links found"
     for tag, filename in links:
         assert filename == f"TahweelPro-{tag[1:]}.apk", f"{tag} links to {filename}"
+
+
+def test_package_section_matches_the_release_table(root):
+    """The image carries the release asset, so both pages must quote one checksum."""
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    readme_en = (root / "README.en.md").read_text(encoding="utf-8")
+    download = (root / "docs" / "06-download.md").read_text(encoding="utf-8")
+
+    rows = docs_rows(root)
+    newest = max(rows, key=lambda tag: tuple(int(part) for part in tag.lstrip("v").split(".")))
+    size, sha = rows[newest]
+    version = newest.lstrip("v")
+
+    assert f"tahweel-pro:{version}" in readme and f"tahweel-pro:{version}" in readme_en
+    assert f"tahweel-pro:{version}" in download
+    assert sha in readme and sha in download, "the package page quotes a different checksum"
+
+    for text in (readme, readme_en, download):
+        assert "@sha256:" in text, "no digest pin, so a tag could move under a caller"

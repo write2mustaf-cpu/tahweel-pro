@@ -223,9 +223,9 @@
 | الإصدار | التاريخ | الحجم | SHA-256 (أول 16 حرفًا) | التنزيل |
 |---|---|---|---|---|
 | `v80.33` | 2026-12-17 | 5,252,873 | `4cc37702ce2b6786` | [تنزيل](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.33/TahweelPro-80.33.apk) |
-| `v80.32` | 2026-12-16 | 5,252,873 | `e17476f9c7ff30b2` | [تنزيل](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.32/TahweelPro-80.32.apk) |
-| `v80.31` | 2026-12-16 | 5,252,873 | `f15b0585d190fa8c` | [تنزيل](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.31/TahweelPro-80.31.apk) |
-| `v80.30` | 2026-12-16 | 5,252,873 | `329b1f8cf0ff699e` | [تنزيل](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.30/TahweelPro-80.30.apk) |
+| `v80.32` | 2026-12-17 | 5,252,873 | `e17476f9c7ff30b2` | [تنزيل](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.32/TahweelPro-80.32.apk) |
+| `v80.31` | 2026-12-17 | 5,252,873 | `f15b0585d190fa8c` | [تنزيل](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.31/TahweelPro-80.31.apk) |
+| `v80.30` | 2026-12-17 | 5,252,873 | `329b1f8cf0ff699e` | [تنزيل](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.30/TahweelPro-80.30.apk) |
 | `v80.29` | 2026-12-16 | 5,252,873 | `afb5e4a90916b9f9` | [تنزيل](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.29/TahweelPro-80.29.apk) |
 | `v80.27` | 2026-12-16 | 5,252,873 | `7a66fa9c61f38ae2` | [تنزيل](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.27/TahweelPro-80.27.apk) |
 | `v80.26` | 2026-12-16 | 5,252,873 | `e22334010c60d3df` | [تنزيل](https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.26/TahweelPro-80.26.apk) |
