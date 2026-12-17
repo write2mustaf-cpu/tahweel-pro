@@ -46,6 +46,21 @@ def runs_gradle(text: str, task: str) -> bool:
     return f"./gradlew {task}" in text or f"tools/gradle_retry.sh {task}" in text
 
 
+def test_release_publishes_the_signed_apk(root):
+    """build/apk holds both the apktool output and the signed file.
+
+    `find build/apk -name '*.apk' | head -1` matched the unsigned one, and the
+    release for v80.31 published it: 5,166,061 bytes with no META-INF/MANIFEST.MF,
+    so it installs on neither Android 5/6 (v1) nor anything else (no v2/v3).
+    The step now names the versioned file and verifies it before uploading.
+    """
+    text = (root / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
+    assert "find build/apk" not in text, "the upload step may pick the unsigned APK again"
+    assert 'APK="build/apk/TahweelPro-${VERSION}.apk"' in text
+    collect = text.split("- name: Collect assets")[1].split("- name: Attach assets")[0]
+    assert 'verify_apk.py "$APK"' in collect, "the published file is not verified"
+
+
 def test_build_workflow_uses_gradle_tasks(root):
     text = (root / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8")
     assert runs_gradle(text, "assembleRelease")

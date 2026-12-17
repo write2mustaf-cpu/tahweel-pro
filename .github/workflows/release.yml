@@ -66,7 +66,13 @@ jobs:
           TAG="${{ inputs.tag || github.ref_name }}"
           read -r VERSION CODE <<<"$(python3 -c "import sys; sys.path.insert(0, 'tools'); import apk_tools; v = apk_tools.apktool_config()['versionInfo']; print(v['versionName'], v['versionCode'])")"
           COMMIT="$(git rev-parse --short HEAD)"
-          APK="$(find build/apk -maxdepth 1 -name '*.apk' | head -1)"
+          APK="build/apk/TahweelPro-${VERSION}.apk"
+          if [ ! -f "$APK" ]; then
+            echo "signed APK not found: $APK" >&2
+            ls -l build/apk >&2
+            exit 1
+          fi
+          python3 tools/verify_apk.py "$APK"
           NAME="TahweelPro-${TAG#v}.apk"
           mkdir -p build/release
           cp "$APK" "build/release/$NAME"
@@ -92,7 +98,7 @@ jobs:
             echo "| SHA-256 | \`$SHA\` |"
             echo "| versionName / versionCode | $VERSION / $CODE |"
             echo "| المصدر | الالتزام \`$COMMIT\` |"
-            echo "| التوقيع | مُوقّع ومُتحقّق منه (APK Signature Scheme v1 + v2 + v3) |"
+            echo "| التوقيع | مُوقّع ومُتحقّق منه قبل النشر: v1 + v2 + v3 |"
             echo ""
             echo "**التحقق:** \`sha256sum $NAME\` ويجب أن يطابق البصمة أعلاه، وهي مكرّرة في \`SHA256SUMS.txt\`."
             echo ""
