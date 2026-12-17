@@ -80,17 +80,17 @@ def test_list_prints_every_row_with_its_hash(root):
         assert str(rows[release]["size"]) == size
 
 
-def test_an_old_release_outside_the_registry_is_noted_not_failed():
-    rows = {"v80.17": {"sha256": "a" * 64, "size": 10}, "v80.33": {"sha256": "b" * 64, "size": 20}}
-    problems, notes = claims.compare("v80.17", 10, "a" * 64, rows, {})
-    assert problems == [], "an old release missing from the registry was treated as a mismatch"
-    assert notes, "the missing registry entry was not mentioned at all"
+def test_a_release_missing_from_the_registry_fails():
+    rows = {"v80.17": {"sha256": "a" * 64, "size": 10}}
+    problems, _ = claims.compare("v80.17", 10, "a" * 64, rows, {})
+    assert problems, "a downloadable release passed without an entry in config/artifacts.json"
 
 
-def test_the_newest_release_must_be_in_the_registry():
-    rows = {"v80.17": {"sha256": "a" * 64, "size": 10}, "v80.33": {"sha256": "b" * 64, "size": 20}}
-    problems, _ = claims.compare("v80.33", 20, "b" * 64, rows, {})
-    assert problems, "the newest release passed without an entry in config/artifacts.json"
+def test_every_documented_release_is_registered(root):
+    rows = claims.documented_rows()
+    entries = claims.registry()
+    missing = sorted(set(rows) - set(entries), key=claims.version_key)
+    assert not missing, f"documented but not in config/artifacts.json: {missing}"
 
 
 def test_the_audit_workflow_covers_the_whole_table(root):
@@ -139,15 +139,20 @@ def test_metadata_is_skipped_for_releases_outside_the_registry():
 
 def test_the_registry_has_one_signing_key_after_v80_22(root):
     """Two keys in one history means an update that Android refuses to install."""
-    artifacts = json.loads((root / "config" / "artifacts.json").read_text(encoding="utf-8"))
-    entries = {entry["release"]: entry for entry in artifacts["artifacts"]}
+    entries = claims.registry()
     later = {
         entry["signer"]
         for release, entry in entries.items()
         if claims.version_key(release) > claims.version_key("v80.22")
     }
     assert len(later) == 1, f"releases after v80.22 use more than one signing key: {later}"
-    original = entries["v80.22"]["signer"]
+    earlier = {
+        entry["signer"]
+        for release, entry in entries.items()
+        if claims.version_key(release) <= claims.version_key("v80.22")
+    }
+    assert len(earlier) == 1, f"releases up to v80.22 use more than one signing key: {earlier}"
+    original = next(iter(earlier))
     assert original not in later, "v80.22 is expected to be the developer-signed exception"
 
     doc = (root / "docs" / "06-download.md").read_text(encoding="utf-8")

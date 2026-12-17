@@ -127,9 +127,8 @@ def compare(
 ) -> tuple[list[str], list[str]]:
     """Return the disagreements and the notes for one file.
 
-    The registry starts at v80.22, so an older release that is not in it is noted rather
-    than failed. The newest release must be in it: that is the one people are told to
-    download.
+    Every documented release must be in the registry: a release people can download
+    without an entry is a file nothing describes.
     """
     problems: list[str] = []
     notes: list[str] = []
@@ -146,10 +145,8 @@ def compare(
             problems.append(f"sha256: file {sha}, config/artifacts.json says {entry.get('sha256')}")
         if entry.get("size") != size:
             problems.append(f"size: file {size:,} bytes, config/artifacts.json says {entry.get('size')}")
-    elif release == newest(rows):
-        problems.append(f"config/artifacts.json has no entry for {release}, the newest release")
     else:
-        notes.append("no config/artifacts.json entry; that registry starts at v80.22")
+        problems.append(f"config/artifacts.json has no entry for {release}")
 
     return problems, notes
 
@@ -188,6 +185,7 @@ def main() -> int:
         return 2
 
     entries = registry()
+    meta: dict[str, object] = {}
     size, sha = digest(args.apk)
     problems, notes = compare(release, size, sha, rows, entries)
 
@@ -211,6 +209,13 @@ def main() -> int:
     print(f"  sha256 {sha}")
     for note in notes:
         print(f"  note: {note}")
+    if args.metadata and release not in entries:
+        print(
+            "  note: not in the registry; this file reports "
+            f"package={meta['package']} versionName={meta['versionName']} "
+            f"versionCode={meta['versionCode']} signer={meta['signer']} "
+            f"zipaligned={meta['zipaligned']}"
+        )
     return 0
 
 
