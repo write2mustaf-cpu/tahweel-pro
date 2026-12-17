@@ -272,3 +272,5 @@ def test_smoke_test_checks_more_than_install_success(root):
     assert "screencap" in script, "no screenshot is taken for a human to look at"
     assert "tap_node" in script, "nothing taps, so a frozen UI passes as healthy"
     assert "did not respond" in script, "the tap result is never checked"
+    assert "pm grant" in script, "a permission dialog would stop the walk at the first screen"
+    assert "ALLOW|DENY" in script, "a dialog left in the way is not reported"
