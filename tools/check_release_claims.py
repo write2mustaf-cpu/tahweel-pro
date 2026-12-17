@@ -8,8 +8,10 @@ checksum file together keeps that check green while the size and hash in
 
 Usage:
     tools/check_release_claims.py --apk path/to/TahweelPro-80.33.apk [--release v80.33]
+    tools/check_release_claims.py --list
 
-Without --release the newest row of the download table is used.
+Without --release the newest row of the download table is used. `--list` prints every
+documented release as `release sha256 size`, for scripts that audit them all.
 """
 
 from __future__ import annotations
@@ -66,19 +68,68 @@ def digest(path: Path) -> tuple[int, str]:
     return size, sha.hexdigest()
 
 
+def registry() -> dict[str, dict[str, object]]:
+    artifacts = json.loads(ARTIFACTS.read_text(encoding="utf-8"))
+    return {entry["release"]: entry for entry in artifacts.get("artifacts", [])}
+
+
+def compare(
+    release: str,
+    size: int,
+    sha: str,
+    rows: dict[str, dict[str, object]],
+    entries: dict[str, dict[str, object]],
+) -> tuple[list[str], list[str]]:
+    """Return the disagreements and the notes for one file.
+
+    The registry starts at v80.22, so an older release that is not in it is noted rather
+    than failed. The newest release must be in it: that is the one people are told to
+    download.
+    """
+    problems: list[str] = []
+    notes: list[str] = []
+
+    row = rows[release]
+    if size != row["size"]:
+        problems.append(f"size: file {size:,} bytes, docs/06 says {row['size']:,}")
+    if sha != row["sha256"]:
+        problems.append(f"sha256: file {sha}, docs/06 says {row['sha256']}")
+
+    if release in entries:
+        entry = entries[release]
+        if entry.get("sha256") != sha:
+            problems.append(f"sha256: file {sha}, config/artifacts.json says {entry.get('sha256')}")
+        if entry.get("size") != size:
+            problems.append(f"size: file {size:,} bytes, config/artifacts.json says {entry.get('size')}")
+    elif release == newest(rows):
+        problems.append(f"config/artifacts.json has no entry for {release}, the newest release")
+    else:
+        notes.append("no config/artifacts.json entry; that registry starts at v80.22")
+
+    return problems, notes
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--apk", required=True, type=Path)
+    parser.add_argument("--apk", type=Path)
     parser.add_argument("--release", help="release tag to check; defaults to the newest documented one")
+    parser.add_argument("--list", action="store_true", help="print every documented release")
     args = parser.parse_args()
-
-    if not args.apk.is_file():
-        print(f"error: {args.apk} does not exist", file=sys.stderr)
-        return 2
 
     rows = documented_rows()
     if not rows:
         print("error: no release rows found in docs/06-download.md", file=sys.stderr)
+        return 2
+
+    if args.list:
+        for release in sorted(rows, key=version_key):
+            print(release, rows[release]["sha256"], rows[release]["size"])
+        return 0
+
+    if not args.apk:
+        parser.error("--apk is required unless --list is used")
+    if not args.apk.is_file():
+        print(f"error: {args.apk} does not exist", file=sys.stderr)
         return 2
 
     release = args.release or newest(rows)
@@ -86,25 +137,8 @@ def main() -> int:
         print(f"error: {release} is not in the download table", file=sys.stderr)
         return 2
 
-    problems: list[str] = []
     size, sha = digest(args.apk)
-    row = rows[release]
-
-    if size != row["size"]:
-        problems.append(f"size: file {size:,} bytes, docs/06 says {row['size']:,}")
-    if sha != row["sha256"]:
-        problems.append(f"sha256: file {sha}, docs/06 says {row['sha256']}")
-
-    artifacts = json.loads(ARTIFACTS.read_text(encoding="utf-8"))
-    entries = {entry["release"]: entry for entry in artifacts.get("artifacts", [])}
-    if release in entries:
-        entry = entries[release]
-        if entry.get("sha256") != sha:
-            problems.append(f"sha256: file {sha}, config/artifacts.json says {entry.get('sha256')}")
-        if entry.get("size") != size:
-            problems.append(f"size: file {size:,} bytes, config/artifacts.json says {entry.get('size')}")
-    else:
-        problems.append(f"config/artifacts.json has no entry for {release}")
+    problems, notes = compare(release, size, sha, rows, registry())
 
     if problems:
         print(f"{release}: {args.apk.name} does not match what is published about it", file=sys.stderr)
@@ -115,6 +149,8 @@ def main() -> int:
     print(f"{release}: {args.apk.name} matches docs/06-download.md and config/artifacts.json")
     print(f"  size   {size:,} bytes")
     print(f"  sha256 {sha}")
+    for note in notes:
+        print(f"  note: {note}")
     return 0
 
 

@@ -62,3 +62,39 @@ def test_the_checker_rejects_a_file_from_another_release(root):
     )
     assert result.returncode == 1, "a mismatched file passed as if it matched"
     assert "does not match" in result.stderr
+
+
+def test_list_prints_every_row_with_its_hash(root):
+    result = subprocess.run(
+        [sys.executable, "tools/check_release_claims.py", "--list"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr
+    rows = claims.documented_rows()
+    lines = [line.split() for line in result.stdout.strip().splitlines()]
+    assert len(lines) == len(rows), "--list skipped a documented release"
+    for release, sha, size in lines:
+        assert rows[release]["sha256"] == sha
+        assert str(rows[release]["size"]) == size
+
+
+def test_an_old_release_outside_the_registry_is_noted_not_failed():
+    rows = {"v80.17": {"sha256": "a" * 64, "size": 10}, "v80.33": {"sha256": "b" * 64, "size": 20}}
+    problems, notes = claims.compare("v80.17", 10, "a" * 64, rows, {})
+    assert problems == [], "an old release missing from the registry was treated as a mismatch"
+    assert notes, "the missing registry entry was not mentioned at all"
+
+
+def test_the_newest_release_must_be_in_the_registry():
+    rows = {"v80.17": {"sha256": "a" * 64, "size": 10}, "v80.33": {"sha256": "b" * 64, "size": 20}}
+    problems, _ = claims.compare("v80.33", 20, "b" * 64, rows, {})
+    assert problems, "the newest release passed without an entry in config/artifacts.json"
+
+
+def test_the_audit_workflow_covers_the_whole_table(root):
+    workflow = (root / ".github" / "workflows" / "release-audit.yml").read_text(encoding="utf-8")
+    assert "--list" in workflow, "the audit does not read the table"
+    assert "gh release download" in workflow, "the audit does not download the assets"
+    assert "--release" in workflow, "the audit does not name the release it checks"

@@ -1,0 +1,45 @@
+name: Release audit
+
+# The smoke test checks the newest release, because that is the file people download
+# today. Every older release in the download table is a claim too, and nothing was
+# checking those. Once a month this walks the whole table, downloads each published
+# file, and compares it with the size and hash the documentation states.
+
+on:
+  schedule:
+    - cron: "17 4 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Every documented release against its published file
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compare each documented release with its asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 tools/check_release_claims.py --list > rows.txt
+          checked=0
+          while read -r release _sha _size; do
+            version="${release#v}"
+            dir="audit/${release}"
+            mkdir -p "$dir"
+            gh release download "$release" --repo "$GITHUB_REPOSITORY" \
+              --pattern "TahweelPro-${version}.apk" --dir "$dir" --clobber
+            python3 tools/check_release_claims.py \
+              --apk "${dir}/TahweelPro-${version}.apk" --release "$release"
+            checked=$((checked + 1))
+            rm -rf "$dir"
+          done < rows.txt
+          {
+            echo "### Release audit"
+            echo
+            echo "${checked} documented releases match the files published beside them."
+          } >> "$GITHUB_STEP_SUMMARY"
