@@ -160,3 +160,34 @@ def test_no_document_claims_the_database_is_on_the_sd_card(root):
     documents = [root / "README.md", root / "README.en.md", *sorted((root / "docs").glob("*.md"))]
     offenders = [path.name for path in documents if stale in path.read_text(encoding="utf-8")]
     assert not offenders, f"these documents still point at {stale}: {offenders}"
+
+
+def test_faq_backup_claim_matches_the_decoded_callback(root):
+    """The FAQ says a failed daily backup leaves the screen with no way out.
+
+    That claim rests on two facts in the callback: both toasts exist, and only the
+    success branch calls finish(). If the app is ever updated, this test says so.
+    """
+    callback = (
+        root
+        / "source"
+        / "smali"
+        / "com"
+        / "easybusiness"
+        / "fadi"
+        / "tahweelpro"
+        / "premium"
+        / "backup"
+        / "DailyBackupActivity$a.smali"
+    ).read_text(encoding="utf-8")
+    faq = (root / "docs" / "09-faq.md").read_text(encoding="utf-8")
+
+    # apktool writes Arabic literals as \uXXXX escapes, so compare the decoded text.
+    callback = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), callback)
+
+    for message in ("تم النسخ الاحتياطي اليومي بنجاح", "فشلت عملية النسخ"):
+        assert message in callback, f"{message} is no longer in the backup callback; update the FAQ"
+        assert message in faq, f"docs/09-faq.md does not quote {message}"
+
+    finishes = callback.count("Landroid/app/Activity;->finish()V")
+    assert finishes == 1, f"the callback calls finish() {finishes} times; the FAQ says only on success"
