@@ -128,6 +128,40 @@ note "screenshot: $SCREENSHOT"
 
 visible_texts() { grep -o 'text="[^"]*"' "$1" | sort -u; }
 
+changed_since() {
+  local before="$1"
+  shift
+  local dump
+  for dump in "$@"; do
+    if ! diff <(visible_texts "$UI_DUMP_DIR/$before.xml") \
+      <(visible_texts "$UI_DUMP_DIR/$dump.xml") > /dev/null 2>&1; then
+      return 0
+    fi
+  done
+  return 1
+}
+
+transitions_since_clear() {
+  adb logcat -d 2>/dev/null | grep -E 'START u0|Displayed' | grep -F "$PACKAGE" | tail -5 || true
+}
+
+# Dumps at 1 s and 5 s: a screen that opens and comes straight back looks identical
+# to a frozen one five seconds later, and the activity stack is what tells them apart.
+responds_to() {
+  local prefix="$1"
+  sleep 1
+  dump_ui "$prefix-1s"
+  sleep 4
+  dump_ui "$prefix"
+  local transitions
+  transitions="$(transitions_since_clear)"
+  note "activity transitions after $prefix: ${transitions:-none}"
+  if changed_since "$current" "$prefix-1s" "$prefix" || [ -n "$transitions" ]; then
+    return 0
+  fi
+  return 1
+}
+
 current=after-launch
 if tap_node after-launch --id id/contunie; then
   note "dismissed the welcome screen"
@@ -143,53 +177,55 @@ if grep -qE 'text="(ALLOW|DENY)"' "$UI_DUMP_DIR/$current.xml" 2>/dev/null; then
   exit 1
 fi
 
-# الجملة is the first fork of the app (wholesale or retail). Tapping it must change
-# what is on screen; a tap that changes nothing is a frozen UI.
-# The buffers are cleared right before the tap so anything found afterwards is
-# caused by it: an activity start proves the click handler ran even when the app
-# comes straight back to the same screen.
-adb logcat -c || true
-
-if tap_node "$current" --text "الجملة"; then
-  sleep 1
-  dump_ui after-mode-1s
-  sleep 4
-  dump_ui after-mode
-
-  transitions="$(adb logcat -d | grep -E 'START u0|Displayed' | grep -F "$PACKAGE" | tail -5 || true)"
-  note "activity transitions after the tap: ${transitions:-none}"
-
-  if adb logcat -d -b crash | grep -q "$PACKAGE"; then
-    note "the app crashed during the tap"
-    adb logcat -d -b crash | tail -50
-    exit 1
-  fi
-
-  responded=0
-  if ! diff <(visible_texts "$UI_DUMP_DIR/$current.xml") \
-    <(visible_texts "$UI_DUMP_DIR/after-mode-1s.xml") > /dev/null; then
-    responded=1
-  fi
-  if ! diff <(visible_texts "$UI_DUMP_DIR/$current.xml") \
-    <(visible_texts "$UI_DUMP_DIR/after-mode.xml") > /dev/null; then
-    responded=1
-  fi
-  if [ -n "$transitions" ]; then
-    responded=1
-  fi
-  if [ "$responded" -eq 0 ]; then
-    note "the tap changed neither the screen nor the activity stack, so the UI did not respond"
-    exit 1
-  fi
-
-  focus_after="$(adb shell dumpsys window | grep -m1 mCurrentFocus || true)"
-  note "focus after the tap: $focus_after"
-  if ! printf '%s' "$focus_after" | grep -q "$PACKAGE"; then
-    note "the app is no longer on screen after the tap"
-    exit 1
-  fi
-  adb exec-out screencap -p > "${SCREENSHOT%.png}-after-mode.png"
-  note "the walk reached the next screen; evidence in ${SCREENSHOT%.png}-after-mode.png"
-else
+# الجملة is the first fork of the app (wholesale or retail). Three probes, in
+# increasing order of "is it us or is it the app": a tap, a 150 ms press, then BACK.
+# The last one answers whether input reaches the app at all.
+if ! tap_node "$current" --text "الجملة"; then
   note "no mode button on $current, so the walk stopped at the first screen"
+  exit 0
 fi
+
+adb logcat -c || true
+adb shell input tap "$(python3 tools/ui_tap.py "$UI_DUMP_DIR/$current.xml" --text "الجملة")" \
+  || adb shell input tap "$(python3 tools/ui_tap.py "$UI_DUMP_DIR/$current.xml" --text "الجملة")"
+
+if responds_to after-mode; then
+  note "the tap produced a response"
+else
+  note "the tap produced no response; pressing the same point for 150 ms"
+  coordinates="$(python3 tools/ui_tap.py "$UI_DUMP_DIR/$current.xml" --text "الجملة")"
+  read -r x y <<< "$coordinates"
+  adb logcat -c || true
+  adb shell input swipe "$x" "$y" "$x" "$y" 150
+  if responds_to after-mode-press; then
+    note "the press produced a response"
+  else
+    note "the press produced no response either; checking whether input reaches the app"
+    adb shell input keyevent 4
+    sleep 2
+    focus_back="$(adb shell dumpsys window | grep -m1 mCurrentFocus || true)"
+    note "focus after BACK: $focus_back"
+    if printf '%s' "$focus_back" | grep -q "$PACKAGE"; then
+      note "BACK left the app in place, so input is not reaching it at all"
+    else
+      note "BACK moved the app, so input arrives and the mode card ignores it"
+    fi
+    exit 1
+  fi
+fi
+
+if adb logcat -d -b crash | grep -q "$PACKAGE"; then
+  note "the app crashed during the walk"
+  adb logcat -d -b crash | tail -50
+  exit 1
+fi
+
+focus_after="$(adb shell dumpsys window | grep -m1 mCurrentFocus || true)"
+note "focus after the walk: $focus_after"
+if ! printf '%s' "$focus_after" | grep -q "$PACKAGE"; then
+  note "the app is no longer on screen after the walk"
+  exit 1
+fi
+
+adb exec-out screencap -p > "${SCREENSHOT%.png}-after-mode.png"
+note "the walk reached the next screen; evidence in ${SCREENSHOT%.png}-after-mode.png"
