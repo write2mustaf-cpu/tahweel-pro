@@ -74,6 +74,7 @@ WORKFLOWS = [
     "code-quality.yml",
     "release.yml",
     "publish-package.yml",
+    "package-audit.yml",
 ]
 
 BADGES = {
