@@ -238,3 +238,26 @@ def test_contributing_lists_the_checks_that_actually_run(root):
     assert listed, "CONTRIBUTING.md no longer lists the checks"
     missing = listed - workflow_job_names(root)
     assert not missing, f"CONTRIBUTING.md names checks that no workflow defines: {sorted(missing)}"
+
+
+def test_smoke_test_boots_the_released_file_not_a_rebuild(root):
+    data = load(root, "smoke-test.yml")
+    triggers = data.get("on") or data.get(True) or {}
+    assert "schedule" in triggers and "workflow_dispatch" in triggers
+    assert "pull_request" not in triggers, "an emulator run on every PR is too slow to be useful"
+    assert data["permissions"] == {"contents": "read", "issues": "write"}
+    text = (root / ".github" / "workflows" / "smoke-test.yml").read_text(encoding="utf-8")
+    assert "gh release download" in text and "sha256sum -c SHA256SUMS.txt" in text
+    assert "assembleRelease" not in text, "the smoke test must install what users download"
+
+
+def test_smoke_test_checks_more_than_install_success(root):
+    """An app that installs and then dies is a failure the install step cannot see."""
+    text = (root / ".github" / "workflows" / "smoke-test.yml").read_text(encoding="utf-8")
+    assert "android-emulator-runner" in text
+    assert "adb install -r" in text
+    assert "am start -W" in text
+    assert "pidof" in text, "nothing checks that the process survives the launch"
+    assert "logcat -d -b crash" in text, "the crash buffer is never read"
+    assert "mCurrentFocus" in text, "nothing checks that the app reached the screen"
+    assert "/dev/kvm" in text, "a runner without KVM would fail with a cryptic emulator error"
