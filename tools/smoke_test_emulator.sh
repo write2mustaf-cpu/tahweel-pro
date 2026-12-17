@@ -9,6 +9,7 @@ set -euo pipefail
 PACKAGE="${PACKAGE:-com.easybusiness.fadi.tahweelpro}"
 SETTLE_SECONDS="${SETTLE_SECONDS:-20}"
 SCREENSHOT="${SCREENSHOT:-boot.png}"
+UI_DUMP_DIR="${UI_DUMP_DIR:-ui}"
 APK="${1:?usage: smoke_test_emulator.sh <path-to-apk>}"
 
 note() { printf '%s\n' "$*" >&2; }
@@ -16,6 +17,24 @@ record() {
   if [ -n "${GITHUB_OUTPUT:-}" ]; then
     printf '%s=%s\n' "$1" "$2" >> "$GITHUB_OUTPUT"
   fi
+}
+
+# The hierarchy is what a UI test needs to find elements by name instead of by
+# pixel, and what a human needs to see why a tap went nowhere. It is diagnostic,
+# so a failed dump never fails the run.
+dump_ui() {
+  mkdir -p "$UI_DUMP_DIR"
+  for attempt in 1 2 3; do
+    if adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 &&
+      adb pull /sdcard/ui.xml "$UI_DUMP_DIR/$1.xml" >/dev/null 2>&1; then
+      adb shell rm -f /sdcard/ui.xml >/dev/null 2>&1 || true
+      note "ui dump $1: $(grep -o 'text="[^"]*"' "$UI_DUMP_DIR/$1.xml" | sed 's/text="//;s/"$//' | sort -u | tr '\n' '|')"
+      return 0
+    fi
+    sleep 2
+  done
+  note "ui dump $1: unavailable after 3 attempts"
+  return 0
 }
 
 adb wait-for-device
@@ -47,6 +66,7 @@ else
 fi
 
 sleep "$SETTLE_SECONDS"
+dump_ui after-launch
 
 pid="$(adb shell pidof "$PACKAGE" | tr -d '\r')"
 if [ -z "$pid" ]; then
