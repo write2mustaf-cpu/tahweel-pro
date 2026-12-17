@@ -222,15 +222,23 @@ if tap_node "$current" --text "الجملة"; then
 fi
 adb exec-out screencap -p > "${SCREENSHOT%.png}-after-mode.png"
 
+# Pressing the start button is the app's own way forward, so it is asserted: the
+# activity stack must name the app after the press.
 adb logcat -c || true
 if tap_node after-select --id id/btnStartApp; then
   if responds_to after-start-app; then
     note "the start button moved the app past the fork"
     adb exec-out screencap -p > "${SCREENSHOT%.png}-after-start.png"
   else
-    note "the start button produced no response; recorded, not asserted"
+    note "the start button produced no response, so the app did not advance past the fork"
+    exit 1
   fi
 fi
+
+# MainActivity opens on a backup progress screen ("جاري النسخ الاحتياطي اليومي"), so the
+# dump after a pause is what shows whether the home screen follows it.
+sleep 12
+dump_ui after-main
 record mode_outcome "$mode_outcome"
 
 # Input delivery, which is what makes the screen above mean anything: relaunch the
