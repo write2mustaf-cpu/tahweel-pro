@@ -45,6 +45,7 @@ REQUIRED_FILES = [
     "tools/stage_image_context.sh",
     "tools/smoke_test_emulator.sh",
     "tools/ui_tap.py",
+    "tools/check_release_claims.py",
 ]
 
 DOC_SECTIONS = [

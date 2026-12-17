@@ -68,6 +68,15 @@ jobs:
           cd release-asset
           sha256sum -c SHA256SUMS.txt
 
+      - name: Check the asset against the documented claims
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          set -euo pipefail
+          python3 tools/check_release_claims.py \
+            --apk "release-asset/TahweelPro-${VERSION}.apk" --release "$TAG"
+
       - name: Enable KVM
         run: |
           set -euo pipefail
