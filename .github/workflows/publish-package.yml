@@ -103,18 +103,29 @@ jobs:
           # The image must carry the binary users download from the release, not a
           # second build of the same source: the two are not byte-identical, and a
           # checksum that disagrees with SHA256SUMS.txt on the release looks like
-          # tampering. The release is built by the Release workflow for the same
-          # tag, so wait for its assets instead of racing it.
+          # tampering. The Release workflow builds that asset for the same commit,
+          # so follow its run: a failed release fails this job in seconds instead
+          # of leaving it polling for assets that will never appear.
+          commit="$(git rev-list -n 1 "$TAG")"
           mkdir -p build/release-asset
           downloaded=false
           for attempt in $(seq 1 40); do
+            run="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow release.yml \
+                     --commit "$commit" --limit 1 --json databaseId,status,conclusion \
+                     --jq '.[0] | "\(.databaseId) \(.status) \(.conclusion)"' || true)"
+            read -r run_id run_status run_conclusion <<< "$run"
+            if [ -n "${run_id:-}" ] && [ "$run_status" = "completed" ] && [ "$run_conclusion" != "success" ]; then
+              echo "the Release run for $TAG finished as $run_conclusion" >&2
+              echo "${{ github.server_url }}/${{ github.repository }}/actions/runs/$run_id" >&2
+              exit 1
+            fi
             if gh release download "$TAG" --repo "$GITHUB_REPOSITORY" \
                  --pattern "TahweelPro-${VERSION}.apk" --pattern "SHA256SUMS.txt" \
                  --dir build/release-asset --clobber; then
               downloaded=true
               break
             fi
-            echo "assets for $TAG are not published yet (attempt $attempt of 40)"
+            echo "assets for $TAG are not published yet (attempt $attempt of 40, release run ${run_status:-unknown})"
             sleep 15
           done
           if [ "$downloaded" != true ]; then
