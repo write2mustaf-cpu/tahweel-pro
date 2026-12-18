@@ -338,3 +338,17 @@ def test_the_faq_explains_the_tag_against_the_manifest(root):
         version_name in block and version_code in block and "versionCode" in block
         for block in paragraphs
     ), "no FAQ answer states the versionName/versionCode the releases actually carry"
+
+
+def test_the_faq_answers_which_release_is_installed(root):
+    """Every release reports 78.6/78, and the app never reads its own version."""
+    reader = (root / "source" / "smali" / "j0" / "c.smali").read_text(encoding="utf-8")
+    assert "PackageInfo;->versionName" in reader, "the version is read somewhere else now; revisit the FAQ"
+    update = (root / "source" / "smali" / "com" / "easybusiness" / "fadi" / "tahweelpro" / "UpdateActivity.smali").read_text(encoding="utf-8")
+    assert "Lj0/c;->p(" in update, "the update screen no longer shows the version; revisit the FAQ"
+
+    faq = (root / "docs" / "09-faq.md").read_text(encoding="utf-8")
+    answers = [block for block in faq.split("\n\n") if "كيف أعرف أي إصدار مثبّت عندي؟" in block]
+    assert answers, "the FAQ no longer answers which release is installed"
+    assert "SHA256SUMS" in answers[0] and "78.6" in answers[0]
+    assert "شاشة التحديث" in answers[0], "the answer no longer says where the number is shown"
