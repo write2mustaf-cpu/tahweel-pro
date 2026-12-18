@@ -51,6 +51,10 @@ tap_node() {
 
 adb wait-for-device
 
+# Cleared before the app runs, so a file from an earlier session cannot answer for this one.
+BACKUP_DIR="/sdcard/tahweelpro_backup"
+adb shell rm -rf "$BACKUP_DIR" >/dev/null 2>&1 || true
+
 note "installing $APK"
 adb install -r "$APK"
 
@@ -240,6 +244,53 @@ fi
 sleep 12
 dump_ui after-main
 record mode_outcome "$mode_outcome"
+
+# The start button opens DailyBackupActivity, which copies /sdcard/tahweelpro/tahweel.db
+# to /sdcard/tahweelpro_backup/daily_<date>.db. docs/04 tells every user to take a backup
+# before installing an update, so this is the file that advice depends on.
+#
+# On a first launch the database does not exist yet, the copy fails with ENOENT, and the
+# progress screen stays up. That is recorded rather than asserted: a fresh install has
+# nothing to back up, and the app's handling of it is tracked as an issue. What the walk
+# does assert is that BACK gets a user off that screen, which the input check below proves.
+backup_listing=""
+stuck_on_backup=0
+for attempt in $(seq 1 12); do
+  backup_listing="$(adb shell stat -c '%s %n' "$BACKUP_DIR"/daily_*.db 2>/dev/null | tr -d '\r' || true)"
+  if [ -n "$backup_listing" ]; then
+    note "backup appeared after $((attempt * 5))s"
+    break
+  fi
+  dump_ui "backup-poll-$attempt"
+  if ! grep -q 'جاري النسخ الاحتياطي اليومي' "$UI_DUMP_DIR/backup-poll-$attempt.xml" 2>/dev/null; then
+    break
+  fi
+  stuck_on_backup=1
+  sleep 5
+done
+
+if [ -n "$backup_listing" ]; then
+  backup_bytes="$(printf '%s\n' "$backup_listing" | awk '$1 > 0 {sum += $1} END {print sum + 0}')"
+  note "the daily backup wrote $backup_bytes bytes"
+  record backup "$backup_bytes bytes"
+  adb exec-out screencap -p > "${SCREENSHOT%.png}-after-backup.png"
+elif [ "$stuck_on_backup" -eq 1 ]; then
+  note "the app is still on the daily backup screen after 60s; on a first launch there is no database to copy"
+  adb shell ls -la /sdcard/tahweelpro/ 2>&1 | head -5 || true
+  adb logcat -d 2>/dev/null | grep -iE "FileNotFoundException" | tail -2 || true
+  record backup "no file: the first launch has no database to copy"
+  adb exec-out screencap -p > "${SCREENSHOT%.png}-backup-screen.png"
+else
+  note "the daily backup screen closed without writing a file"
+  record backup "no file: the screen closed without writing"
+fi
+
+if grep -q 'id/drawermenu' "$UI_DUMP_DIR/after-main.xml" 2>/dev/null; then
+  record home_screen "reached"
+else
+  note "the app is not on the home screen after the daily backup, so its manual backup button was not reached"
+  record home_screen "not reached"
+fi
 
 # Input delivery, which is what makes the screen above mean anything: relaunch the
 # app and send BACK. If the focused window does not move, nothing is reaching it.
