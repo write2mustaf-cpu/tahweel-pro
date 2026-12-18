@@ -29,6 +29,30 @@ def test_workflow_is_pinned_and_scoped(root, name):
                 assert uses.split("@")[1] not in {"main", "master"}, f"{name}: moving ref {uses}"
 
 
+def test_every_workflow_file_is_pinned_and_scoped(root):
+    """The parametrized list above is easy to forget; this one covers every file."""
+    for path in sorted((root / ".github" / "workflows").glob("*.yml")):
+        data = load(root, path.name)
+        assert data.get("permissions") is not None, f"{path.name} has no permissions block"
+        for job_name, job in data["jobs"].items():
+            assert "timeout-minutes" in job, f"{path.name}:{job_name} has no timeout"
+            for step in job.get("steps", []):
+                uses = step.get("uses")
+                if uses:
+                    assert uses.split("@")[1] not in {"main", "master"}, f"{path.name}: moving ref {uses}"
+
+
+def test_each_action_is_used_at_one_version(root):
+    """Two versions of checkout across nine files is how a workflow drifts unnoticed."""
+    versions: dict[str, set[str]] = {}
+    for path in sorted((root / ".github" / "workflows").glob("*.yml")):
+        for uses in re.findall(r"uses:\s*([\w./-]+@[\w.-]+)", path.read_text(encoding="utf-8")):
+            action, _, ref = uses.partition("@")
+            versions.setdefault(action, set()).add(ref)
+    mixed = {action: refs for action, refs in versions.items() if len(refs) > 1}
+    assert not mixed, f"actions pinned at more than one version: {mixed}"
+
+
 @pytest.mark.parametrize("name", WORKFLOWS)
 def test_workflow_declares_permissions(root, name):
     data = load(root, name)

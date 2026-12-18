@@ -237,3 +237,19 @@ def test_documented_api_levels_match_the_registry(root):
         text = (root / document).read_text(encoding="utf-8")
         for fragment in expected:
             assert fragment in text, f"{document} does not state '{fragment}' as the registry does"
+
+
+def test_the_license_is_proprietary_and_the_pages_say_so(root):
+    """A custom licence shows as NOASSERTION on GitHub; the repository must explain that."""
+    licence = (root / "LICENSE").read_text(encoding="utf-8")
+    assert "All Rights Reserved" in licence
+    assert "Mustafa Abu Mohammad" in licence
+
+    readme_ar = (root / "README.md").read_text(encoding="utf-8")
+    assert "[LICENSE](LICENSE)" in readme_ar and "مملوك" in readme_ar
+    readme_en = (root / "README.en.md").read_text(encoding="utf-8")
+    assert "[LICENSE](LICENSE)" in readme_en and "Proprietary" in readme_en
+
+    faq = (root / "docs" / "09-faq.md").read_text(encoding="utf-8")
+    assert "[LICENSE](../LICENSE)" in faq, "the FAQ does not answer the licence question"
+    assert "NOASSERTION" in faq, "the FAQ does not explain why GitHub shows NOASSERTION"
