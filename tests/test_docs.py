@@ -266,3 +266,33 @@ def test_no_badge_hardcodes_a_version(root):
     for name in ("README.md", "README.en.md"):
         text = (root / name).read_text(encoding="utf-8")
         assert check_structure.badges_with_versions(text) == [], f"{name} hardcodes a version in a badge"
+
+
+def test_the_two_readmes_stay_in_step(root):
+    """The English page once advertised v80.23 while the Arabic page said v80.33."""
+    arabic = (root / "README.md").read_text(encoding="utf-8")
+    english = (root / "README.en.md").read_text(encoding="utf-8")
+
+    assert arabic.count("\n## ") == english.count("\n## "), "the two pages have different section counts"
+    assert len(re.findall(r"<a id=", arabic)) == len(re.findall(r"<a id=", english)), "anchors differ"
+
+    local = lambda text: sorted({link for link in re.findall(r"\]\(([^)#]+)\)", text)})
+    assert local(arabic) == local(english), "the two pages link to different local files"
+
+
+def test_support_channels_are_the_ones_the_app_shows(root):
+    """docs/10 claims these come from AboutDialog.smali; hold it to that."""
+    support = (root / "docs" / "10-support.md").read_text(encoding="utf-8")
+    smali = "\n".join(
+        path.read_text(encoding="utf-8", errors="ignore")
+        for path in (root / "source" / "smali").rglob("*.smali")
+    )
+
+    channels = re.findall(r"<(https://(?:t\.me|www\.facebook\.com|www\.youtube\.com)[^>]+)>", support)
+    assert len(channels) == 5, f"expected five app channels in docs/10, found {channels}"
+    for url in channels:
+        assert url in smali, f"docs/10 lists {url}, which the app does not contain"
+    assert "mwings740@gmail.com" in smali, "the documented support address is not the app's"
+    assert "https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest" in smali, (
+        "docs/10 says the update check opens the releases page; the app says otherwise"
+    )
