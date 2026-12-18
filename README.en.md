@@ -381,6 +381,7 @@ need time or network:
 | `code-quality.yml` | every push | repository layout, YAML, ShellCheck, actionlint |
 | `smoke-test.yml` | weekly and on demand | the released app boots on an emulator, walks the first run, and answers input |
 | `release-audit.yml` | monthly and on demand | every published file matches the size and hash the documentation states |
+| `mutation.yml` | weekly and on demand | breaks documented facts on purpose in a copy of the repository and checks that the named test fails |
 | `package-audit.yml` | weekly | the GHCR image carries the same file, same hash |
 
 Tagging `v*` makes `release.yml` run every check, then publish `TahweelPro-<version>.apk` with

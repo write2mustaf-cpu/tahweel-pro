@@ -1,0 +1,33 @@
+name: Mutation check
+
+# A test that stops failing when the thing it guards is broken is worse than no test: it
+# reports safety that is not there. This job breaks documented facts on purpose, in a copy
+# of the repository, and expects the named test to notice.
+
+on:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mutate:
+    name: Every guard still fails when its subject breaks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Break each documented fact and expect the suite to notice
+        run: python3 tools/mutation_check.py
