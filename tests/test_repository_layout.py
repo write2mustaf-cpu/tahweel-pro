@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 
 import pytest
 from PIL import Image
@@ -65,3 +66,49 @@ def test_license_keeps_original_terms(root):
     text = (root / "LICENSE").read_text(encoding="utf-8")
     assert "مصطفى" in text or "Mustafa" in text
     assert len(text) > 500
+
+
+SCREENSHOTS = (
+    "01-welcome.png",
+    "02-mode-selection.png",
+    "03-main-transfer.png",
+    "04-side-menu.png",
+    "05-quick-query.png",
+    "06-debts-accounting.png",
+    "07-about-support.png",
+    "08-input-validation.png",
+)
+
+
+def test_screenshots_are_the_documented_crops(root):
+    """docs/03 promises 1080x1740 crops of a 1080x1920 emulator screen."""
+    for name in SCREENSHOTS:
+        path = root / "assets" / "screenshots" / name
+        assert path.is_file(), f"assets/screenshots/{name} is missing"
+        assert Image.open(path).size == (1080, 1740), f"{name} is not the documented crop"
+
+
+def test_screenshots_are_pictures_not_placeholders(root):
+    for name in SCREENSHOTS:
+        path = root / "assets" / "screenshots" / name
+        assert path.stat().st_size > 10_000, f"{name} is too small to be a screenshot"
+        colours = Image.open(path).convert("RGB").getcolors(maxcolors=1 << 20) or []
+        assert len(colours) > 300, f"{name} looks blank: only {len(colours)} colours"
+
+
+def test_no_two_screenshots_are_the_same_picture(root):
+    seen: dict[bytes, str] = {}
+    for name in SCREENSHOTS:
+        digest = (root / "assets" / "screenshots" / name).read_bytes()
+        assert digest not in seen, f"{name} is a copy of {seen.get(digest)}"
+        seen[digest] = name
+
+
+def test_the_screenshot_table_matches_the_files(root):
+    text = (root / "docs" / "03-screenshots.md").read_text(encoding="utf-8")
+    linked = {
+        part.rsplit("/", 1)[-1]
+        for part in re.findall(r"\]\((\.\./assets/screenshots/[^)]+)\)", text)
+    }
+    on_disk = {path.name for path in (root / "assets" / "screenshots").glob("*.png")}
+    assert linked == on_disk, f"documented but absent: {linked - on_disk}, present but undocumented: {on_disk - linked}"
