@@ -209,11 +209,21 @@ def check_anchors() -> None:
         check(False, message.replace(f"{ROOT}/", ""))
 
 
+BADGE_URL = re.compile(r'https://img\.shields\.io/[^"\s)]+')
+
+
+def badges_with_versions(text: str) -> list[str]:
+    """A hardcoded version in a badge goes stale the moment the next release ships."""
+    return [url for url in BADGE_URL.findall(text) if re.search(r"v\d+\.\d+", url)]
+
+
 def check_badges() -> None:
     for readme in (ROOT / "README.md", ROOT / "README.en.md"):
         text = readme.read_text(encoding="utf-8")
         for label, url in BADGES.items():
             check(url in text, f"{readme.name}: missing live {label} badge ({url})")
+        for url in badges_with_versions(text):
+            check(False, f"{readme.name}: badge hardcodes a version -> {url}")
 
 
 def check_no_placeholders() -> None:
