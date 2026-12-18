@@ -177,3 +177,10 @@ def test_sums_file_must_repeat_the_hash_of_the_apk(tmp_path):
 
     sums.write_text("", encoding="utf-8")
     assert claims.sums_disagreements(apk, sums), "a missing entry in SHA256SUMS.txt went unnoticed"
+
+
+def test_the_v80_28_note_is_guarded():
+    """docs/06 sends Android 5.0-6.0 users to v80.29 because v80.28 has no v1 signature."""
+    assert claims.v1_problem({"v1": "false"}) is None
+    assert claims.v1_problem({"v1": ""}) is None
+    assert claims.v1_problem({"v1": "true"}), "a v1 signature appearing in v80.28 went unnoticed"
