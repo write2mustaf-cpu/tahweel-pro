@@ -53,3 +53,14 @@ jobs:
 
       - name: Run tests
         run: tools/gradle_retry.sh test --no-daemon --stacktrace
+
+      # A test that skips in CI is a test that did not run, and the job goes green anyway.
+      # Locally the SDK-dependent tests skip on purpose; here every input is installed.
+      - name: No test may skip in CI
+        run: |
+          set -euo pipefail
+          python3 -m pytest -q -rs tests | tee skip-report.log
+          if grep -qE '[0-9]+ skipped' skip-report.log; then
+            echo "::error::a test skipped in CI, where every input should be present; see the reasons above"
+            exit 1
+          fi

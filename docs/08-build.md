@@ -98,7 +98,7 @@ ANDROID_HOME=/opt/android-sdk bash tools/android_lint.sh --update-baseline
 | سير العمل | المُشغِّل | الوظيفة |
 |---|---|---|
 | `build.yml` | push / PR | يبني الملف ويتحقق منه ويحفظه كـartifact |
-| `tests.yml` | push / PR | يشغّل `checkStructure` و`pytest` |
+| `tests.yml` | push / PR | يشغّل `checkStructure` و`pytest`، ويفشل إن تُخطّي أي اختبار: الاختبار المتخطّى في CI يعلن نجاحًا بلا تشغيل |
 | `android-lint.yml` | push / PR | يشغّل Lint ويحفظ التقارير |
 | `code-quality.yml` | push / PR | يتحقق من YAML وMarkdown والروابط والسكربتات |
 | `mutation.yml` | أسبوعيًا وعند الطلب | يكسر حقيقة موثّقة في نسخة من المستودع (`tools/mutation_check.py`) ويتوقع سقوط الاختبار المسمّى؛ إن نجا التغيير فالفحص لا يحمي شيئًا |

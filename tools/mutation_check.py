@@ -29,6 +29,7 @@ MUTATIONS: list[tuple[str, str, str, str]] = [
     ("README.md", "(docs/06-download.md)", "(docs/06-downloads.md)", "test_the_two_readmes_stay_in_step"),
     ("README.md", "workflows/tests.yml/badge.svg", "workflows/test.yml/badge.svg", "test_every_badge_points_at_a_workflow_that_exists"),
     ("README.en.md", 'alt="APK Downloads"', 'alt="Downloads"', "test_both_readmes_keep_the_six_live_badges"),
+    (".github/workflows/tests.yml", "grep -qE '[0-9]+ skipped' skip-report.log", "grep -qE 'never-matches' skip-report.log", "test_the_ci_run_refuses_a_skipped_test"),
 ]
 
 
