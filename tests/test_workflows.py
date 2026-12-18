@@ -315,3 +315,10 @@ def test_the_release_audit_refuses_to_pass_on_an_empty_table(root):
     audit = (root / ".github" / "workflows" / "release-audit.yml").read_text(encoding="utf-8")
     assert "the download table listed no releases to audit" in audit
     assert '"${checked}" -ne "${expected}"' in audit
+
+
+def test_the_ci_run_refuses_a_skipped_test(root):
+    """A skipped test in CI reports success without running, which is the same as no test."""
+    tests = (root / ".github" / "workflows" / "tests.yml").read_text(encoding="utf-8")
+    assert "-rs tests" in tests, "the CI run does not ask pytest for skip reasons"
+    assert "grep -qE '[0-9]+ skipped' skip-report.log" in tests, "nothing fails when a test skips in CI"
