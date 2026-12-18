@@ -113,6 +113,17 @@ def read_metadata(apk: Path) -> dict[str, object]:
     }
 
 
+def sums_disagreements(apk: Path, sums: Path) -> list[str]:
+    """`SHA256SUMS.txt` ships beside the APK; it must repeat that APK's own hash."""
+    _, sha = digest(apk)
+    rows = [line.split() for line in sums.read_text(encoding="utf-8").splitlines() if line.strip()]
+    listed = [(row[0], row[-1].lstrip("*")) for row in rows if len(row) >= 2]
+    entries = [value for value, name in listed if name == apk.name]
+    if not entries:
+        return [f"{sums.name} does not list {apk.name}"]
+    return [f"{sums.name} says {value} for {apk.name}, the file hashes to {sha}" for value in entries if value.lower() != sha]
+
+
 def registry() -> dict[str, dict[str, object]]:
     artifacts = json.loads(ARTIFACTS.read_text(encoding="utf-8"))
     return {entry["release"]: entry for entry in artifacts.get("artifacts", [])}
@@ -157,6 +168,11 @@ def main() -> int:
     parser.add_argument("--release", help="release tag to check; defaults to the newest documented one")
     parser.add_argument("--list", action="store_true", help="print every documented release")
     parser.add_argument(
+        "--sums",
+        type=Path,
+        help="the SHA256SUMS.txt published beside this APK",
+    )
+    parser.add_argument(
         "--metadata",
         action="store_true",
         help="also compare package, version, signature and alignment with the registry (needs the SDK)",
@@ -197,6 +213,9 @@ def main() -> int:
             return 2
         package = json.loads(ARTIFACTS.read_text(encoding="utf-8"))["package"]
         problems += compare_metadata(release, meta, entries, package)
+
+    if args.sums:
+        problems += sums_disagreements(args.apk, args.sums)
 
     if problems:
         print(f"{release}: {args.apk.name} does not match what is published about it", file=sys.stderr)
