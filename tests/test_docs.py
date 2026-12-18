@@ -352,3 +352,18 @@ def test_the_faq_answers_which_release_is_installed(root):
     assert answers, "the FAQ no longer answers which release is installed"
     assert "SHA256SUMS" in answers[0] and "78.6" in answers[0]
     assert "شاشة التحديث" in answers[0], "the answer no longer says where the number is shown"
+
+
+def test_the_faq_warns_that_the_database_never_migrates(root):
+    """A restore after an upgrade only works while the schema is unchanged."""
+    helper = (root / "source" / "smali" / "com" / "easybusiness" / "fadi" / "tahweelpro" / "c.smali").read_text(encoding="utf-8")
+    start = helper.index(".method public onUpgrade(")
+    body = helper[start:helper.index(".end method", start)]
+    assert "invoke" not in body and "const-string" not in body, (
+        "onUpgrade now does something, so the FAQ answer about restoring old backups needs rewriting"
+    )
+
+    faq = (root / "docs" / "09-faq.md").read_text(encoding="utf-8")
+    answers = [block for block in faq.split("\n\n") if "هل تُقرأ نسخة احتياطية قديمة بعد التحديث؟" in block]
+    assert answers, "the FAQ no longer answers whether an old backup opens after an upgrade"
+    assert "onUpgrade" in answers[0] and "2" in answers[0]
