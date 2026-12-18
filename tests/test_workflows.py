@@ -308,3 +308,10 @@ def test_smoke_test_checks_more_than_install_success(root):
     assert "dismiss_permission_dialogs" in script, "a permission dialog would stop the walk"
     assert "--text ALLOW" in script, "the prompt is checked but never answered"
     assert "kept coming after six" in script, "a dialog loop has no way out"
+
+
+def test_the_release_audit_refuses_to_pass_on_an_empty_table(root):
+    """Zero rows and zero checks both look like success; the workflow has to tell them apart."""
+    audit = (root / ".github" / "workflows" / "release-audit.yml").read_text(encoding="utf-8")
+    assert "the download table listed no releases to audit" in audit
+    assert '"${checked}" -ne "${expected}"' in audit

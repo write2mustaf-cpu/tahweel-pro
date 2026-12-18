@@ -112,3 +112,17 @@ def test_the_screenshot_table_matches_the_files(root):
     }
     on_disk = {path.name for path in (root / "assets" / "screenshots").glob("*.png")}
     assert linked == on_disk, f"documented but absent: {linked - on_disk}, present but undocumented: {on_disk - linked}"
+
+
+def test_the_scans_that_guard_this_repository_are_not_looking_at_nothing(root):
+    """A test that loops over a directory passes when the directory is gone."""
+    scans = {
+        "source/smali": len(list((root / "source" / "smali").rglob("*.smali"))),
+        "the app package": len(list((root / "source" / "smali" / "com" / "easybusiness" / "fadi" / "tahweelpro").rglob("*.smali"))),
+        "source/res": len(list((root / "source" / "res").rglob("*.xml"))),
+        ".github/workflows": len(list((root / ".github" / "workflows").glob("*.yml"))),
+        "assets/screenshots": len(list((root / "assets" / "screenshots").glob("*.png"))),
+        "docs": len(list((root / "docs").glob("*.md"))),
+    }
+    empty = sorted(name for name, count in scans.items() if count == 0)
+    assert not empty, f"these scans would pass without examining anything: {empty}"
