@@ -27,6 +27,8 @@ MUTATIONS: list[tuple[str, str, str, str]] = [
     ("docs/03-screenshots.md", "screenshots/01-welcome.png", "screenshots/01-welcome-gone.png", "test_the_screenshot_table_matches_the_files"),
     ("docs/08-build.md", "tests.yml", "tests-gone.yml", "test_the_build_document_names_workflows_that_exist"),
     ("README.md", "(docs/06-download.md)", "(docs/06-downloads.md)", "test_the_two_readmes_stay_in_step"),
+    ("README.md", "workflows/tests.yml/badge.svg", "workflows/test.yml/badge.svg", "test_every_badge_points_at_a_workflow_that_exists"),
+    ("README.en.md", 'alt="APK Downloads"', 'alt="Downloads"', "test_both_readmes_keep_the_six_live_badges"),
 ]
 
 
