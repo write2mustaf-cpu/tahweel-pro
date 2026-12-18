@@ -42,8 +42,23 @@ jobs:
             checked=$((checked + 1))
             rm -rf "$dir"
           done < rows.txt
+      - name: The excluded release still lacks the v1 signature the note describes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p audit/v80.28
+          gh release download v80.28 --repo "$GITHUB_REPOSITORY" \
+            --pattern "TahweelPro-80.28.apk" --dir audit/v80.28 --clobber
+          python3 tools/check_release_claims.py \
+            --apk audit/v80.28/TahweelPro-80.28.apk --expect-no-v1
+          rm -rf audit/v80.28
+
+      - name: Summarise
+        run: |
           {
             echo "### Release audit"
             echo
             echo "${checked} documented releases match the files published beside them."
+            echo "v80.28 still has no v1 signature, so the exclusion note still holds."
           } >> "$GITHUB_STEP_SUMMARY"

@@ -124,6 +124,17 @@ def sums_disagreements(apk: Path, sums: Path) -> list[str]:
     return [f"{sums.name} says {value} for {apk.name}, the file hashes to {sha}" for value in entries if value.lower() != sha]
 
 
+def v1_problem(meta: dict[str, object]) -> str | None:
+    """v80.28 is excluded from the download table for one reason: no v1 signature.
+
+    The note that tells Android 5.0-6.0 users to take v80.29 instead is only true while
+    that stays the case, so the audit re-reads it every run.
+    """
+    if str(meta.get("v1", "")).lower() == "true":
+        return "the file now carries a v1 signature, so the note in docs/06-download.md is stale"
+    return None
+
+
 def registry() -> dict[str, dict[str, object]]:
     artifacts = json.loads(ARTIFACTS.read_text(encoding="utf-8"))
     return {entry["release"]: entry for entry in artifacts.get("artifacts", [])}
@@ -168,6 +179,11 @@ def main() -> int:
     parser.add_argument("--release", help="release tag to check; defaults to the newest documented one")
     parser.add_argument("--list", action="store_true", help="print every documented release")
     parser.add_argument(
+        "--expect-no-v1",
+        action="store_true",
+        help="check that this file has no v1 signature (the v80.28 note)",
+    )
+    parser.add_argument(
         "--sums",
         type=Path,
         help="the SHA256SUMS.txt published beside this APK",
@@ -187,6 +203,17 @@ def main() -> int:
     if args.list:
         for release in sorted(rows, key=version_key):
             print(release, rows[release]["sha256"], rows[release]["size"])
+        return 0
+
+    if args.expect_no_v1:
+        if not args.apk:
+            parser.error("--expect-no-v1 needs --apk")
+        meta = read_metadata(args.apk)
+        problem = v1_problem(meta)
+        if problem:
+            print(f"{args.apk.name}: {problem}", file=sys.stderr)
+            return 1
+        print(f"{args.apk.name}: no v1 signature, as docs/06-download.md says")
         return 0
 
     if not args.apk:
