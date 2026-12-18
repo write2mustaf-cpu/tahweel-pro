@@ -200,7 +200,7 @@
 
 <p align="center">
   <a href="https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest">
-    <img src="https://img.shields.io/badge/%D8%A3%D8%AD%D8%AF%D8%AB%20%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-v80.33-0A9DC0?style=for-the-badge&logo=android&logoColor=white" alt="أحدث إصدار v80.33">
+    <img src="https://img.shields.io/github/v/release/write2mustaf-cpu/tahweel-pro?label=%D8%A3%D8%AD%D8%AF%D8%AB%20%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1&style=flat-square&logo=android&logoColor=white" alt="أحدث إصدار">
   </a>
 </p>
 

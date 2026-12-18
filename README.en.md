@@ -195,7 +195,7 @@ Full technical detail in [docs/05-requirements.md](docs/05-requirements.md).
 
 <p align="center">
   <a href="https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest">
-    <img src="https://img.shields.io/badge/latest%20release-v80.23-0A9DC0?style=for-the-badge&logo=android&logoColor=white" alt="Latest release v80.23">
+    <img src="https://img.shields.io/github/v/release/write2mustaf-cpu/tahweel-pro?label=latest%20release&style=flat-square&logo=android&logoColor=white" alt="Latest release">
   </a>
 </p>
 

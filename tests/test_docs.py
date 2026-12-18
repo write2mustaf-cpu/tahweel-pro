@@ -4,6 +4,12 @@ from __future__ import annotations
 
 import json
 import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+
+import check_structure  # noqa: E402
 
 import pytest
 
@@ -253,3 +259,10 @@ def test_the_license_is_proprietary_and_the_pages_say_so(root):
     faq = (root / "docs" / "09-faq.md").read_text(encoding="utf-8")
     assert "[LICENSE](../LICENSE)" in faq, "the FAQ does not answer the licence question"
     assert "NOASSERTION" in faq, "the FAQ does not explain why GitHub shows NOASSERTION"
+
+
+def test_no_badge_hardcodes_a_version(root):
+    """The English hero badge said v80.23 while v80.33 was the latest release."""
+    for name in ("README.md", "README.en.md"):
+        text = (root / name).read_text(encoding="utf-8")
+        assert check_structure.badges_with_versions(text) == [], f"{name} hardcodes a version in a badge"
