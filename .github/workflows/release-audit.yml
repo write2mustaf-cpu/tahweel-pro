@@ -28,6 +28,11 @@ jobs:
         run: |
           set -uo pipefail
           python3 tools/check_release_claims.py --list > rows.txt
+          expected=$(grep -c . rows.txt || true)
+          if [ "${expected}" -eq 0 ]; then
+            echo "::error::the download table listed no releases to audit"
+            exit 1
+          fi
           checked=0
           failed=""
           while read -r release _sha _size; do
@@ -52,6 +57,10 @@ jobs:
             echo "${checked} documented releases match the files published beside them."
             echo "v80.28 still has no v1 signature, so the exclusion note still holds."
           } >> "$GITHUB_STEP_SUMMARY"
+          if [ "${checked}" -ne "${expected}" ]; then
+            echo "::error::only ${checked} of ${expected} releases were checked"
+            exit 1
+          fi
           if [ -n "${failed}" ]; then
             echo "::error::releases that do not match what is published about them:${failed}"
             exit 1
