@@ -404,3 +404,26 @@ def test_the_build_document_names_workflows_that_exist(root):
     named = set(re.findall(r"[a-z][a-z-]*\.yml", doc))
     assert named, "docs/08 names no workflow at all"
     assert named <= existing, f"docs/08 names workflows that do not exist: {sorted(named - existing)}"
+
+
+BADGES = ("Build Status", "Tests Status", "Android Lint", "Code Quality", "Latest Release", "APK Downloads")
+
+
+def test_both_readmes_keep_the_six_live_badges(root):
+    """A badge that quietly disappears takes its live status with it."""
+    for name in ("README.md", "README.en.md"):
+        text = (root / name).read_text(encoding="utf-8")
+        missing = [badge for badge in BADGES if f'alt="{badge}"' not in text]
+        assert not missing, f"{name} no longer shows: {missing}"
+
+
+def test_every_badge_points_at_a_workflow_that_exists(root):
+    """A badge for a renamed workflow renders as 'no status' and nobody notices."""
+    workflows = {path.name for path in (root / ".github" / "workflows").glob("*.yml")}
+    assert workflows, "no workflows found"
+    for name in ("README.md", "README.en.md"):
+        text = (root / name).read_text(encoding="utf-8")
+        named = set(re.findall(r"actions/workflows/([a-z0-9-]+\.yml)", text))
+        assert named, f"{name} has no workflow badges"
+        unknown = sorted(named - workflows)
+        assert not unknown, f"{name} badges workflows that do not exist: {unknown}"
