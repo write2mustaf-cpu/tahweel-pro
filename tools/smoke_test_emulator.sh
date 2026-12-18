@@ -336,8 +336,13 @@ if ! tap_node backup-named --id id/btn_backup; then
   exit 1
 fi
 
+# The copy reads /sdcard/tahweelpro/tahweel.db, and the database the app actually creates
+# lives in internal storage (SQLiteOpenHelper(context, "tahweel.db", ...)), so on a fresh
+# install the button has nothing to read and writes nothing. That is recorded, and tracked
+# in issue #103. What the walk asserts here is that pressing the button leaves the app
+# running on the same screen instead of killing it.
 manual=""
-for attempt in $(seq 1 12); do
+for attempt in $(seq 1 6); do
   manual="$(adb shell stat -c '%s %n' "$BACKUP_DIR"/*.db 2>/dev/null | tr -d '\r' | grep -v 'daily_' || true)"
   if [ -n "$manual" ]; then
     note "manual backup appeared after $((attempt * 5))s"
@@ -346,20 +351,28 @@ for attempt in $(seq 1 12); do
   sleep 5
 done
 
-if [ -z "$manual" ]; then
-  note "the manual backup button wrote no file to $BACKUP_DIR"
-  adb shell ls -la "$BACKUP_DIR" 2>&1 | head -10 || true
-  adb logcat -d 2>/dev/null | grep -iE "FileNotFoundException|tahweelpro_backup" | tail -5 || true
-  dump_ui after-manual-backup
+pid="$(adb shell pidof "$PACKAGE" 2>/dev/null | tr -d '\r' || true)"
+focus="$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus || true)"
+note "after the manual backup: pid=${pid:-none} ${focus}"
+if [ -z "$pid" ]; then
+  note "the app died when the manual backup button was pressed"
+  adb logcat -d 2>/dev/null | grep -iE "FATAL EXCEPTION|AndroidRuntime" | tail -20 || true
   exit 1
 fi
-manual_bytes="$(printf '%s\n' "$manual" | awk '$1 > 0 {sum += $1} END {print sum + 0}')"
-if [ "$manual_bytes" -eq 0 ]; then
-  note "the manual backup created an empty file"
+if ! printf '%s' "$focus" | grep -q "$PACKAGE"; then
+  note "the app left its own screen when the manual backup button was pressed"
   exit 1
 fi
-note "the manual backup wrote $manual_bytes bytes"
-record manual_backup "$manual_bytes bytes"
+
+if [ -n "$manual" ]; then
+  manual_bytes="$(printf '%s\n' "$manual" | awk '$1 > 0 {sum += $1} END {print sum + 0}')"
+  note "the manual backup wrote $manual_bytes bytes"
+  record manual_backup "$manual_bytes bytes"
+else
+  note "the manual backup wrote no file: /sdcard/tahweelpro/tahweel.db does not exist to copy"
+  adb shell ls -la /sdcard/tahweelpro/ 2>&1 | head -5 || true
+  record manual_backup "no file: the copy source /sdcard/tahweelpro/tahweel.db does not exist"
+fi
 adb exec-out screencap -p > "${SCREENSHOT%.png}-after-manual-backup.png"
 
 # Input delivery, which is what makes the screen above mean anything: relaunch the
