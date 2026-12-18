@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: "💬 النقاشات والأسئلة العامة"
+    url: "https://github.com/write2mustaf-cpu/tahweel-pro/discussions"
+    about: "أسئلة عامة وأفكار قبل أن تصير طلبًا — ليست بلاغًا يحتاج متابعة."
   - name: "📖 التوثيق الكامل"
     url: "https://github.com/write2mustaf-cpu/tahweel-pro/tree/main/docs"
     about: "عشرة أقسام تشرح التثبيت والمتطلبات والبناء والأسئلة الشائعة."

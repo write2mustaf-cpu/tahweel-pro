@@ -144,7 +144,7 @@
 | 1 | [الترحيب](assets/screenshots/01-welcome.png) | أول تشغيل: تعريف بالتطبيق وطلب الأذونات الأساسية. |
 | 2 | [اختيار النمط](assets/screenshots/02-mode-selection.png) | التفرقة بين نمط «الجملة» و«المفرد» قبل الدخول. |
 | 3 | [التحويل](assets/screenshots/03-main-transfer.png) | الشاشة الرئيسية: رقم الموبايل، الرصيد، السعر، أزرار وحدات/فواتير/كاش. |
-| 4 | [القائمة](assets/screenshots/04-side-menu.png) | الأقسام: الإعدادات، المحاسبة، الزبائن، واجهة الجملة، الدعم. |
+| 4 | [القائمة](assets/screenshots/04-side-menu.png) | الأقسام: التحديث، الإعدادات، صيانة البيانات، المحاسبة، الزبائن، الاستعلامات، واجهة الجملة، الدعم. |
 | 5 | [استعلام سريع](assets/screenshots/05-quick-query.png) | استعلام آخر التحويلات من الشركة عبر USSD. |
 | 6 | [الديون](assets/screenshots/06-debts-accounting.png) | الموردون والزبائن والديون ومجاميع «لنا» و«علينا». |
 | 7 | [حول والدعم](assets/screenshots/07-about-support.png) | بيانات المطوّر وقنوات التحديث والدعم. |
@@ -448,6 +448,7 @@ pip install -r requirements-dev.txt
 | القناة | الاستخدام |
 |---|---|
 | [قوالب البلاغات](https://github.com/write2mustaf-cpu/tahweel-pro/issues/new/choose) | أخطاء، انهيارات، ميزات، تصميم، توافق، دعم |
+| [النقاشات](https://github.com/write2mustaf-cpu/tahweel-pro/discussions) | أسئلة عامة، أفكار قبل أن تصير طلبًا، تجارب الاستخدام |
 | البريد الإلكتروني | mwings740@gmail.com |
 | قناة التحديثات | [t.me/SourceForging](https://t.me/SourceForging) |
 | الدعم المالي | متاح عبر شام كاش من داخل التطبيق |

@@ -140,7 +140,7 @@ refreshing prices and fetching reseller lists. Every screen is Arabic and laid o
 | 1 | [Welcome](assets/screenshots/01-welcome.png) | First launch: app introduction and the initial permission request. |
 | 2 | [Mode selection](assets/screenshots/02-mode-selection.png) | Choosing retail (“الجملة”) or single (“المفرد”) operating mode. |
 | 3 | [Transfer](assets/screenshots/03-main-transfer.png) | Main screen: mobile number, balance, price, units/invoices/cash buttons. |
-| 4 | [Side menu](assets/screenshots/04-side-menu.png) | Sections: settings, accounting, customers, retail mode, support. |
+| 4 | [Side menu](assets/screenshots/04-side-menu.png) | Sections: update, settings, data maintenance, accounting, customers, queries, retail mode, support. |
 | 5 | [Quick query](assets/screenshots/05-quick-query.png) | Querying the last transfers from the operator over USSD. |
 | 6 | [Debts](assets/screenshots/06-debts-accounting.png) | Resellers, customers, debts and the “for us / on us” totals. |
 | 7 | [About and support](assets/screenshots/07-about-support.png) | Developer details, update channels and support links. |
@@ -443,6 +443,7 @@ More in [docs/09-faq.md](docs/09-faq.md).
 | Channel | Use it for |
 |---|---|
 | [Issue forms](https://github.com/write2mustaf-cpu/tahweel-pro/issues/new/choose) | bugs, crashes, features, design, compatibility, support |
+| [Discussions](https://github.com/write2mustaf-cpu/tahweel-pro/discussions) | general questions, ideas before they become requests, usage notes |
 | Email | mwings740@gmail.com |
 | Updates channel | [t.me/SourceForging](https://t.me/SourceForging) |
 | Financial support | Sham Cash, available inside the app |
