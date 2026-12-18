@@ -119,6 +119,7 @@ jobs:
           INPUT: ${{ steps.boot.outputs.input }}
           MAIN: ${{ steps.boot.outputs.main_screen }}
           BACKUP: ${{ steps.boot.outputs.backup }}
+          HOME: ${{ steps.boot.outputs.home_screen }}
         run: |
           set -euo pipefail
           {
@@ -135,8 +136,9 @@ jobs:
             echo "| Window focus | the app holds it |"
             echo "| Mode card | ${MODE:-not walked} |"
             echo "| Input | ${INPUT:-unknown} |"
-            echo "| Main screen | ${MAIN:-not captured} |"
-            echo "| Backup button | ${BACKUP:-not pressed} |"
+            echo "| Screen after the start button | ${MAIN:-not captured} |"
+            echo "| Home screen | ${HOME:-unknown} |"
+            echo "| Daily backup file | ${BACKUP:-not written} |"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Open or update the failure issue
