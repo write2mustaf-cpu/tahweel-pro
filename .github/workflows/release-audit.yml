@@ -16,10 +16,11 @@ permissions:
 
 jobs:
   audit:
+    timeout-minutes: 30
     name: Every documented release against its published file
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Compare each documented release with its asset
         env:
