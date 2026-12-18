@@ -296,3 +296,29 @@ def test_support_channels_are_the_ones_the_app_shows(root):
     assert "https://github.com/write2mustaf-cpu/tahweel-pro/releases/latest" in smali, (
         "docs/10 says the update check opens the releases page; the app says otherwise"
     )
+
+
+BACKUP_ANCHOR = "09-faq.md#البيانات-والنسخ-الاحتياطي"
+
+
+def test_uninstall_advice_points_to_the_backup_steps(root):
+    """Uninstalling deletes /data/data/.../databases/tahweel.db; say so and say where to look."""
+    documents = [root / "README.md", root / "README.en.md", *sorted((root / "docs").glob("*.md"))]
+    for document in documents:
+        text = document.read_text(encoding="utf-8")
+        if not re.search(r"أزل النسخة|uninstall", text):
+            continue
+        assert BACKUP_ANCHOR in text or "(#البيانات-والنسخ-الاحتياطي)" in text, (
+            f"{document.name} tells the reader to uninstall without the backup steps"
+        )
+
+
+def test_in_app_menu_paths_exist_in_the_drawer(root):
+    """docs/04 once sent readers to 'النسخ الاحتياطي'; the drawer calls it 'صيانة البيانات'."""
+    drawer = (root / "source" / "res" / "menu" / "drawermenu.xml").read_text(encoding="utf-8")
+    titles = set(re.findall(r'android:title="([^"]+)"', drawer))
+    documents = [root / "README.md", root / "README.en.md", *sorted((root / "docs").glob("*.md"))]
+    for document in documents:
+        text = document.read_text(encoding="utf-8")
+        for item in re.findall(r"القائمة الجانبية ← ([^`\n،]+)", text):
+            assert item.strip() in titles, f"{document.name} names a drawer item that does not exist: {item.strip()}"
