@@ -120,6 +120,7 @@ jobs:
           MAIN: ${{ steps.boot.outputs.main_screen }}
           BACKUP: ${{ steps.boot.outputs.backup }}
           HOME: ${{ steps.boot.outputs.home_screen }}
+          MANUAL: ${{ steps.boot.outputs.manual_backup }}
         run: |
           set -euo pipefail
           {
@@ -138,6 +139,7 @@ jobs:
             echo "| Input | ${INPUT:-unknown} |"
             echo "| Screen after the start button | ${MAIN:-not captured} |"
             echo "| Home screen | ${HOME:-unknown} |"
+            echo "| Manual backup button | ${MANUAL:-not pressed} |"
             echo "| Daily backup file | ${BACKUP:-not written} |"
           } >> "$GITHUB_STEP_SUMMARY"
 

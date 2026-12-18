@@ -285,12 +285,82 @@ else
   record backup "no file: the screen closed without writing"
 fi
 
-if grep -q 'id/drawermenu' "$UI_DUMP_DIR/after-main.xml" 2>/dev/null; then
-  record home_screen "reached"
-else
-  note "the app is not on the home screen after the daily backup, so its manual backup button was not reached"
-  record home_screen "not reached"
+# The fork cannot be walked past on an emulator with no SIM, but the home screen is
+# exported, so it is opened directly. It is the screen that owns the drawer, and the
+# drawer is where the manual backup lives: the file docs/04 tells users to take before
+# an update. Opening it also creates /sdcard/tahweelpro/tahweel.db, the file the backup
+# copies, so the button finally has something to read.
+note "opening the home screen directly"
+adb shell am start -W -n "$PACKAGE/.fast" > /dev/null 2>&1 || true
+sleep 6
+dump_ui home
+
+if ! grep -q 'id/drawermenu' "$UI_DUMP_DIR/home.xml" 2>/dev/null; then
+  note "the home screen did not open: no id/drawermenu in the hierarchy"
+  adb shell dumpsys window | grep -m1 mCurrentFocus || true
+  exit 1
 fi
+record home_screen "reached"
+note "database before the manual backup:"
+adb shell ls -la /sdcard/tahweelpro/ 2>&1 | head -5 || true
+
+if ! tap_node home --id id/drawermenu; then
+  note "the home screen offers no drawer button (id/drawermenu)"
+  exit 1
+fi
+sleep 2
+dump_ui drawer
+
+if ! tap_node drawer --text "صيانة البيانات"; then
+  note "the drawer does not offer «صيانة البيانات»"
+  exit 1
+fi
+sleep 3
+dump_ui backup-screen
+
+if ! grep -q 'id/btn_backup' "$UI_DUMP_DIR/backup-screen.xml" 2>/dev/null; then
+  note "the drawer did not open the backup screen (no id/btn_backup)"
+  exit 1
+fi
+
+# The backup button refuses an empty name; the auto-name box fills it and disables the field.
+if ! tap_node backup-screen --id id/C_autoName; then
+  note "the backup screen offers no auto-name box (id/C_autoName)"
+  exit 1
+fi
+sleep 1
+dump_ui backup-named
+
+if ! tap_node backup-named --id id/btn_backup; then
+  note "the backup screen offers no backup button (id/btn_backup)"
+  exit 1
+fi
+
+manual=""
+for attempt in $(seq 1 12); do
+  manual="$(adb shell stat -c '%s %n' "$BACKUP_DIR"/*.db 2>/dev/null | tr -d '\r' | grep -v 'daily_' || true)"
+  if [ -n "$manual" ]; then
+    note "manual backup appeared after $((attempt * 5))s"
+    break
+  fi
+  sleep 5
+done
+
+if [ -z "$manual" ]; then
+  note "the manual backup button wrote no file to $BACKUP_DIR"
+  adb shell ls -la "$BACKUP_DIR" 2>&1 | head -10 || true
+  adb logcat -d 2>/dev/null | grep -iE "FileNotFoundException|tahweelpro_backup" | tail -5 || true
+  dump_ui after-manual-backup
+  exit 1
+fi
+manual_bytes="$(printf '%s\n' "$manual" | awk '$1 > 0 {sum += $1} END {print sum + 0}')"
+if [ "$manual_bytes" -eq 0 ]; then
+  note "the manual backup created an empty file"
+  exit 1
+fi
+note "the manual backup wrote $manual_bytes bytes"
+record manual_backup "$manual_bytes bytes"
+adb exec-out screencap -p > "${SCREENSHOT%.png}-after-manual-backup.png"
 
 # Input delivery, which is what makes the screen above mean anything: relaunch the
 # app and send BACK. If the focused window does not move, nothing is reaching it.
