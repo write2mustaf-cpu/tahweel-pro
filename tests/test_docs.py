@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 
 import pytest
@@ -201,3 +202,38 @@ def test_both_readmes_name_every_workflow(root):
         text = (root / readme).read_text(encoding="utf-8")
         missing = [name for name in workflows if name not in text]
         assert not missing, f"{readme} does not mention: {missing}"
+
+
+SCREENSHOT_ROW = re.compile(r"^\|\s*\d+\s*\|\s*\[`([^`]+)`\]\([^)]+\)\s*\|\s*`([^`]+)`\s*\|", re.MULTILINE)
+PACKAGE_PATH = "com/easybusiness/fadi/tahweelpro"
+
+
+def test_screenshot_rows_name_screens_that_exist_in_the_app(root):
+    """Each screenshot claims a screen; that screen has to be in the source we ship."""
+    text = (root / "docs" / "03-screenshots.md").read_text(encoding="utf-8")
+    rows = SCREENSHOT_ROW.findall(text)
+    assert len(rows) >= 4, "the screenshot table lost its screen names"
+
+    manifest = (root / "source" / "AndroidManifest.xml").read_text(encoding="utf-8")
+    for image, screen in rows:
+        if screen.endswith("Activity"):
+            assert screen in manifest, f"{image} claims {screen}, which the manifest does not declare"
+        else:
+            smali = root / "source" / "smali" / PACKAGE_PATH / f"{screen}.smali"
+            assert smali.is_file(), f"{image} claims screen {screen}, but source has no {screen}.smali"
+
+
+def test_documented_api_levels_match_the_registry(root):
+    """The registry is verified against the published file; the docs must agree with it."""
+    registry = json.loads((root / "config" / "artifacts.json").read_text(encoding="utf-8"))
+    min_sdk, target_sdk = registry["minSdk"], registry["targetSdk"]
+    claims = {
+        "README.md": [f"API {min_sdk}", f"API {target_sdk}"],
+        "docs/05-requirements.md": [f"API {min_sdk}"],
+        "docs/06-download.md": [f"API {min_sdk}", f"targetSdk {target_sdk}"],
+        "docs/01-introduction.md": [f"targetSdkVersion | {target_sdk}"],
+    }
+    for document, expected in claims.items():
+        text = (root / document).read_text(encoding="utf-8")
+        for fragment in expected:
+            assert fragment in text, f"{document} does not state '{fragment}' as the registry does"
