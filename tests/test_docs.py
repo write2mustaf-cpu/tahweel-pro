@@ -125,6 +125,16 @@ def test_permission_table_matches_the_manifest(root):
     assert not missing, f"docs/05-requirements.md does not list: {missing}"
     assert f"({len(declared)} إذنًا)" in docs, f"the heading does not say {len(declared)} permissions"
 
+    dangerous = {
+        "READ_EXTERNAL_STORAGE", "WRITE_EXTERNAL_STORAGE", "CALL_PHONE",
+        "READ_PHONE_STATE", "READ_CONTACTS", "CAMERA",
+    }
+    rows = dict(re.findall(r"^\| `([A-Z_]+)` \| ([^|]+?) \|", docs, re.MULTILINE))
+    assert set(rows) == declared, f"the table lists {sorted(set(rows) - declared)} which the manifest does not declare"
+    for permission, kind in rows.items():
+        expected = "حساس" if permission in dangerous else "عادي"
+        assert kind.strip() == expected, f"docs/05 calls {permission} '{kind.strip()}', but it is {expected}"
+
 
 def test_package_flags_are_documented(root):
     manifest = (root / "source" / "AndroidManifest.xml").read_text(encoding="utf-8")
@@ -367,3 +377,30 @@ def test_the_faq_warns_that_the_database_never_migrates(root):
     answers = [block for block in faq.split("\n\n") if "هل تُقرأ نسخة احتياطية قديمة بعد التحديث؟" in block]
     assert answers, "the FAQ no longer answers whether an old backup opens after an upgrade"
     assert "onUpgrade" in answers[0] and "2" in answers[0]
+
+
+def test_the_readmes_name_only_releases_that_exist(root):
+    """The headline row went stale silently: nothing compared it with the release list."""
+    registry = json.loads((root / "config" / "artifacts.json").read_text(encoding="utf-8"))
+    tags = {entry["release"] for entry in registry["artifacts"]}
+    assert tags, "config/artifacts.json lists no releases"
+    newest = max(tags, key=lambda tag: int(tag.split(".")[1]))
+
+    for name in ("README.md", "README.en.md"):
+        text = (root / name).read_text(encoding="utf-8")
+        mentioned = set(re.findall(r"v\d+\.\d+", text))
+        unknown = sorted(mentioned - tags)
+        assert not unknown, f"{name} names releases that do not exist: {unknown}"
+        headline = [line for line in text.splitlines() if "أحدث إصدار" in line or "Latest" in line]
+        assert headline, f"{name} has no latest-release line"
+        assert any(newest in line for line in headline), f"{name} does not call {newest} the latest release"
+
+
+def test_the_build_document_names_workflows_that_exist(root):
+    """docs/08 described the pipeline by file name; a renamed workflow left the text pointing nowhere."""
+    existing = {path.name for path in (root / ".github" / "workflows").glob("*.yml")}
+    assert existing, "no workflows found"
+    doc = (root / "docs" / "08-build.md").read_text(encoding="utf-8")
+    named = set(re.findall(r"[a-z][a-z-]*\.yml", doc))
+    assert named, "docs/08 names no workflow at all"
+    assert named <= existing, f"docs/08 names workflows that do not exist: {sorted(named - existing)}"
