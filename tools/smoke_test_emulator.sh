@@ -263,7 +263,13 @@ done
 note "backup files: ${backup_listing:-none}"
 if [ -z "$backup_listing" ]; then
   note "the app wrote no daily backup to $BACKUP_DIR, so a user following docs/04 has nothing to restore"
-  adb shell ls -la /sdcard/ 2>&1 | head -20 || true
+  # The copy reads /sdcard/tahweelpro/tahweel.db, so the source is the first thing to look at.
+  note "source database:"
+  adb shell ls -la /sdcard/tahweelpro/ 2>&1 | head -10 || true
+  note "backup directory:"
+  adb shell ls -la "$BACKUP_DIR" 2>&1 | head -10 || true
+  note "logcat around the copy:"
+  adb logcat -d 2>/dev/null | grep -iE "FileNotFound|tahweelpro_backup|java\.io|No such file" | tail -20 || true
   dump_ui after-backup-timeout
   exit 1
 fi
