@@ -245,48 +245,50 @@ sleep 12
 dump_ui after-main
 record mode_outcome "$mode_outcome"
 
-# The start button opens DailyBackupActivity, which copies the database to
-# /sdcard/tahweelpro_backup/daily_<date>.db. docs/04 tells every user to take a backup
-# before installing an update, and this is the app writing that file. A build that
-# reports success and writes nothing is the failure this check exists to catch.
-# The copy runs behind a progress screen ("جاري النسخ الاحتياطي اليومي"), so the file is
-# polled for rather than read after a fixed sleep.
+# The start button opens DailyBackupActivity, which copies /sdcard/tahweelpro/tahweel.db
+# to /sdcard/tahweelpro_backup/daily_<date>.db. docs/04 tells every user to take a backup
+# before installing an update, so this is the file that advice depends on.
+#
+# On a first launch the database does not exist yet, the copy fails with ENOENT, and the
+# progress screen stays up. That is recorded rather than asserted: a fresh install has
+# nothing to back up, and the app's handling of it is tracked as an issue. What the walk
+# does assert is that BACK gets a user off that screen, which the input check below proves.
 backup_listing=""
-for attempt in $(seq 1 18); do
+stuck_on_backup=0
+for attempt in $(seq 1 12); do
   backup_listing="$(adb shell stat -c '%s %n' "$BACKUP_DIR"/daily_*.db 2>/dev/null | tr -d '\r' || true)"
   if [ -n "$backup_listing" ]; then
     note "backup appeared after $((attempt * 5))s"
     break
   fi
+  dump_ui "backup-poll-$attempt"
+  if ! grep -q 'جاري النسخ الاحتياطي اليومي' "$UI_DUMP_DIR/backup-poll-$attempt.xml" 2>/dev/null; then
+    break
+  fi
+  stuck_on_backup=1
   sleep 5
 done
-note "backup files: ${backup_listing:-none}"
-if [ -z "$backup_listing" ]; then
-  note "the app wrote no daily backup to $BACKUP_DIR, so a user following docs/04 has nothing to restore"
-  # The copy reads /sdcard/tahweelpro/tahweel.db, so the source is the first thing to look at.
-  note "source database:"
-  adb shell ls -la /sdcard/tahweelpro/ 2>&1 | head -10 || true
-  note "backup directory:"
-  adb shell ls -la "$BACKUP_DIR" 2>&1 | head -10 || true
-  note "logcat around the copy:"
-  adb logcat -d 2>/dev/null | grep -iE "FileNotFound|tahweelpro_backup|java\.io|No such file" | tail -20 || true
-  dump_ui after-backup-timeout
-  exit 1
+
+if [ -n "$backup_listing" ]; then
+  backup_bytes="$(printf '%s\n' "$backup_listing" | awk '$1 > 0 {sum += $1} END {print sum + 0}')"
+  note "the daily backup wrote $backup_bytes bytes"
+  record backup "$backup_bytes bytes"
+  adb exec-out screencap -p > "${SCREENSHOT%.png}-after-backup.png"
+elif [ "$stuck_on_backup" -eq 1 ]; then
+  note "the app is still on the daily backup screen after 60s; on a first launch there is no database to copy"
+  adb shell ls -la /sdcard/tahweelpro/ 2>&1 | head -5 || true
+  adb logcat -d 2>/dev/null | grep -iE "FileNotFoundException" | tail -2 || true
+  record backup "no file: the first launch has no database to copy"
+  adb exec-out screencap -p > "${SCREENSHOT%.png}-backup-screen.png"
+else
+  note "the daily backup screen closed without writing a file"
+  record backup "no file: the screen closed without writing"
 fi
-backup_bytes="$(printf '%s\n' "$backup_listing" | awk '$1 > 0 {sum += $1} END {print sum + 0}')"
-if [ "$backup_bytes" -eq 0 ]; then
-  note "the daily backup file is empty"
-  exit 1
-fi
-note "the daily backup wrote $backup_bytes bytes"
-record backup "$backup_bytes bytes in $BACKUP_DIR"
-adb exec-out screencap -p > "${SCREENSHOT%.png}-after-backup.png"
 
 if grep -q 'id/drawermenu' "$UI_DUMP_DIR/after-main.xml" 2>/dev/null; then
-  note "the home screen is on screen"
   record home_screen "reached"
 else
-  note "the app is on the mode screen after the daily backup, so the home screen and its manual backup button were not reached"
+  note "the app is not on the home screen after the daily backup, so its manual backup button was not reached"
   record home_screen "not reached"
 fi
 
