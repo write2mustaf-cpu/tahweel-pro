@@ -241,6 +241,68 @@ sleep 12
 dump_ui after-main
 record mode_outcome "$mode_outcome"
 
+# docs/04 tells every user to take a backup before installing an update, and docs/09
+# hands that file back to the app afterwards. A build whose backup button writes
+# nothing is a data-loss bug, and no other check in this repository presses it.
+BACKUP_DIR="/sdcard/tahweelpro_backup"
+adb shell rm -rf "$BACKUP_DIR" >/dev/null 2>&1 || true
+
+if ! tap_node "$current" --id id/drawermenu; then
+  note "the main screen offers no drawer button (id/drawermenu), so the backup screen cannot be reached"
+  exit 1
+fi
+sleep 2
+dump_ui drawer
+
+if ! tap_node drawer --text "صيانة البيانات"; then
+  note "the drawer does not offer «صيانة البيانات»"
+  exit 1
+fi
+sleep 3
+dump_ui backup-screen
+current=backup-screen
+
+if ! grep -q 'id/btn_backup' "$UI_DUMP_DIR/backup-screen.xml" 2>/dev/null; then
+  note "the screen the drawer opened is not the backup screen (no id/btn_backup)"
+  exit 1
+fi
+
+# A fresh install may ask for storage access only when the backup screen opens.
+if ! dismiss_permission_dialogs; then
+  note "the backup screen did not get past its permission prompt"
+  exit 1
+fi
+
+# The name field is required; the auto-name box fills it and disables the field.
+if ! tap_node "$current" --id id/C_autoName; then
+  note "the backup screen offers no auto-name box (id/C_autoName)"
+  exit 1
+fi
+sleep 1
+dump_ui backup-named
+
+if ! tap_node backup-named --id id/btn_backup; then
+  note "the backup screen offers no backup button (id/btn_backup)"
+  exit 1
+fi
+sleep 8
+dump_ui after-backup
+
+listing="$(adb shell stat -c '%s %n' "$BACKUP_DIR"/* 2>/dev/null | tr -d '\r' || true)"
+note "backup files: ${listing:-none}"
+if [ -z "$listing" ]; then
+  note "the backup button wrote nothing to $BACKUP_DIR"
+  exit 1
+fi
+written="$(printf '%s\n' "$listing" | awk '$1 > 0' | wc -l | tr -d ' ')"
+if [ "$written" -eq 0 ]; then
+  note "the backup button created empty files in $BACKUP_DIR"
+  exit 1
+fi
+note "the backup button wrote $written non-empty file(s)"
+record backup "$written file(s) in $BACKUP_DIR"
+adb exec-out screencap -p > "${SCREENSHOT%.png}-after-backup.png"
+
 # Input delivery, which is what makes the screen above mean anything: relaunch the
 # app and send BACK. If the focused window does not move, nothing is reaching it.
 if [ -n "${launcher:-}" ]; then

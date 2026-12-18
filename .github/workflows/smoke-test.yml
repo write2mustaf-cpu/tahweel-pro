@@ -118,6 +118,7 @@ jobs:
           MODE: ${{ steps.boot.outputs.mode_outcome }}
           INPUT: ${{ steps.boot.outputs.input }}
           MAIN: ${{ steps.boot.outputs.main_screen }}
+          BACKUP: ${{ steps.boot.outputs.backup }}
         run: |
           set -euo pipefail
           {
@@ -135,6 +136,7 @@ jobs:
             echo "| Mode card | ${MODE:-not walked} |"
             echo "| Input | ${INPUT:-unknown} |"
             echo "| Main screen | ${MAIN:-not captured} |"
+            echo "| Backup button | ${BACKUP:-not pressed} |"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Open or update the failure issue
