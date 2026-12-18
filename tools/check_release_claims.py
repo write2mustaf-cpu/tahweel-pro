@@ -96,6 +96,20 @@ def compare_metadata(
     return problems
 
 
+def metadata_fields(info: object, signature: dict[str, str], verified: bool, zipaligned: bool) -> dict[str, object]:
+    """The fields the checks read. Kept separate so a missing key can be tested without the SDK."""
+    return {
+        "package": info.package,
+        "versionName": info.version_name,
+        "versionCode": info.version_code,
+        "signer": signature.get("sha256", ""),
+        "signed": verified,
+        "zipaligned": zipaligned,
+        "v1": signature.get("v1", ""),
+        "v2": signature.get("v2", ""),
+    }
+
+
 def read_metadata(apk: Path) -> dict[str, object]:
     """Ask the Android SDK what the file says about itself."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -103,14 +117,7 @@ def read_metadata(apk: Path) -> dict[str, object]:
 
     info = apk_tools.badging(apk)
     verified, signature, _ = apk_tools.signature(apk)
-    return {
-        "package": info.package,
-        "versionName": info.version_name,
-        "versionCode": info.version_code,
-        "signer": signature.get("sha256", ""),
-        "signed": verified,
-        "zipaligned": apk_tools.zipaligned(apk),
-    }
+    return metadata_fields(info, signature, verified, apk_tools.zipaligned(apk))
 
 
 def sums_disagreements(apk: Path, sums: Path) -> list[str]:

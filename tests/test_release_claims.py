@@ -196,3 +196,14 @@ def test_the_table_promises_v1_and_the_check_enforces_it():
     promise = [line for line in doc.splitlines() if "v1 + v2 + v3" in line and "جدول" in line]
     assert promise, "the signature promise is no longer scoped to the download table"
     assert "v80.28" in doc and "خارج الجدول" in doc
+
+
+def test_metadata_keeps_the_signature_scheme_fields():
+    """The v1 checks read metadata["v1"]; a missing key made every file look unsigned by v1."""
+    from collections import namedtuple
+
+    info = namedtuple("Info", "package version_name version_code")("pkg", "78.6", "78")
+    fields = claims.metadata_fields(info, {"sha256": "ab", "v1": "true", "v2": "true"}, True, True)
+    assert fields["v1"] == "true" and fields["v2"] == "true"
+    assert claims.v1_required_problem(fields) is None
+    assert claims.v1_problem(fields) is not None
