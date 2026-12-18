@@ -249,11 +249,22 @@ record mode_outcome "$mode_outcome"
 # /sdcard/tahweelpro_backup/daily_<date>.db. docs/04 tells every user to take a backup
 # before installing an update, and this is the app writing that file. A build that
 # reports success and writes nothing is the failure this check exists to catch.
-backup_listing="$(adb shell stat -c '%s %n' "$BACKUP_DIR"/daily_*.db 2>/dev/null | tr -d '\r' || true)"
+# The copy runs behind a progress screen ("جاري النسخ الاحتياطي اليومي"), so the file is
+# polled for rather than read after a fixed sleep.
+backup_listing=""
+for attempt in $(seq 1 18); do
+  backup_listing="$(adb shell stat -c '%s %n' "$BACKUP_DIR"/daily_*.db 2>/dev/null | tr -d '\r' || true)"
+  if [ -n "$backup_listing" ]; then
+    note "backup appeared after $((attempt * 5))s"
+    break
+  fi
+  sleep 5
+done
 note "backup files: ${backup_listing:-none}"
 if [ -z "$backup_listing" ]; then
   note "the app wrote no daily backup to $BACKUP_DIR, so a user following docs/04 has nothing to restore"
-  adb shell ls -la "$BACKUP_DIR" 2>&1 || true
+  adb shell ls -la /sdcard/ 2>&1 | head -20 || true
+  dump_ui after-backup-timeout
   exit 1
 fi
 backup_bytes="$(printf '%s\n' "$backup_listing" | awk '$1 > 0 {sum += $1} END {print sum + 0}')"
