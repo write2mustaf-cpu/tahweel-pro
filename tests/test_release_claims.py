@@ -184,3 +184,15 @@ def test_the_v80_28_note_is_guarded():
     assert claims.v1_problem({"v1": "false"}) is None
     assert claims.v1_problem({"v1": ""}) is None
     assert claims.v1_problem({"v1": "true"}), "a v1 signature appearing in v80.28 went unnoticed"
+
+
+def test_the_table_promises_v1_and_the_check_enforces_it():
+    """docs/06 scopes the v1 + v2 + v3 promise to the table, with v80.28 named as the exception."""
+    assert claims.v1_required_problem({"v1": "true"}) is None
+    assert claims.v1_required_problem({"v1": "false"}), "a table row without v1 would pass unnoticed"
+    assert claims.v1_required_problem({"v1": ""}), "a file with no v1 line at all would pass unnoticed"
+
+    doc = (claims.ROOT / "docs" / "06-download.md").read_text(encoding="utf-8")
+    promise = [line for line in doc.splitlines() if "v1 + v2 + v3" in line and "جدول" in line]
+    assert promise, "the signature promise is no longer scoped to the download table"
+    assert "v80.28" in doc and "خارج الجدول" in doc

@@ -38,7 +38,7 @@ jobs:
               --dir "$dir" --clobber
             python3 tools/check_release_claims.py \
               --apk "${dir}/TahweelPro-${version}.apk" --release "$release" --metadata \
-              --sums "${dir}/SHA256SUMS.txt"
+              --sums "${dir}/SHA256SUMS.txt" --expect-v1
             checked=$((checked + 1))
             rm -rf "$dir"
           done < rows.txt

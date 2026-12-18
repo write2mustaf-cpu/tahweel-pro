@@ -124,6 +124,17 @@ def sums_disagreements(apk: Path, sums: Path) -> list[str]:
     return [f"{sums.name} says {value} for {apk.name}, the file hashes to {sha}" for value in entries if value.lower() != sha]
 
 
+def v1_required_problem(meta: dict[str, object]) -> str | None:
+    """docs/06 promises v1 + v2 + v3 for every file in the download table.
+
+    v80.28 is the one file that broke that promise and was taken out of the table, so the
+    promise is only worth anything while the remaining rows keep it.
+    """
+    if str(meta.get("v1", "")).lower() != "true":
+        return "the file has no v1 signature, and the table promises v1 + v2 + v3"
+    return None
+
+
 def v1_problem(meta: dict[str, object]) -> str | None:
     """v80.28 is excluded from the download table for one reason: no v1 signature.
 
@@ -178,6 +189,11 @@ def main() -> int:
     parser.add_argument("--apk", type=Path)
     parser.add_argument("--release", help="release tag to check; defaults to the newest documented one")
     parser.add_argument("--list", action="store_true", help="print every documented release")
+    parser.add_argument(
+        "--expect-v1",
+        action="store_true",
+        help="fail unless this file verifies with a v1 signature",
+    )
     parser.add_argument(
         "--expect-no-v1",
         action="store_true",
@@ -243,6 +259,10 @@ def main() -> int:
 
     if args.sums:
         problems += sums_disagreements(args.apk, args.sums)
+    if args.expect_v1 and meta:
+        problem = v1_required_problem(meta)
+        if problem:
+            problems.append(problem)
 
     if problems:
         print(f"{release}: {args.apk.name} does not match what is published about it", file=sys.stderr)
