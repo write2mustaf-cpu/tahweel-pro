@@ -158,3 +158,22 @@ def test_the_registry_has_one_signing_key_after_v80_22(root):
     doc = (root / "docs" / "06-download.md").read_text(encoding="utf-8")
     assert original[:12] in doc, "docs/06 does not warn that v80.22 uses a different key"
     assert next(iter(later))[:12] in doc, "docs/06 does not name the key used from v80.23 on"
+
+
+def test_sums_file_must_repeat_the_hash_of_the_apk(tmp_path):
+    """SHA256SUMS.txt ships beside the APK, so a re-upload can leave it lying."""
+    import hashlib
+
+    apk = tmp_path / "TahweelPro-80.33.apk"
+    apk.write_bytes(b"payload")
+    sha = hashlib.sha256(b"payload").hexdigest()
+    sums = tmp_path / "SHA256SUMS.txt"
+
+    sums.write_text(f"{sha}  TahweelPro-80.33.apk\n", encoding="utf-8")
+    assert claims.sums_disagreements(apk, sums) == []
+
+    sums.write_text(f"{'0' * 64}  TahweelPro-80.33.apk\n", encoding="utf-8")
+    assert claims.sums_disagreements(apk, sums), "a wrong hash in SHA256SUMS.txt went unnoticed"
+
+    sums.write_text("", encoding="utf-8")
+    assert claims.sums_disagreements(apk, sums), "a missing entry in SHA256SUMS.txt went unnoticed"
