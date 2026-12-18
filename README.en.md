@@ -211,7 +211,8 @@ Full technical detail in [docs/05-requirements.md](docs/05-requirements.md).
 | versionName / versionCode | 78.6 / 78 |
 
 > **Before installing:** if the app is already installed, uninstall it and back up your data first —
-> Android rejects an update whose signature differs from the installed copy.
+> Android rejects an update whose signature differs from the installed copy, and uninstalling deletes the
+> live database. Steps and paths: [backup and data](docs/09-faq.md#البيانات-والنسخ-الاحتياطي).
 
 **All published releases:**
 
@@ -423,7 +424,8 @@ No. The database lives in the app's private storage
 <details>
 <summary><b>Can I install an older version over a newer one?</b></summary>
 
-No, Android blocks downgrades. Back up, uninstall, install the older build, then restore.
+No, Android blocks downgrades. Back up, uninstall, install the older build, then restore —
+[backup and data](docs/09-faq.md#البيانات-والنسخ-الاحتياطي) has the steps and the file locations.
 </details>
 
 <details>

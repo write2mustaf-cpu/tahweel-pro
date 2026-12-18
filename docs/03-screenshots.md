@@ -10,7 +10,7 @@
 | 1 | [`01-welcome.png`](../assets/screenshots/01-welcome.png) | `welcome` | شاشة الترحيب: تعريف مختصر وشرح سبب طلب الأذونات. |
 | 2 | [`02-mode-selection.png`](../assets/screenshots/02-mode-selection.png) | `TransferFromOldActivity` | اختيار نمط العمل: «الجملة» أو «المفرد». |
 | 3 | [`03-main-transfer.png`](../assets/screenshots/03-main-transfer.png) | `fast` | الشاشة الرئيسية: رقم الموبايل، الرصيد، السعر، وأزرار وحدات/فواتير/كاش، مع خيارات «بالدين» و«تسجيل فقط». |
-| 4 | [`04-side-menu.png`](../assets/screenshots/04-side-menu.png) | القائمة الجانبية | أقسام التطبيق: التحديثات، الإعدادات، المحاسبة، الزبائن، واجهة الجملة، الدعم. |
+| 4 | [`04-side-menu.png`](../assets/screenshots/04-side-menu.png) | القائمة الجانبية | أقسام التطبيق كما في `drawermenu.xml`: تحديث التطبيق، الإعدادات، صيانة البيانات، المحاسبة، الزبائن، الاستعلامات، واجهة الجملة، حول التطبيق والدعم. |
 | 5 | [`05-quick-query.png`](../assets/screenshots/05-quick-query.png) | حوار الاستعلام | استعلام آخر 5 تحويلات MTN وآخر تحويلات Syriatel عبر USSD. |
 | 6 | [`06-debts-accounting.png`](../assets/screenshots/06-debts-accounting.png) | `accounting` | تبويبات الموردين/الزبائن/الديون، بحث بالاسم، ومجاميع «لنا» و«علينا». |
 | 7 | [`07-about-support.png`](../assets/screenshots/07-about-support.png) | حوار «حول التطبيق والدعم» | اسم المطوّر، البريد، قنوات Telegram، Facebook، YouTube، والدعم عبر شام كاش. |
