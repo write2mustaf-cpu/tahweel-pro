@@ -26,9 +26,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
           python3 tools/check_release_claims.py --list > rows.txt
           checked=0
+          failed=""
           while read -r release _sha _size; do
             version="${release#v}"
             dir="audit/${release}"
@@ -36,12 +37,26 @@ jobs:
             gh release download "$release" --repo "$GITHUB_REPOSITORY" \
               --pattern "TahweelPro-${version}.apk" --pattern "SHA256SUMS.txt" \
               --dir "$dir" --clobber
-            python3 tools/check_release_claims.py \
+            if python3 tools/check_release_claims.py \
               --apk "${dir}/TahweelPro-${version}.apk" --release "$release" --metadata \
-              --sums "${dir}/SHA256SUMS.txt"
-            checked=$((checked + 1))
+              --sums "${dir}/SHA256SUMS.txt" --expect-v1; then
+              checked=$((checked + 1))
+            else
+              failed="${failed} ${release}"
+            fi
             rm -rf "$dir"
           done < rows.txt
+          {
+            echo "### Release audit"
+            echo
+            echo "${checked} documented releases match the files published beside them."
+            echo "v80.28 still has no v1 signature, so the exclusion note still holds."
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "${failed}" ]; then
+            echo "::error::releases that do not match what is published about them:${failed}"
+            exit 1
+          fi
+
       - name: The excluded release still lacks the v1 signature the note describes
         env:
           GH_TOKEN: ${{ github.token }}
@@ -53,12 +68,3 @@ jobs:
           python3 tools/check_release_claims.py \
             --apk audit/v80.28/TahweelPro-80.28.apk --expect-no-v1
           rm -rf audit/v80.28
-
-      - name: Summarise
-        run: |
-          {
-            echo "### Release audit"
-            echo
-            echo "${checked} documented releases match the files published beside them."
-            echo "v80.28 still has no v1 signature, so the exclusion note still holds."
-          } >> "$GITHUB_STEP_SUMMARY"

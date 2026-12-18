@@ -96,6 +96,20 @@ def compare_metadata(
     return problems
 
 
+def metadata_fields(info: object, signature: dict[str, str], verified: bool, zipaligned: bool) -> dict[str, object]:
+    """The fields the checks read. Kept separate so a missing key can be tested without the SDK."""
+    return {
+        "package": info.package,
+        "versionName": info.version_name,
+        "versionCode": info.version_code,
+        "signer": signature.get("sha256", ""),
+        "signed": verified,
+        "zipaligned": zipaligned,
+        "v1": signature.get("v1", ""),
+        "v2": signature.get("v2", ""),
+    }
+
+
 def read_metadata(apk: Path) -> dict[str, object]:
     """Ask the Android SDK what the file says about itself."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -103,14 +117,7 @@ def read_metadata(apk: Path) -> dict[str, object]:
 
     info = apk_tools.badging(apk)
     verified, signature, _ = apk_tools.signature(apk)
-    return {
-        "package": info.package,
-        "versionName": info.version_name,
-        "versionCode": info.version_code,
-        "signer": signature.get("sha256", ""),
-        "signed": verified,
-        "zipaligned": apk_tools.zipaligned(apk),
-    }
+    return metadata_fields(info, signature, verified, apk_tools.zipaligned(apk))
 
 
 def sums_disagreements(apk: Path, sums: Path) -> list[str]:
@@ -122,6 +129,17 @@ def sums_disagreements(apk: Path, sums: Path) -> list[str]:
     if not entries:
         return [f"{sums.name} does not list {apk.name}"]
     return [f"{sums.name} says {value} for {apk.name}, the file hashes to {sha}" for value in entries if value.lower() != sha]
+
+
+def v1_required_problem(meta: dict[str, object]) -> str | None:
+    """docs/06 promises v1 + v2 + v3 for every file in the download table.
+
+    v80.28 is the one file that broke that promise and was taken out of the table, so the
+    promise is only worth anything while the remaining rows keep it.
+    """
+    if str(meta.get("v1", "")).lower() != "true":
+        return "the file has no v1 signature, and the table promises v1 + v2 + v3"
+    return None
 
 
 def v1_problem(meta: dict[str, object]) -> str | None:
@@ -178,6 +196,11 @@ def main() -> int:
     parser.add_argument("--apk", type=Path)
     parser.add_argument("--release", help="release tag to check; defaults to the newest documented one")
     parser.add_argument("--list", action="store_true", help="print every documented release")
+    parser.add_argument(
+        "--expect-v1",
+        action="store_true",
+        help="fail unless this file verifies with a v1 signature",
+    )
     parser.add_argument(
         "--expect-no-v1",
         action="store_true",
@@ -243,6 +266,10 @@ def main() -> int:
 
     if args.sums:
         problems += sums_disagreements(args.apk, args.sums)
+    if args.expect_v1 and meta:
+        problem = v1_required_problem(meta)
+        if problem:
+            problems.append(problem)
 
     if problems:
         print(f"{release}: {args.apk.name} does not match what is published about it", file=sys.stderr)
