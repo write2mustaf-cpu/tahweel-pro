@@ -322,3 +322,19 @@ def test_in_app_menu_paths_exist_in_the_drawer(root):
         text = document.read_text(encoding="utf-8")
         for item in re.findall(r"القائمة الجانبية ← ([^`\n،]+)", text):
             assert item.strip() in titles, f"{document.name} names a drawer item that does not exist: {item.strip()}"
+
+
+def test_the_faq_explains_the_tag_against_the_manifest(root):
+    """A visitor sees v80.33 on the page and 78.6 inside the APK; the FAQ must say why."""
+    registry = json.loads((root / "config" / "artifacts.json").read_text(encoding="utf-8"))
+    names = {entry["versionName"] for entry in registry["artifacts"]}
+    codes = {entry["versionCode"] for entry in registry["artifacts"]}
+    assert len(names) == 1 and len(codes) == 1, "the releases no longer share one versionName/versionCode"
+    version_name, version_code = names.pop(), codes.pop()
+
+    faq = (root / "docs" / "09-faq.md").read_text(encoding="utf-8")
+    paragraphs = [block for block in faq.split("\n\n") if "versionName" in block]
+    assert any(
+        version_name in block and version_code in block and "versionCode" in block
+        for block in paragraphs
+    ), "no FAQ answer states the versionName/versionCode the releases actually carry"

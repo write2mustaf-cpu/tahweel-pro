@@ -14,6 +14,9 @@
 | متطلبات أندرويد | Android 5.0 (API 21) وأحدث — targetSdk 29 |
 | التوقيع | v1 + v2 + v3، ويُتحقق منه في `./gradlew verifyRelease` |
 
+رقم الإصدار داخل البيان (`78.6`) لا يتغيّر مع الوسم (`v80.33`)؛ السبب في سؤال «لماذا اسم الإصدار `v80.33` بينما `versionName` هو 78.6؟»
+داخل [الأسئلة الشائعة](09-faq.md#التثبيت-والتحديث).
+
 **رابط مباشر:**
 <https://github.com/write2mustaf-cpu/tahweel-pro/releases/download/v80.33/TahweelPro-80.33.apk>
 
