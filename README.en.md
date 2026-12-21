@@ -485,3 +485,12 @@ redistribution and modification require written permission. See [LICENSE](LICENS
 <p align="center">
   <sub>Built with care for telecom retailers in Syria — <a href="README.md">النسخة العربية</a></sub>
 </p>
+
+---
+
+## Copyright
+
+Rebuild work, documentation and tooling in this repository: © 2026 **Mustafa Abu Muhammad** — all rights reserved.
+The original application and its intellectual property belong to its owner, under the unmodified `LICENSE` file.
+Impersonating the rebuild author, removing copyright notices, or claiming the original app was built by someone else is prohibited.
+Details: [COPYRIGHT.md](COPYRIGHT.md)
