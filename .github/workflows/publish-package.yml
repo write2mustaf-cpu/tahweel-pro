@@ -206,7 +206,7 @@ jobs:
 
       - name: Push the image for amd64 and arm64
         if: steps.existing.outputs.present != 'true'
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: build/image
           file: docker/Dockerfile
